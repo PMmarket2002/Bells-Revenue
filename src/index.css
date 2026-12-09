@@ -23,14 +23,14 @@
   }
 
   h1, h2, h3, .font-heading {
-    font-family: 'Lilita One', cursive, sans-serif;
+    font-family: 'Lilita One', 'Paytone One', cursive, sans-serif;
     letter-spacing: 0.01em;
   }
 }
 
 /* Custom utility classes mimicking the exact button & typography rules of Swoop Scoop with orangy yellow accent */
 .btn-swoop-primary {
-  font-family: 'Lilita One', cursive, sans-serif;
+  font-family: 'Lilita One', 'Paytone One', cursive, sans-serif;
   background-color: #FF9F1C;
   color: #122526;
   border-radius: 25px;
@@ -54,7 +54,7 @@
 }
 
 .btn-swoop-secondary {
-  font-family: 'Lilita One', cursive, sans-serif;
+  font-family: 'Lilita One', 'Paytone One', cursive, sans-serif;
   background-color: #57BBBD;
   color: #122526;
   border-radius: 25px;
@@ -78,7 +78,7 @@
 }
 
 .btn-swoop-outline {
-  font-family: 'Lilita One', cursive, sans-serif;
+  font-family: 'Lilita One', 'Paytone One', cursive, sans-serif;
   background-color: transparent;
   color: #122526;
   border: 2px solid #122526;
@@ -100,6 +100,11 @@
   transform: translateY(-2px);
 }
 
+/* Ensure Tailwind font-['Lilita_One'] falls back seamlessly to Paytone One for č/Č instead of system sans-serif */
+[class*="font-['Lilita_One']"] {
+  font-family: 'Lilita One', 'Paytone One', cursive, sans-serif;
+}
+
 .eyebrow-swoop {
   font-family: 'Montserrat', sans-serif;
   font-size: 0.875rem;
@@ -108,3 +113,26 @@
   letter-spacing: 0.08em;
   color: #43A4AA;
 }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #122526;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

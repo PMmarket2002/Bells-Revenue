@@ -1,74 +1,165 @@
 import React from 'react';
-import { Rocket, Filter, Trophy, ArrowRight } from 'lucide-react';
+import { Compass, Layout, ShieldCheck, BarChart3, ArrowRight } from 'lucide-react';
+import { Language } from '../i18n';
 
-export const HowItWorks: React.FC = () => {
-  const steps = [
-    {
-      step: '01',
-      title: 'Setup & Kampagne',
-      desc: 'Wir erstellen Ihre optimierte Landingpage und starten punktgenaue Google-Suchanzeigen.',
-      icon: Rocket,
-      color: '#57BBBD',
-    },
-    {
-      step: '02',
-      title: 'Anfragen & Vorprüfung',
-      desc: 'Neue Interessenten werden vorqualifiziert – alle wichtigen Projektdaten liegen für Sie bereit.',
-      icon: Filter,
-      color: '#FF9F1C',
-    },
-    {
-      step: '03',
-      title: 'Abschließen & Wachsen',
-      desc: 'Sie führen das Verkaufsgespräch mit echten Interessenten und gewinnen planbar neue Kunden.',
-      icon: Trophy,
-      color: '#122526',
-    },
-  ];
+interface HowItWorksProps {
+  language: Language;
+}
+
+const COPY: Record<
+  Language,
+  {
+    heading: string;
+    subtitle: string;
+    stepPrefix: string;
+    stepMid: string;
+    steps: Array<{
+      step: string;
+      title: string;
+      desc: string;
+      icon: typeof Compass;
+      color: string;
+    }>;
+    deliverablesTitle: string;
+    deliverablesDesc: string;
+    evaluationTitle: string;
+    evaluationDesc: string;
+  }
+> = {
+  de: {
+    heading: 'Transparent. Messbar. Nachvollziehbar.',
+    subtitle:
+      'Statt großer Versprechen setzen wir auf saubere Umsetzung, nachvollziehbare Schritte und Einblick in unsere Arbeitsweise.',
+    stepPrefix: 'Schritt ',
+    stepMid: ' von 4',
+    steps: [
+      {
+        step: '01',
+        title: 'Betrieb & Ziele verstehen',
+        desc: 'Wir klären Ihre Leistungen, Ihre Zielregion und welche Kundenanfragen für Ihren Alltag wirklich passend sind.',
+        icon: Compass,
+        color: '#57BBBD',
+      },
+      {
+        step: '02',
+        title: 'Strategie & Landingpage',
+        desc: 'Wir entwickeln die passende Google-Ads-Struktur sowie eine klare Landingpage – abgestimmt auf Ihren Betrieb.',
+        icon: Layout,
+        color: '#FF9F1C',
+      },
+      {
+        step: '03',
+        title: 'Tracking & Freigabe',
+        desc: 'Wir richten sauberes Conversion-Tracking ein. Erst nach Ihrer Ansicht und Freigabe geht die Kampagne live.',
+        icon: ShieldCheck,
+        color: '#122526',
+      },
+      {
+        step: '04',
+        title: 'Auswerten & optimieren',
+        desc: 'Wir beobachten Suchbegriffe sowie reale Anfragen und schärfen Anzeigen und Seite anhand der Daten nach.',
+        icon: BarChart3,
+        color: '#57BBBD',
+      },
+    ],
+    deliverablesTitle: 'Was Sie konkret erhalten',
+    deliverablesDesc:
+      'Eine einsatzbereite Landingpage, eine sauber strukturierte Google-Ads-Kampagne in Ihrem eigenen Konto und klar eingerichtete Conversion-Ereignisse – vor dem Start anhand unserer Arbeitsprobe nachvollziehbar.',
+    evaluationTitle: 'Wie Erfolg beurteilt wird',
+    evaluationDesc:
+      'Nicht über leere Impressionen, sondern über echte Kontaktanfragen, Anrufklicks, Kosten pro Anfrage und Ihre Rückmeldung zur Qualität der Gespräche.',
+  },
+  si: {
+    heading: 'Transparentno. Merljivo. Sledljivo.',
+    subtitle:
+      'Namesto velikih obljub stavimo na natančno izvedbo, jasne korake in vpogled v naš način dela.',
+    stepPrefix: 'Korak ',
+    stepMid: ' od 4',
+    steps: [
+      {
+        step: '01',
+        title: 'Razumevanje podjetja in ciljev',
+        desc: 'Opredelimo vaše storitve, ciljno regijo in kakšna povpraševanja so za vaše vsakodnevno delo zares ustrezna.',
+        icon: Compass,
+        color: '#57BBBD',
+      },
+      {
+        step: '02',
+        title: 'Strategija in pristajalna stran',
+        desc: 'Pripravimo ustrezno strukturo Google Ads oglasov in jasno pristajalno stran – prilagojeno vašemu podjetju.',
+        icon: Layout,
+        color: '#FF9F1C',
+      },
+      {
+        step: '03',
+        title: 'Sledenje in potrditev',
+        desc: 'Nastavimo zanesljivo sledenje konverzijam. Kampanja se zažene šele po vašem pregledu in potrditvi.',
+        icon: ShieldCheck,
+        color: '#122526',
+      },
+      {
+        step: '04',
+        title: 'Analiza in optimizacija',
+        desc: 'Spremljamo iskalne pojme in dejanska povpraševanja ter na podlagi podatkov sprotno izboljšujemo oglase in stran.',
+        icon: BarChart3,
+        color: '#57BBBD',
+      },
+    ],
+    deliverablesTitle: 'Kaj konkretno prejmete',
+    deliverablesDesc:
+      'Pripravljeno pristajalno stran, pregledno urejeno Google Ads kampanjo v vašem lastnem računu ter natančno nastavljene dogodke konverzij – vse preverljivo že pred zagonom prek našega delovnega vzorca.',
+    evaluationTitle: 'Kako ocenjujemo uspeh',
+    evaluationDesc:
+      'Ne prek praznih prikazov, temveč prek dejanskih oddanih povpraševanj, klikov za klic, stroška na povpraševanje in vaše povratne informacije o kakovosti pogovorov.',
+  },
+};
+
+export const HowItWorks: React.FC<HowItWorksProps> = ({ language }) => {
+  const t = COPY[language];
 
   return (
     <section id="how-it-works" className="py-20 lg:py-24 bg-[#F8F8F8] text-[#122526] relative">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-['Lilita_One'] text-[#122526] mb-3">
-            So einfach funktioniert die Zusammenarbeit.
+            {t.heading}
           </h2>
           <p className="text-base sm:text-lg text-[#122526]/80 font-['Montserrat']">
-            Transparenter Ablauf ohne administrativen Mehraufwand für Ihren Betrieb.
+            {t.subtitle}
           </p>
         </div>
 
-        {/* 3 Step Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-          {steps.map((item, idx) => {
+        {/* 4 Step Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative mb-10">
+          {t.steps.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div 
+              <div
                 key={idx}
-                className="bg-white rounded-[32px] p-8 border-2 border-slate-200/80 flex flex-col justify-between"
+                className="bg-white rounded-[32px] p-7 border-2 border-slate-200/80 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span 
+                  <div className="flex items-center justify-between mb-5">
+                    <span
                       className="font-['Lilita_One'] text-4xl"
                       style={{ color: item.color }}
                     >
                       {item.step}
                     </span>
-                    <div 
-                      className="w-12 h-12 rounded-2xl flex items-center justify-center text-white"
-                      style={{ 
+                    <div
+                      className="w-11 h-11 rounded-2xl flex items-center justify-center"
+                      style={{
                         backgroundColor: item.color,
-                        color: item.color === '#FF9F1C' ? '#122526' : '#FFFFFF'
+                        color: item.color === '#FF9F1C' ? '#122526' : '#FFFFFF',
                       }}
                     >
-                      <Icon className="w-6 h-6" />
+                      <Icon className="w-5 h-5" />
                     </div>
                   </div>
 
-                  <h3 className="font-['Lilita_One'] text-2xl text-[#122526] mb-3">
+                  <h3 className="font-['Lilita_One'] text-xl text-[#122526] mb-2.5">
                     {item.title}
                   </h3>
 
@@ -78,7 +169,11 @@ export const HowItWorks: React.FC = () => {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-400">
-                  <span>Schritt {idx + 1} von 3</span>
+                  <span>
+                    {t.stepPrefix}
+                    {idx + 1}
+                    {t.stepMid}
+                  </span>
                   <ArrowRight className="w-4 h-4 text-[#57BBBD]" />
                 </div>
               </div>
@@ -86,7 +181,22 @@ export const HowItWorks: React.FC = () => {
           })}
         </div>
 
+        {/* Deliverables & Evaluation Summary */}
+        <div className="bg-white rounded-[28px] p-6 sm:p-8 border-2 border-slate-200/80 max-w-4xl mx-auto font-['Montserrat']">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-[#122526]/85 leading-relaxed">
+            <div>
+              <div className="font-bold text-[#122526] mb-1">{t.deliverablesTitle}</div>
+              <p>{t.deliverablesDesc}</p>
+            </div>
+            <div>
+              <div className="font-bold text-[#122526] mb-1">{t.evaluationTitle}</div>
+              <p>{t.evaluationDesc}</p>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
   );
 };
+
