@@ -3,7 +3,6 @@ import { Language } from '../i18n';
 
 interface FooterProps {
   language: Language;
-  onOpenImpressum: () => void;
   onOpenDatenschutz: () => void;
 }
 
@@ -14,28 +13,25 @@ const COPY: Record<
     contactTitle: string;
     emailLabel: string;
     phoneLabel: string;
-    impressum: string;
     privacy: string;
     copyright: string;
   }
 > = {
   de: {
     description:
-      'Google Ads, Landingpages und sauberes Conversion-Tracking für Heizungs-, Wärmepumpen- und Fachbetriebe in Österreich und Slowenien.',
+      'Google Ads, Landingpages und sauberes Conversion-Tracking für Heizungs-, Wärmepumpen- sowie weitere Fachbetriebe.',
     contactTitle: 'Kontakt',
     emailLabel: 'E-Mail:',
     phoneLabel: 'Tel:',
-    impressum: 'Impressum',
     privacy: 'Datenschutzerklärung',
     copyright: '© 2026 Bell´s Revenue. Alle Rechte vorbehalten.',
   },
   si: {
     description:
-      'Google Ads, pristajalne strani in natančno sledenje konverzijam za podjetja za ogrevanje, toplotne črpalke ter strokovne izvajalce v Avstriji in Sloveniji.',
+      'Google Ads, pristajalne strani in natančno sledenje konverzijam za podjetja za ogrevanje, toplotne črpalke ter druge strokovne izvajalce.',
     contactTitle: 'Kontakt',
     emailLabel: 'E-pošta:',
     phoneLabel: 'Tel:',
-    impressum: 'Kolofon',
     privacy: 'Varstvo osebnih podatkov',
     copyright: '© 2026 Bell´s Revenue. Vse pravice pridržane.',
   },
@@ -43,7 +39,6 @@ const COPY: Record<
 
 export const Footer: React.FC<FooterProps> = ({
   language,
-  onOpenImpressum,
   onOpenDatenschutz,
 }) => {
   const t = COPY[language];
@@ -56,10 +51,7 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Brand & Short Description */}
           <div className="md:col-span-7">
-            <div className="flex items-center gap-2 mb-3">
-              <div className="brand-wordmark w-8 h-8 rounded-xl bg-[#57BBBD] flex items-center justify-center text-[#122526] font-['Lilita_One'] text-lg">
-                B
-              </div>
+            <div className="flex items-center mb-3">
               <span className="brand-wordmark font-['Lilita_One'] text-2xl tracking-tight text-white">
                 Bell´s <span className="text-[#FF9F1C]">Revenue</span>
               </span>
@@ -91,13 +83,6 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
 
             <div className="flex flex-wrap gap-5 text-xs font-semibold text-slate-300">
-              <button
-                type="button"
-                onClick={onOpenImpressum}
-                className="hover:text-[#57BBBD] transition-colors underline underline-offset-4 cursor-pointer"
-              >
-                {t.impressum}
-              </button>
               <button
                 type="button"
                 onClick={onOpenDatenschutz}

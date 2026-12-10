@@ -4,7 +4,7 @@ import { Language } from '../i18n';
 
 interface ContactFormProps {
   language: Language;
-  selectedPackage: 'BASIC' | 'ADVANCED' | 'PREMIUM' | 'Allgemeine Anfrage';
+  selectedPackage: 'STARTER' | 'ADVANCED' | 'PREMIUM' | 'Allgemeine Anfrage';
   onPrivacyClick: () => void;
 }
 
@@ -58,7 +58,6 @@ const COPY: Record<
       emailLabel: string;
       emailPlaceholder: string;
       extraLabel: string;
-      optionalTag: string;
       extraPlaceholder: string;
       packageLabel: string;
       messageLabel: string;
@@ -72,7 +71,7 @@ const COPY: Record<
   }
 > = {
   de: {
-    heading: 'Kostenloses Erstgespräch anfragen.',
+    heading: 'Kostenloses Erstgespräch buchen.',
     subtitle:
       'Schildern Sie kurz Ihren Betrieb und Ihre Region – wir prüfen unverbindlich, wie eine sinnvolle Umsetzung aussehen kann.',
     generalOptionLabel: 'Allgemeine Anfrage',
@@ -116,7 +115,6 @@ const COPY: Record<
       emailLabel: 'E-Mail-Adresse',
       emailPlaceholder: 'name@ihr-betrieb.at',
       extraLabel: 'Telefon oder Website',
-      optionalTag: '(optional)',
       extraPlaceholder: '0664 ... oder www.ihr-betrieb.at',
       packageLabel: 'Gewünschtes Paket',
       messageLabel: 'Kurze Nachricht',
@@ -125,11 +123,11 @@ const COPY: Record<
       privacyLink: 'Datenschutzerklärung',
       privacyAfter: ' zu.',
       submitting: 'Wird übermittelt...',
-      submitCta: 'Kostenloses Erstgespräch anfragen',
+      submitCta: 'Formular absenden',
     },
   },
   si: {
-    heading: 'Zahtevajte brezplačni uvodni posvet.',
+    heading: 'Rezervirajte brezplačen uvodni posvet.',
     subtitle:
       'Na kratko opišite svoje podjetje in regijo – neobvezujoče bomo preverili, kakšna rešitev bi bila za vas najbolj smiselna.',
     generalOptionLabel: 'Splošno povpraševanje',
@@ -173,7 +171,6 @@ const COPY: Record<
       emailLabel: 'E-poštni naslov',
       emailPlaceholder: 'ime@vase-podjetje.si',
       extraLabel: 'Telefon ali spletna stran',
-      optionalTag: '(neobvezno)',
       extraPlaceholder: '040 ... ali www.vase-podjetje.si',
       packageLabel: 'Želeni paket',
       messageLabel: 'Kratko sporočilo',
@@ -182,7 +179,7 @@ const COPY: Record<
       privacyLink: 'politiko varstva osebnih podatkov',
       privacyAfter: '.',
       submitting: 'Pošiljanje...',
-      submitCta: 'Zahtevajte brezplačni uvodni posvet',
+      submitCta: 'Oddajte obrazec',
     },
   },
 };
@@ -568,8 +565,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                     htmlFor="contact-extra"
                     className="block text-xs font-bold uppercase tracking-wider text-[#122526] mb-1.5 font-['Montserrat']"
                   >
-                    {t.form.extraLabel}{' '}
-                    <span className="text-slate-400 font-normal">{t.form.optionalTag}</span>
+                    {t.form.extraLabel}
                   </label>
                   <input
                     id="contact-extra"
@@ -591,7 +587,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                   {t.form.packageLabel}
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {(['BASIC', 'ADVANCED', 'PREMIUM', 'Allgemeine Anfrage'] as const).map(
+                  {(['STARTER', 'ADVANCED', 'PREMIUM', 'Allgemeine Anfrage'] as const).map(
                     (pkg) => (
                       <button
                         key={pkg}
@@ -616,8 +612,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                   htmlFor="contact-message"
                   className="block text-xs font-bold uppercase tracking-wider text-[#122526] mb-1.5 font-['Montserrat']"
                 >
-                  {t.form.messageLabel}{' '}
-                  <span className="text-slate-400 font-normal">{t.form.optionalTag}</span>
+                  {t.form.messageLabel}
                 </label>
                 <textarea
                   id="contact-message"
@@ -671,24 +666,6 @@ export const ContactForm: React.FC<ContactFormProps> = ({
               >
                 {isSubmitting ? t.form.submitting : t.form.submitCta}
               </button>
-
-              {/* Direct Contact Alternatives */}
-              <div className="pt-2 text-center text-xs text-slate-500 font-['Montserrat'] flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="hover:text-[#122526] underline underline-offset-2"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-                <span>·</span>
-                <a
-                  href={CONTACT_PHONE_HREF}
-                  className="hover:text-[#122526] underline underline-offset-2"
-                >
-                  {CONTACT_PHONE_DISPLAY}
-                </a>
-              </div>
-
             </form>
           )}
 

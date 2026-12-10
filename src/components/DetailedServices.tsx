@@ -5,12 +5,26 @@ import {
   Search,
   CheckCircle2,
   RotateCcw,
+  Mail,
+  Reply,
+  MapPin,
+  Phone,
+  Calendar,
+  Workflow,
+  FileText,
+  MessageSquare,
+  CalendarCheck,
+  UserCheck,
+  Bell,
+  ChevronRight,
+  Clock,
+  AlertCircle,
 } from 'lucide-react';
+import thermoHausImg from '../assets/images/austrian_modern_residence_1792449412123.jpg';
 import { Language } from '../i18n';
 
 interface DetailedServicesProps {
   language: Language;
-  onCtaClick: () => void;
 }
 
 const BUILDER_DEFAULTS: Record<
@@ -42,7 +56,6 @@ const BUILDER_DEFAULTS: Record<
 const COPY: Record<
   Language,
   {
-    ctaButton: string;
     s1: {
       bubble: string;
       heading: string;
@@ -141,26 +154,49 @@ const COPY: Record<
         title: string;
         badge: string;
         desc: string;
-        cardTitle: string;
-        cardSub: string;
-        cardBadge: string;
-        bullet1Label: string;
-        bullet1Text: string;
-        bullet2Label: string;
-        bullet2Text: string;
+        brandName: string;
+        brandTag: string;
+        pageBadge: string;
+        heroEyebrow: string;
+        heroHeadline: string;
+        heroBody: string;
+        trustPoints: [string, string, string];
+        ctaLabel: string;
+        ctaSub: string;
+        imageAlt: string;
         bottomNote: string;
       };
       step3: {
         title: string;
         badge: string;
         desc: string;
-        cardTitle: string;
-        row1Label: string;
-        row1Value: string;
-        row2Label: string;
-        row2Value: string;
-        row3Label: string;
-        row3Value: string;
+        inboxHeader: string;
+        demoBadge: string;
+        subjectLabel: string;
+        subjectText: string;
+        receivedLabel: string;
+        receivedTime: string;
+        fromLabel: string;
+        fromValue: string;
+        replyButton: string;
+        callButton: string;
+        fields: {
+          nameLabel: string;
+          nameValue: string;
+          emailLabel: string;
+          emailValue: string;
+          phoneLabel: string;
+          phoneValue: string;
+          locationLabel: string;
+          locationValue: string;
+          typeLabel: string;
+          typeValue: string;
+          timelineLabel: string;
+          timelineValue: string;
+          descLabel: string;
+          descValue: string;
+        };
+        inboxFootnote: string;
         bottomNote: string;
       };
       back: string;
@@ -172,39 +208,78 @@ const COPY: Record<
     s3: {
       bubble: string;
       heading: string;
-      subtitleBeforeStrong1: string;
-      subtitleAfterStrong1: string;
-      subtitleAfterStrong2: string;
-      simIntro: string;
-      tabs: [string, string, string, string, string];
-      chatHeader: string;
-      stepPrefix: string;
-      stepTotal: string;
-      customerInitial: string;
-      msg1: string;
-      msg2: string;
-      msg3: string;
-      msg4: string;
-      clickNextHint: string;
-      leadSheetTitle: string;
-      leadSheetSub: string;
-      rows: {
-        customerLabel: string;
-        customerActive: string;
-        customerWaiting: string;
-        projectLabel: string;
-        projectActive: string;
-        projectWaiting: string;
-        detailsLabel: string;
-        detailsActive: string;
-        detailsWaiting: string;
-        statusLabel: string;
-        statusStep5: string;
-        statusStep4: string;
-        statusOtherPrefix: string;
-        statusOtherSuffix: string;
+      subtitle: string;
+      architectureLabel: string;
+      flowNodes: [
+        { id: number; label: string; sub: string },
+        { id: number; label: string; sub: string },
+        { id: number; label: string; sub: string },
+        { id: number; label: string; sub: string },
+        { id: number; label: string; sub: string },
+      ];
+      processSteps: [
+        { num: string; title: string; summary: string; mechanism: string },
+        { num: string; title: string; summary: string; mechanism: string },
+        { num: string; title: string; summary: string; mechanism: string },
+        { num: string; title: string; summary: string; mechanism: string },
+        { num: string; title: string; summary: string; mechanism: string },
+      ];
+      workspaceTitle: string;
+      workspaceDemoTag: string;
+      filterLabels: { all: string; booked: string; manual: string };
+      tableHeaders: { lead: string; topic: string; source: string; status: string };
+      statuses: {
+        newLead: string;
+        replySent: string;
+        inProgress: string;
+        booked: string;
+        manualNeeded: string;
       };
-      step5Note: string;
+      leads: Array<{
+        id: string;
+        name: string;
+        region: string;
+        topic: string;
+        source: string;
+        time: string;
+        statusKey: 'newLead' | 'replySent' | 'inProgress' | 'booked' | 'manualNeeded';
+        note: string;
+      }>;
+      chatTitle: string;
+      chatSubtitle: string;
+      chatSenderLead: string;
+      chatSenderAi: string;
+      chatMessages: {
+        formTag: string;
+        formPayload: string;
+        msg1Time: string;
+        msg1Text: string;
+        msg2Time: string;
+        msg2Text: string;
+        msg3Time: string;
+        msg3Text: string;
+        msg4Time: string;
+        msg4Text: string;
+        msg5Time: string;
+        msg5Text: string;
+      };
+      calendarTitle: string;
+      calendarProvider: string;
+      calendarMonth: string;
+      calendarPendingText: string;
+      calendarBookedTitle: string;
+      calendarBookedTime: string;
+      calendarBookedMeta: string;
+      calendarSlotFree1: string;
+      calendarSlotFree2: string;
+      manualQueueTitle: string;
+      manualQueueLead: string;
+      manualQueueReason: string;
+      manualQueueAction: string;
+      followupTitle: string;
+      followupItem1: string;
+      followupItem2: string;
+      demoDisclaimer: string;
       prevStep: string;
       nextStep: string;
       footerLine: string;
@@ -216,15 +291,50 @@ const COPY: Record<
       eyebrow: string;
       cardTitle: string;
       cardBadge: string;
-      metrics: Array<{
-        key: 'klicks' | 'besuche' | 'anfragen' | 'cvr';
-        label: string;
-        val: string;
-        sub: string;
-      }>;
-      chartTitlePrefix: string;
-      chartTimelineRange: string;
-      chartWeeks: [string, string, string, string];
+      demoTag: string;
+      cardA: {
+        title: string;
+        mainValue: string;
+        mainSub: string;
+        budgetLabel: string;
+        budgetVal: string;
+        leadsLabel: string;
+        leadsVal: string;
+        resultLabel: string;
+        resultVal: string;
+        desc: string;
+      };
+      cardB: {
+        title: string;
+        badge: string;
+        visitorsLabel: string;
+        visitorsVal: string;
+        funnelArrow: string;
+        leadsLabel: string;
+        leadsVal: string;
+        desc: string;
+      };
+      cardC: {
+        title: string;
+        badge: string;
+        fitLabel: string;
+        fitVal: string;
+        unfitLabel: string;
+        unfitVal: string;
+        desc: string;
+        note: string;
+      };
+      cardD: {
+        title: string;
+        badge: string;
+        stages: [
+          { label: string; count: string },
+          { label: string; count: string },
+          { label: string; count: string },
+          { label: string; count: string },
+        ];
+        desc: string;
+      };
       footnote: string;
       footerLine: string;
     };
@@ -287,7 +397,6 @@ const COPY: Record<
   }
 > = {
   de: {
-    ctaButton: 'Kostenloses Erstgespräch anfragen',
     s1: {
       bubble: '„Was passiert eigentlich nach dem Klick?“',
       heading: 'Aus Besuchern werden Anfragen.',
@@ -345,8 +454,8 @@ const COPY: Record<
       steps: [
         { title: '1. Sichtbarkeit', desc: 'Aktive Google-Suche' },
         { title: '2. Gezielte Werbung', desc: 'Relevante Besucher' },
-        { title: '3. Landingpage', desc: 'Leichte Anfrage' },
-        { title: '4. Messbare Anfragen', desc: 'Conversions erfassen' },
+        { title: '3. Landingpage', desc: 'ThermoHaus-Zielseite' },
+        { title: '4. E-Mail-Anfrage', desc: 'Direkt im Posteingang' },
       ],
       desktopQueryStep0: 'wärmepumpe einbauen graz angebote preise',
       desktopQueryOther: 'wärmepumpe installateur graz',
@@ -390,30 +499,60 @@ const COPY: Record<
         callHintMobile: 'oder Formular nutzen',
       },
       step2: {
-        title: 'Schritt 3 – Überzeugende Landingpage',
-        badge: 'Klare Struktur',
-        desc: 'Die Landingpage greift genau die gesuchte Leistung auf, erklärt das Angebot verständlich und erleichtert die Kontaktaufnahme ohne Umwege.',
-        cardTitle: 'Passende Zielseite statt allgemeiner Startseite',
-        cardSub: 'Übersichtlich auf Smartphone & PC',
-        cardBadge: 'Fokussiert',
-        bullet1Label: 'Klare Antworten:',
-        bullet1Text: 'Leistungen, Einsatzgebiet und Ablauf auf einen Blick.',
-        bullet2Label: 'Einfacher Kontakt:',
-        bullet2Text: 'Kurzes Formular oder direkter Anruf-Button im Blickfeld.',
-        bottomNote: 'Besucher erkennen sofort, ob Ihr Betrieb zu ihrem Vorhaben passt.',
+        title: 'Schritt 3 – Dedizierte Landingpage (Demo ThermoHaus)',
+        badge: 'Beispiel-Zielseite',
+        desc: 'Nach dem Klick auf Ihre Anzeige landen Interessenten nicht auf einer unübersichtlichen Startseite, sondern auf einer fokussierten Landingpage – hier am Beispiel von ThermoHaus.',
+        brandName: 'ThermoHaus',
+        brandTag: 'Heizung & Wärmepumpen · Österreich',
+        pageBadge: 'Statische Seiten-Vorschau',
+        heroEyebrow: 'Wärmepumpen & Heizungstausch in Ihrer Region',
+        heroHeadline: 'Moderne Wärmepumpe für Ihr Zuhause – sauber geplant und fachgerecht montiert.',
+        heroBody:
+          'Sie planen den Umstieg auf eine Wärmepumpe oder möchten Ihre alte Heizung tauschen? ThermoHaus begleitet Hausbesitzer in Österreich von der Vor-Ort-Besichtigung bis zur schlüsselfertigen Umsetzung.',
+        trustPoints: [
+          'Persönliche Vor-Ort-Beratung',
+          'Klare Angebotslegung ohne Umwege',
+          'Umsetzung für Ein- & Mehrfamilienhäuser',
+        ],
+        ctaLabel: 'Jetzt unverbindliche Beratung anfragen',
+        ctaSub: 'Kurzes Anfrageformular · Für Smartphone & Desktop optimiert',
+        imageAlt: 'Modernes österreichisches Einfamilienhaus mit Wärmepumpe – Demo-Vorschau für ThermoHaus',
+        bottomNote: 'Statische Demo-Darstellung einer spezialisierten Landingpage zur Umwandlung von Besuchern in konkrete Anfragen.',
       },
       step3: {
-        title: 'Schritt 4 – Messbare Anfragen',
-        badge: 'Conversion-Tracking',
-        desc: 'Abgesendete Anfragen und Anrufklicks werden als Conversions erfasst – damit die Kampagne sauber ausgewertet und gezielt verbessert werden kann.',
-        cardTitle: 'Beispiel einer strukturierten Anfrage:',
-        row1Label: 'Kontakt:',
-        row1Value: 'Beispielkunde — Rückrufbitte',
-        row2Label: 'Vorhaben:',
-        row2Value: 'Luft-Wasser-Wärmepumpe (Einfamilienhaus)',
-        row3Label: 'Region:',
-        row3Value: 'Steiermark / Graz-Umgebung',
-        bottomNote: 'Jede erfasste Anfrage fließt in die Auswertung Ihrer Suchbegriffe zurück.',
+        title: 'Schritt 4 – Strukturierte Anfrage direkt im Posteingang',
+        badge: 'Beispiel-E-Mail',
+        desc: 'Jede neue Anfrage aus dem Formular kann automatisch an die E-Mail-Adresse Ihres Betriebs weitergeleitet werden – so sehen Sie neue Kundenanfragen sofort im Postfach, ohne ständig die Website prüfen zu müssen.',
+        inboxHeader: 'Posteingang · ThermoHaus (Beispiel-Postfach)',
+        demoBadge: 'Beispielhafte Demonstrationsdaten',
+        subjectLabel: 'Betreff:',
+        subjectText: 'Neue Anfrage – Wärmepumpeninstallation',
+        receivedLabel: 'Eingegangen:',
+        receivedTime: '14.05.2026, 14:28 Uhr',
+        fromLabel: 'Von:',
+        fromValue: 'Markus Hofer <markus.hofer@beispiel-mail.at>',
+        replyButton: 'Antworten',
+        callButton: 'Anrufen',
+        fields: {
+          nameLabel: 'Interessent',
+          nameValue: 'Markus Hofer (Beispieldaten)',
+          emailLabel: 'E-Mail-Adresse',
+          emailValue: 'markus.hofer@beispiel-mail.at',
+          phoneLabel: 'Telefonnummer',
+          phoneValue: '+43 664 123 45 67',
+          locationLabel: 'Ort / PLZ',
+          locationValue: '8045 Graz (Steiermark)',
+          typeLabel: 'Gewünschte Dienstleistung',
+          typeValue: 'Neue Wärmepumpe für ein Einfamilienhaus',
+          timelineLabel: 'Gewünschter Zeitraum',
+          timelineValue: 'Umsetzung in ca. 3–4 Monaten (Sommer / Herbst)',
+          descLabel: 'Kurze Projektbeschreibung',
+          descValue:
+            'Wir möchten unsere bestehende Ölheizung im Einfamilienhaus (ca. 165 m², Baujahr 1998, Fußbodenheizung vorhanden) durch eine Luft-Wasser-Wärmepumpe ersetzen und bitten um eine Besichtigung vor Ort.',
+        },
+        inboxFootnote:
+          'Visuelle Demo-Ansicht des E-Mail-Eingangs (auf dieser Demonstrationsseite ist kein echter Live-Versand für ThermoHaus aktiv).',
+        bottomNote: 'So erhält Ihr Betrieb alle wichtigen Projektdaten geordnet direkt per E-Mail.',
       },
       back: 'Zurück',
       next: 'Weiter',
@@ -422,66 +561,222 @@ const COPY: Record<
       footerLine: 'Planbare Sichtbarkeit für genau die Leistungen, die Sie anbieten.',
     },
     s3: {
-      bubble: '„Wie lässt sich der Ablauf vereinfachen?“',
+      bubble: 'Ablauf nach dem Klick auf Ihre Anzeige',
       heading: 'Weniger manuelle Arbeit. Besser organisierte Anfragen.',
-      subtitleBeforeStrong1: 'Im Paket ',
-      subtitleAfterStrong1: ' und ',
-      subtitleAfterStrong2:
-        ' werden eingehende Anfragen direkt bestätigt und mit den wichtigsten Projektdaten strukturiert an Ihren Betrieb übergeben.',
-      simIntro: 'Interaktiver Ablauf-Simulator: Klicken Sie die Schritte durch',
-      tabs: ['1. Anfrage', '2. Antwort', '3. Eckdaten', '4. Bestätigung', '5. Übergabe'],
-      chatHeader: 'Simulator: Kunden-Dialog',
-      stepPrefix: 'Schritt ',
-      stepTotal: ' von 5',
-      customerInitial: 'K',
-      msg1: '„Guten Tag, wir möchten unsere alte Ölheizung gegen eine Wärmepumpe tauschen und bitten um ein Angebot in Graz.“',
-      msg2: '„Vielen Dank für Ihre Anfrage! Zur Vorbereitung: Wie groß ist die Wohnfläche ca. und wann ist der Tausch geplant?“',
-      msg3: '„Ca. 160 m² Einfamilienhaus, Fußbodenheizung vorhanden. Umsetzung im Frühjahr geplant. Tel: 0664 / 123 45 67.“',
-      msg4: '„Vielen Dank für die Informationen! Unser Servicetechniker wird sich in Kürze mit Ihnen in Verbindung setzen, um einen passenden Vor-Ort-Termin zu vereinbaren.“',
-      clickNextHint: 'Klicken Sie auf „Nächster Schritt“, um den weiteren Dialog zu sehen.',
-      leadSheetTitle: 'STRUKTURIERTES LEAD-BLATT',
-      leadSheetSub: 'Automatische Erfassung',
-      rows: {
-        customerLabel: 'Kunde:',
-        customerActive: 'Beispielkunde (Graz)',
-        customerWaiting: 'Warte auf Anfrage...',
-        projectLabel: 'Vorhaben:',
-        projectActive: 'Heizungstausch / Wärmepumpe',
-        projectWaiting: 'Noch offen',
-        detailsLabel: 'Eckdaten:',
-        detailsActive: '160 m² · Frühjahr',
-        detailsWaiting: 'Wird abgefragt',
-        statusLabel: 'Status:',
-        statusStep5: '✓ Bereit für Techniker-Termin',
-        statusStep4: 'Bestätigung an Kunden versendet',
-        statusOtherPrefix: 'Stufe ',
-        statusOtherSuffix: '/5 aktiv',
+      subtitle:
+        'Statt verstreuter E-Mails und vergessener Rückrufe greifen Formular-Erfassung, sofortige Rückmeldung, optionale AI-Qualifizierung, Kalenderabgleich und strukturierte Lead-Übersicht nahtlos ineinander – passend zum gewählten Paket individuell für Ihren Betrieb eingerichtet.',
+      architectureLabel: 'Datenfluss im System (klicken Sie durch die 5 Stufen)',
+      flowNodes: [
+        { id: 1, label: 'Anzeige & Formular', sub: 'Anfrage erfassen' },
+        { id: 2, label: 'Sofort-Antwort', sub: 'Bestätigung & Fragen' },
+        { id: 3, label: 'AI-Qualifizierung', sub: 'Bedarf & Terminwahl' },
+        { id: 4, label: 'Lead-Übersicht', sub: 'Status & Google Calendar' },
+        { id: 5, label: 'Nachverfolgung', sub: 'Erinnerung & Auswertung' },
+      ],
+      processSteps: [
+        {
+          num: '01',
+          title: 'Neue Anfrage',
+          summary:
+            'Ein Besucher sendet das Kontaktformular auf der Landingpage ab. Das System erfasst Kontaktdaten, Projektbeschreibung und verfügbare Herkunftsdaten.',
+          mechanism: 'Datenbasis: Formular-Eingang + Kampagnen-Quelle',
+        },
+        {
+          num: '02',
+          title: 'Sofortige Rückmeldung',
+          summary:
+            'Eine automatische Bestätigung geht direkt heraus. In erweiterten Setups beantwortet ein AI-Assistent häufige Fragen und erfasst fehlende Eckdaten.',
+          mechanism: 'Reaktion: Sofortbestätigung / konfigurierbarer AI-Dialog',
+        },
+        {
+          num: '03',
+          title: 'Qualifizierung & Terminfindung',
+          summary:
+            'Der AI-Assistent klärt wichtige Eckdaten im Dialog und unterstützt bei der Terminwahl. Bei Kalender-Anbindung prüft er freie Zeiten und trägt den Termin nach Bestätigung ein.',
+          mechanism: 'Abgleich: Verfügbarkeit prüfen → Termin bestätigen',
+        },
+        {
+          num: '04',
+          title: 'Strukturierte Lead-Übersicht',
+          summary:
+            'Jeder Lead erhält einen eindeutigen Status. Vereinbarte Termine landen optional im Google Calendar; Sonderfälle bleiben für den persönlichen Rückruf markiert.',
+          mechanism: 'Ordnung: Status-Tracking + Warteschlange für manuellen Kontakt',
+        },
+        {
+          num: '05',
+          title: 'Nachverfolgung & Ergebnisse',
+          summary:
+            'Erinnerungen und Folgeschritte lassen sich gezielt auslösen. Rückmeldungen zu gewonnenen Aufträgen helfen dabei, den Erfolg der Anzeigen real zu bewerten.',
+          mechanism: 'Übersicht: Offene Fälle, Termine & Kampagnen-Feedback',
+        },
+      ],
+      workspaceTitle: 'Lead- & Termin-Übersicht',
+      workspaceDemoTag: 'Beispieldaten · Systemvorschau',
+      filterLabels: { all: 'Alle (5)', booked: 'Termine', manual: 'Manueller Kontakt' },
+      tableHeaders: {
+        lead: 'Interessent',
+        topic: 'Anliegen & Region',
+        source: 'Quelle',
+        status: 'Aktueller Status',
       },
-      step5Note:
-        '✓ Alle Projektdaten liegen geordnet vor. Ihr Servicetechniker kann direkt mit den passenden Infos in die Terminabstimmung starten.',
+      statuses: {
+        newLead: 'Neue Anfrage',
+        replySent: 'Rückmeldung gesendet',
+        inProgress: 'Gespräch läuft',
+        booked: 'Termin vereinbart',
+        manualNeeded: 'Manueller Kontakt nötig',
+      },
+      leads: [
+        {
+          id: 'lead-1',
+          name: 'Markus Hofer',
+          region: '8045 Graz',
+          topic: 'Luft-Wasser-Wärmepumpe (165 m²)',
+          source: 'Google Ads',
+          time: '14:28',
+          statusKey: 'booked',
+          note: 'Do, 21.05. · 10:00 Uhr bestätigt',
+        },
+        {
+          id: 'lead-2',
+          name: 'Sabine Gruber',
+          region: '4020 Linz',
+          topic: 'Heizungstausch Mehrfamilienhaus (Sonderlösung)',
+          source: 'Google Ads',
+          time: '13:45',
+          statusKey: 'manualNeeded',
+          note: 'Techniker-Rückruf erforderlich',
+        },
+        {
+          id: 'lead-3',
+          name: 'Thomas Krenn',
+          region: '9020 Klagenfurt',
+          topic: 'Ölheizung ersetzen · Einfamilienhaus',
+          source: 'Google Ads',
+          time: '12:10',
+          statusKey: 'inProgress',
+          note: 'AI fragt Baujahr & Heizkörper ab',
+        },
+        {
+          id: 'lead-4',
+          name: 'Elena Novak',
+          region: '5020 Salzburg',
+          topic: 'Neubau Wärmepumpe & Fußbodenheizung',
+          source: 'Meta Ads',
+          time: '11:04',
+          statusKey: 'replySent',
+          note: 'Erstbestätigung automatisch zugestellt',
+        },
+        {
+          id: 'lead-5',
+          name: 'Lukas Bauer',
+          region: '1190 Wien',
+          topic: 'Wartung & Effizienzcheck Wärmepumpe',
+          source: 'Google Ads',
+          time: '09:52',
+          statusKey: 'newLead',
+          note: 'Über Landingpage-Formular eingegangen',
+        },
+      ],
+      chatTitle: 'Dialog-Ablauf: Markus Hofer',
+      chatSubtitle: 'Konfigurierbarer AI-Assistent',
+      chatSenderLead: 'Interessent',
+      chatSenderAi: 'AI-Assistent',
+      chatMessages: {
+        formTag: 'Formular übermittelt · Quelle: Google Ads',
+        formPayload:
+          'Wärmepumpe · 8045 Graz · „Möchten unsere Ölheizung tauschen, ca. 165 m², Fußbodenheizung vorhanden.“',
+        msg1Time: '14:28',
+        msg1Text:
+          'Vielen Dank für Ihre Anfrage bei ThermoHaus. Für die Vorbereitung: Wann ist der Heizungstausch geplant und passt ein Vor-Ort-Termin nächste Woche?',
+        msg2Time: '14:30',
+        msg2Text:
+          'Umsetzung gerne im Sommer. Nächste Woche wäre mir Donnerstagvormittag am liebsten. Ist eine Förderung in der Steiermark möglich?',
+        msg3Time: '14:30',
+        msg3Text:
+          'Ja, je nach Anlage sind Bundes- und Landesförderungen prüfbar. Im Kalender ist Donnerstag, 21.05. um 10:00 Uhr frei – soll ich diesen Termin für die Besichtigung vormerken?',
+        msg4Time: '14:31',
+        msg4Text: 'Ja, Donnerstag 10:00 Uhr passt perfekt.',
+        msg5Time: '14:31',
+        msg5Text:
+          'Termin für Do, 21.05. um 10:00 Uhr vorgemerkt. Eine Bestätigung sowie eine Erinnerung vor dem Termin wurden eingeplant.',
+      },
+      calendarTitle: 'Termin- & Kalenderansicht',
+      calendarProvider: 'Google Calendar (optional)',
+      calendarMonth: 'Mai · KW 21',
+      calendarPendingText: 'Wartet auf Bestätigung eines Zeitfensters im Dialog.',
+      calendarBookedTitle: 'Vor-Ort-Besichtigung: Markus Hofer',
+      calendarBookedTime: 'Do, 21.05. · 10:00 – 10:45',
+      calendarBookedMeta: '8045 Graz · Wärmepumpe 165 m²',
+      calendarSlotFree1: 'Fr, 22.05. · 14:30 Uhr — Verfügbar',
+      calendarSlotFree2: 'Mo, 25.05. · 09:00 Uhr — Verfügbar',
+      manualQueueTitle: 'Fälle für manuellen Kontakt',
+      manualQueueLead: 'Sabine Gruber · 4020 Linz',
+      manualQueueReason: 'Sonderanlage im Mehrfamilienhaus — individuelle technische Klärung nötig.',
+      manualQueueAction: 'Status: Manueller Kontakt nötig (Rückruf durch Betrieb)',
+      followupTitle: 'Nachverfolgung & Auswertung',
+      followupItem1: 'Automatische Termin-Erinnerung 24 Std. vor Besichtigung (eingeplant)',
+      followupItem2: 'Erfasste Aufträge fließen in die Auswertung der Werbekampagnen zurück',
+      demoDisclaimer:
+        'Systemvorschau mit Beispieldaten: Automatische Antworten, AI-Qualifizierung, Kalenderabgleich und Erinnerungen werden je nach Paket individuell eingerichtet (keine aktivierte Live-Anbindung auf dieser Demoseite). Persönliche Kundenanrufe erfolgen durch Ihren Betrieb.',
       prevStep: 'Vorheriger Schritt',
       nextStep: 'Nächster Schritt',
-      footerLine: 'Geordnete Erstkontakte statt verpasster Rückrufe.',
+      footerLine: 'Strukturierte Bearbeitung vom ersten Klick bis zum vereinbarten Termin.',
     },
     s4: {
       bubble: '„Welche Anfragen entstehen daraus?“',
       heading: 'Messen, was wirklich zählt.',
       subtitle:
-        'Reine Klickzahlen zeigen noch keinen Erfolg. Sauberes Conversion-Tracking macht sichtbar, welche Suchbegriffe tatsächlich zu Formularanfragen oder Anrufen führen.',
+        'Reine Klickzahlen zeigen noch keinen Erfolg. Sauberes Conversion-Tracking macht sichtbar, was eine Anfrage kostet, wie gut Ihre Seite konvertiert und welche Kontakte tatsächlich zu Aufträgen führen.',
       eyebrow: 'SO WIRD CONVERSION-TRACKING AUSGEWERTET',
-      cardTitle: 'Messpunkte interaktiv ansehen',
-      cardBadge: 'Schematische Beispielwerte',
-      metrics: [
-        { key: 'klicks', label: 'Anzeigen-Klicks', val: 'Beispiel A', sub: 'Suchbegriff-Ebene' },
-        { key: 'besuche', label: 'Seiten-Aufrufe', val: 'Beispiel B', sub: 'Landingpage-Ladezeit' },
-        { key: 'anfragen', label: 'Conversions', val: 'Beispiel C', sub: 'Formular & Anrufklick' },
-        { key: 'cvr', label: 'Anfrage-Quote', val: 'Beispiel D', sub: 'Basis für Optimierung' },
-      ],
-      chartTitlePrefix: 'Beispielhafter Entwicklungsverlauf',
-      chartTimelineRange: 'Woche 1 → Woche 4',
-      chartWeeks: ['Start (Woche 1)', 'Woche 2', 'Woche 3', 'Auswertung (Woche 4)'],
+      cardTitle: 'Vier klare Kennzahlen statt allgemeiner Klickdaten',
+      cardBadge: 'Beispielhafte Demonstrationsdaten',
+      demoTag: 'Beispielhafte Demonstrationsdaten',
+      cardA: {
+        title: 'A – Kosten pro Anfrage',
+        mainValue: '50 €',
+        mainSub: 'pro Anfrage',
+        budgetLabel: 'Werbebudget',
+        budgetVal: '600 €',
+        leadsLabel: 'Anfragen',
+        leadsVal: '12',
+        resultLabel: 'Ergebnis',
+        resultVal: '50 € / Anfrage',
+        desc: 'Sehen Sie, wie viel Sie durchschnittlich für eine neue Kundenanfrage aufwenden.',
+      },
+      cardB: {
+        title: 'B – Conversion-Rate',
+        badge: '5 % Quote',
+        visitorsLabel: 'Landingpage-Besucher',
+        visitorsVal: '400',
+        funnelArrow: '5 % werden zu Anfragen',
+        leadsLabel: 'Abgesendete Formulare',
+        leadsVal: '20',
+        desc: 'Erkennen Sie, wie gut Ihre Landingpage Besucher in Anfragen verwandelt.',
+      },
+      cardC: {
+        title: 'C – Qualität der Anfragen',
+        badge: '60 % passend',
+        fitLabel: 'Passend',
+        fitVal: '12 Anfragen (60 %)',
+        unfitLabel: 'Nicht passend',
+        unfitVal: '8 Anfragen (40 %)',
+        desc: 'Unterscheiden Sie zwischen beliebigen Kontakten und Anfragen, die zu Ihrem Betrieb passen.',
+        note: 'Hinweis: Die Einschätzung hängt von den vom Betrieb erfassten Angaben ab (z. B. Leistung, Region & Projektbedarf) – keine automatische Bewertung.',
+      },
+      cardD: {
+        title: 'D – Vom Kontakt zum Auftrag',
+        badge: '3 Aufträge',
+        stages: [
+          { label: 'Eingegangene Anfragen', count: '20' },
+          { label: 'Vereinbarte Besichtigungen', count: '12' },
+          { label: 'Versendete Angebote', count: '8' },
+          { label: 'Gewonnene Aufträge', count: '3' },
+        ],
+        desc: 'Verfolgen Sie, welche Anfragen tatsächlich zu Aufträgen werden.',
+      },
       footnote:
-        '*Schematische Darstellung ohne reale Kundendaten. Bell´s Revenue richtet saubere Conversion-Ereignisse (Formularanfragen & Anrufklicks) datenschutzkonform in Ihrem Konto ein.',
+        '*Beispielhafte Demonstrationsdaten ohne reale Kundenergebnisse oder Umsatzversprechen. Formulare und Anrufklicks werden technisch über das Conversion-Tracking erfasst; Besichtigungen, Angebote, Aufträge und Qualitätsbewertungen stützen sich auf die Rückmeldungen Ihres Betriebs.',
       footerLine:
         'Klare Sicht darauf, wohin Ihr Budget fließt und welche Ergebnisse entstehen.',
     },
@@ -499,13 +794,13 @@ const COPY: Record<
       phaseLabels: ['Phase 01', 'Phase 02', 'Phase 03', 'Phase 04'],
       details: {
         analysieren: {
-          title: 'Echte Nutzerdaten und Suchmuster auswerten',
-          desc: 'Wir prüfen regelmäßig, welche Suchbegriffe von Interessenten tatsächlich eingetippt wurden und welche Anzeigen die höchste Aufmerksamkeit erzeugen.',
+          title: 'Kampagnendaten und Suchbegriffe auswerten',
+          desc: 'Wir prüfen regelmäßig, welche Suchbegriffe von Interessenten tatsächlich eingegeben wurden und welche Anzeigen relevante Anfragen auslösen.',
           boxTitle: 'Was wird analysiert?',
           bullets: [
             'Tatsächliche Google-Suchbegriffe',
             'Klickraten der Anzeigentexte',
-            'Verweildauer auf der Landingpage',
+            'Klickkosten, Impressionen & erfasste Formular-Conversions',
           ],
         },
         anpassen: {
@@ -556,7 +851,7 @@ const COPY: Record<
         {
           step: 'Schritt 3',
           title: 'Tracking',
-          desc: 'Misst vereinbarte Aktionen & liefert exakte Daten.',
+          desc: 'Misst vereinbarte Aktionen wie Formulare & Telefonklicks bei passender Einrichtung.',
         },
         {
           step: 'Schritt 4',
@@ -571,15 +866,14 @@ const COPY: Record<
       ],
       feedbackTitle: 'Kontinuierlicher Feedback-Loop',
       feedbackDesc:
-        'Jede neue Anfrage macht das Gesamtsystem schlauer: Erkenntnisse aus Messung & Vorqualifizierung fließen direkt zurück in schärfere Google-Anzeigen und höhere Landingpage-Abschlussquoten.',
-      feedbackBadge: 'Stetiger Lerneffekt ↺',
+        'Auswertbare Messdaten und Rückmeldungen des Betriebs fließen regelmäßig in die Optimierung von Anzeigen, Suchbegriffen und Landingpages ein.',
+      feedbackBadge: 'Datenbasierte Optimierung ↺',
       flexibilityStrong: 'Maximale Flexibilität:',
       flexibilityRest:
         ' Sie können einzelne Bausteine gezielt buchen oder das Gesamtsystem als durchdachtes Komplettpaket nutzen.',
     },
   },
   si: {
-    ctaButton: 'Zahtevajte brezplačni uvodni posvet',
     s1: {
       bubble: '„Kaj se dejansko zgodi po kliku?“',
       heading: 'Obiskovalci postanejo povpraševanja.',
@@ -637,8 +931,8 @@ const COPY: Record<
       steps: [
         { title: '1. Vidnost', desc: 'Aktivno iskanje na Googlu' },
         { title: '2. Ciljano oglaševanje', desc: 'Ustrezni obiskovalci' },
-        { title: '3. Pristajalna stran', desc: 'Enostavno povpraševanje' },
-        { title: '4. Merljiva povpraševanja', desc: 'Beleženje konverzij' },
+        { title: '3. Pristajalna stran', desc: 'Predogled ThermoHaus' },
+        { title: '4. E-poštno povpraševanje', desc: 'Neposredno v nabiralnik' },
       ],
       desktopQueryStep0: 'vgradnja toplotne črpalke maribor ponudba cena',
       desktopQueryOther: 'monter toplotne črpalke maribor',
@@ -682,30 +976,60 @@ const COPY: Record<
         callHintMobile: 'ali uporabite obrazec',
       },
       step2: {
-        title: 'Korak 3 – Prepričljiva pristajalna stran',
-        badge: 'Jasna struktura',
-        desc: 'Pristajalna stran natančno povzame iskano storitev, razumljivo pojasni ponudbo in omogoči stik brez odvečnih korakov.',
-        cardTitle: 'Namenska ciljna stran namesto splošne domače strani',
-        cardSub: 'Pregledna na telefonu in računalniku',
-        cardBadge: 'Fokusirano',
-        bullet1Label: 'Jasni odgovori:',
-        bullet1Text: 'Storitve, območje dela in potek sodelovanja na enem mestu.',
-        bullet2Label: 'Preprost stik:',
-        bullet2Text: 'Kratek obrazec ali gumb za takojšen klic vedno na vidnem mestu.',
-        bottomNote: 'Obiskovalci takoj prepoznajo, ali vaše podjetje ustreza njihovemu projektu.',
+        title: 'Korak 3 – Namenska pristajalna stran (Demo ThermoHaus)',
+        badge: 'Primer ciljne strani',
+        desc: 'Po kliku na oglas obiskovalci ne pristanejo na splošni domači strani, temveč na namenski pristajalni strani – prikazani na primeru podjetja ThermoHaus.',
+        brandName: 'ThermoHaus',
+        brandTag: 'Ogrevanje in toplotne črpalke · Avstrija',
+        pageBadge: 'Statični predogled strani',
+        heroEyebrow: 'Toplotne črpalke in menjava ogrevanja v vaši regiji',
+        heroHeadline: 'Sodobna toplotna črpalka za vaš dom – pregledno načrtovana in strokovno vgrajena.',
+        heroBody:
+          'Razmišljate o prehodu na toplotno črpalko ali menjavi starega ogrevanja? ThermoHaus lastnike hiš spremlja od ogleda na lokaciji do kakovostne izvedbe.',
+        trustPoints: [
+          'Osebno svetovanje na terenu',
+          'Pregledna ponudba brez ovinkov',
+          'Izvedba za eno- in večdružinske hiše',
+        ],
+        ctaLabel: 'Zahtevajte neobvezujoče svetovanje',
+        ctaSub: 'Kratek obrazec · Optimizirano za telefon in računalnik',
+        imageAlt: 'Sodobna avstrijska enodružinska hiša s toplotno črpalko – demo predogled ThermoHaus',
+        bottomNote: 'Statični demo prikaz namenske pristajalne strani za pretvorbo obiskovalcev v konkretna povpraševanja.',
       },
       step3: {
-        title: 'Korak 4 – Merljiva povpraševanja',
-        badge: 'Sledenje konverzijam',
-        desc: 'Oddana povpraševanja in kliki za klic se beležijo kot konverzije – da lahko kampanjo pregledno ovrednotimo in ciljano izboljšamo.',
-        cardTitle: 'Primer strukturiranega povpraševanja:',
-        row1Label: 'Kontakt:',
-        row1Value: 'Primer stranke — prošnja za povratni klic',
-        row2Label: 'Projekt:',
-        row2Value: 'Toplotna črpalka zrak–voda (enodružinska hiša)',
-        row3Label: 'Regija:',
-        row3Value: 'Štajerska / Maribor z okolico',
-        bottomNote: 'Vsako zabeleženo povpraševanje se vrne v analizo vaših iskalnih pojmov.',
+        title: 'Korak 4 – Strukturirano povpraševanje neposredno v nabiralnik',
+        badge: 'Primer e-pošte',
+        desc: 'Vsako novo povpraševanje iz obrazca se lahko samodejno posreduje na e-poštni naslov podjetja – tako nove stike takoj vidite v svojem nabiralniku, brez stalnega preverjanja spletne strani.',
+        inboxHeader: 'Prejeto · ThermoHaus (vzorec nabiralnika)',
+        demoBadge: 'Vzorec demonstracijskih podatkov',
+        subjectLabel: 'Zadeva:',
+        subjectText: 'Neue Anfrage – Wärmepumpeninstallation',
+        receivedLabel: 'Prejeto:',
+        receivedTime: '14.05.2026 ob 14:28',
+        fromLabel: 'Od:',
+        fromValue: 'Markus Hofer <markus.hofer@beispiel-mail.at>',
+        replyButton: 'Odgovori',
+        callButton: 'Pokliči',
+        fields: {
+          nameLabel: 'Stranka',
+          nameValue: 'Markus Hofer (vzorčni podatki)',
+          emailLabel: 'E-poštni naslov',
+          emailValue: 'markus.hofer@beispiel-mail.at',
+          phoneLabel: 'Telefonska številka',
+          phoneValue: '+43 664 123 45 67',
+          locationLabel: 'Kraj / poštna št.',
+          locationValue: '8045 Graz (Štajerska)',
+          typeLabel: 'Želena storitev',
+          typeValue: 'Nova toplotna črpalka za enodružinsko hišo',
+          timelineLabel: 'Želeni časovni okvir',
+          timelineValue: 'Izvedba predvidoma čez 3–4 mesece (poletje / jesen)',
+          descLabel: 'Kratek opis projekta',
+          descValue:
+            'Obstoječo oljno peč v enodružinski hiši (pribl. 165 m², letnik 1998, talno ogrevanje urejeno) želimo zamenjati s toplotno črpalko zrak–voda in prosimo za ogled na lokaciji.',
+        },
+        inboxFootnote:
+          'Vizualna demonstracija prejetega e-poštnega sporočila (na tej demo strani dejansko pošiljanje za ThermoHaus ni aktivno).',
+        bottomNote: 'Tako podjetje prejme vse ključne podatke o projektu urejeno neposredno po e-pošti.',
       },
       back: 'Nazaj',
       next: 'Naprej',
@@ -714,66 +1038,222 @@ const COPY: Record<
       footerLine: 'Načrtna vidnost natančno za tiste storitve, ki jih ponujate.',
     },
     s3: {
-      bubble: '„Kako poenostaviti celoten potek?“',
+      bubble: 'Potek po kliku na vaš oglas',
       heading: 'Manj ročnega dela. Bolje organizirana povpraševanja.',
-      subtitleBeforeStrong1: 'V paketih ',
-      subtitleAfterStrong1: ' in ',
-      subtitleAfterStrong2:
-        ' so prispela povpraševanja takoj potrjena ter z najpomembnejšimi podatki o projektu strukturirano posredovana vašemu podjetju.',
-      simIntro: 'Interaktivni simulator poteka: kliknite skozi korake',
-      tabs: ['1. Povpraševanje', '2. Odgovor', '3. Podatki', '4. Potrditev', '5. Predaja'],
-      chatHeader: 'Simulator: pogovor s stranko',
-      stepPrefix: 'Korak ',
-      stepTotal: ' od 5',
-      customerInitial: 'S',
-      msg1: '„Dober dan, staro oljno peč želimo zamenjati s toplotno črpalko in prosimo za ponudbo v Mariboru.“',
-      msg2: '„Hvala za vaše povpraševanje! Za pripravo ponudbe: kakšna je okvirna ogrevalna površina in kdaj načrtujete menjavo?“',
-      msg3: '„Približno 160 m² enodružinska hiša, talno ogrevanje že urejeno. Izvedba spomladi. Tel: 040 / 123 456.“',
-      msg4: '„Hvala za informacije! Naš servisni tehnik vas bo v kratkem kontaktiral za uskladitev primernega termina ogleda na lokaciji.“',
-      clickNextHint: 'Kliknite na „Naslednji korak“, da vidite nadaljevanje pogovora.',
-      leadSheetTitle: 'STRUKTURIRAN POVZETEK POVPRAŠEVANJA',
-      leadSheetSub: 'Samodejni zajem',
-      rows: {
-        customerLabel: 'Stranka:',
-        customerActive: 'Primer stranke (Maribor)',
-        customerWaiting: 'Čaka na povpraševanje...',
-        projectLabel: 'Projekt:',
-        projectActive: 'Menjava ogrevanja / Toplotna črpalka',
-        projectWaiting: 'Še odprto',
-        detailsLabel: 'Ključni podatki:',
-        detailsActive: '160 m² · Pomlad',
-        detailsWaiting: 'V pridobivanju',
-        statusLabel: 'Status:',
-        statusStep5: '✓ Pripravljeno za termin tehnika',
-        statusStep4: 'Potrdilo poslano stranki',
-        statusOtherPrefix: 'Faza ',
-        statusOtherSuffix: '/5 aktivna',
+      subtitle:
+        'Namesto razpršene e-pošte in pozabljenih povratnih klicev se zajem prek obrazca, takojšen odziv, opcijska AI-kvalifikacija, koledar in jasna evidenca povežejo v enoten sistem – nastavljen glede na izbrani paket in potrebe vašega podjetja.',
+      architectureLabel: 'Pretok podatkov v sistemu (kliknite skozi 5 korakov)',
+      flowNodes: [
+        { id: 1, label: 'Oglas & obrazec', sub: 'Zajem povpraševanja' },
+        { id: 2, label: 'Takojšen odziv', sub: 'Potrditev & vprašanja' },
+        { id: 3, label: 'AI-kvalifikacija', sub: 'Potrebe & termin' },
+        { id: 4, label: 'Evidenca leadov', sub: 'Status & Google Calendar' },
+        { id: 5, label: 'Nadaljnji stik', sub: 'Opomniki & rezultati' },
+      ],
+      processSteps: [
+        {
+          num: '01',
+          title: 'Novo povpraševanje',
+          summary:
+            'Obiskovalec prek landing pagea odda kontaktni obrazec. Sistem zabeleži kontaktne podatke, vsebino povpraševanja in razpoložljive podatke o viru pridobitve.',
+          mechanism: 'Osnova: podatki iz obrazca + vir oglaševanja',
+        },
+        {
+          num: '02',
+          title: 'Takojšen odziv',
+          summary:
+            'Sistem pošlje samodejno potrditev prejema. Pri naprednejši konfiguraciji AI-asistent odgovarja na pogosta vprašanja in zbira dodatne informacije o projektu.',
+          mechanism: 'Odziv: samodejna potrditev / nastavljiv AI-pogovor',
+        },
+        {
+          num: '03',
+          title: 'Kvalifikacija in dogovor',
+          summary:
+            'AI-asistent preveri ključne informacije in pomaga izbrati ustrezen termin. Če je povezan s koledarjem, preveri razpoložljivost in po potrditvi zabeleži rezervacijo.',
+          mechanism: 'Uskladitev: preverjanje koledarja → potrditev termina',
+        },
+        {
+          num: '04',
+          title: 'Organizirana evidenca',
+          summary:
+            'Vsak lead dobi jasen status. Dogovorjeni termini se lahko zapišejo v Google Calendar; primeri za osebno obravnavo ostanejo označeni za ročni stik.',
+          mechanism: 'Preglednost: sledenje statusu + seznam za ročni stik',
+        },
+        {
+          num: '05',
+          title: 'Nadaljnji stik in rezultati',
+          summary:
+            'Sistem lahko sproži opomnike in nadaljnja sporočila. Podatki o dejansko pridobljenih strankah omogočajo boljše vrednotenje rezultatov oglaševanja.',
+          mechanism: 'Nadzor: odprti primeri, termini & povratna informacija',
+        },
+      ],
+      workspaceTitle: 'Pregled leadov in terminov',
+      workspaceDemoTag: 'Vzorčni podatki · Predogled sistema',
+      filterLabels: { all: 'Vsi (5)', booked: 'Termini', manual: 'Ročni stik' },
+      tableHeaders: {
+        lead: 'Stranka',
+        topic: 'Povpraševanje & kraj',
+        source: 'Vir',
+        status: 'Trenutni status',
       },
-      step5Note:
-        '✓ Vsi podatki o projektu so pregledno zbrani. Vaš servisni tehnik lahko takoj začne z usklajevanjem termina na podlagi jasnih informacij.',
+      statuses: {
+        newLead: 'Novo povpraševanje',
+        replySent: 'Odziv poslan',
+        inProgress: 'Pogovor v teku',
+        booked: 'Termin dogovorjen',
+        manualNeeded: 'Potreben ročni stik',
+      },
+      leads: [
+        {
+          id: 'lead-1',
+          name: 'Markus Hofer',
+          region: '8045 Graz',
+          topic: 'Toplotna črpalka zrak–voda (165 m²)',
+          source: 'Google Ads',
+          time: '14:28',
+          statusKey: 'booked',
+          note: 'Čet, 21.05. · 10:00 potrjeno',
+        },
+        {
+          id: 'lead-2',
+          name: 'Sabine Gruber',
+          region: '4020 Linz',
+          topic: 'Menjava ogrevanja večstanovanjska hiša',
+          source: 'Google Ads',
+          time: '13:45',
+          statusKey: 'manualNeeded',
+          note: 'Potreben osebni klic tehnika',
+        },
+        {
+          id: 'lead-3',
+          name: 'Thomas Krenn',
+          region: '9020 Klagenfurt',
+          topic: 'Menjava oljne peči · Enodružinska hiša',
+          source: 'Google Ads',
+          time: '12:10',
+          statusKey: 'inProgress',
+          note: 'AI zbira letnik hiše in radiatorje',
+        },
+        {
+          id: 'lead-4',
+          name: 'Elena Novak',
+          region: '5020 Salzburg',
+          topic: 'Novogradnja toplotna črpalka & talno gretje',
+          source: 'Meta Ads',
+          time: '11:04',
+          statusKey: 'replySent',
+          note: 'Samodejno potrdilo poslano',
+        },
+        {
+          id: 'lead-5',
+          name: 'Lukas Bauer',
+          region: '1190 Wien',
+          topic: 'Servis in pregled toplotne črpalke',
+          source: 'Google Ads',
+          time: '09:52',
+          statusKey: 'newLead',
+          note: 'Oddano prek landing page obrazca',
+        },
+      ],
+      chatTitle: 'Potek pogovora: Markus Hofer',
+      chatSubtitle: 'Nastavljiv AI-asistent',
+      chatSenderLead: 'Stranka',
+      chatSenderAi: 'AI-asistent',
+      chatMessages: {
+        formTag: 'Obrazec oddan · Vir: Google Ads',
+        formPayload:
+          'Toplotna črpalka · 8045 Graz · „Želimo zamenjati oljno peč, pribl. 165 m², talno ogrevanje urejeno.“',
+        msg1Time: '14:28',
+        msg1Text:
+          'Hvala za vaše povpraševanje pri ThermoHaus. Za pripravo: kdaj načrtujete menjavo in ali vam ustreza ogled naslednji teden?',
+        msg2Time: '14:30',
+        msg2Text:
+          'Izvedbo načrtujemo poleti. Naslednji teden bi mi najbolj ustrezal četrtek dopoldne. Ali obstajajo subvencije?',
+        msg3Time: '14:30',
+        msg3Text:
+          'Da, glede na sistem je mogoče preveriti subvencije. V koledarju je prost četrtek, 21.05. ob 10:00 – naj ta termin zabeležim za ogled?',
+        msg4Time: '14:31',
+        msg4Text: 'Da, četrtek ob 10:00 popolnoma ustreza.',
+        msg5Time: '14:31',
+        msg5Text:
+          'Termin za čet, 21.05. ob 10:00 je potrjen. Potrdilo in opomnik pred ogledom sta vključena v razpored.',
+      },
+      calendarTitle: 'Koledar in razpored',
+      calendarProvider: 'Google Calendar (opcijsko)',
+      calendarMonth: 'Maj · Teden 21',
+      calendarPendingText: 'Čaka na potrditev izbranega termina v pogovoru.',
+      calendarBookedTitle: 'Ogled na lokaciji: Markus Hofer',
+      calendarBookedTime: 'Čet, 21.05. · 10:00 – 10:45',
+      calendarBookedMeta: '8045 Graz · Toplotna črpalka 165 m²',
+      calendarSlotFree1: 'Pet, 22.05. · 14:30 — Prosto',
+      calendarSlotFree2: 'Pon, 25.05. · 09:00 — Prosto',
+      manualQueueTitle: 'Primeri za ročni stik',
+      manualQueueLead: 'Sabine Gruber · 4020 Linz',
+      manualQueueReason: 'Posebna rešitev v večstanovanjski stavbi — potreben oseben tehnični posvet.',
+      manualQueueAction: 'Status: Potreben ročni stik (klic podjetja)',
+      followupTitle: 'Nadaljnji stik & rezultati',
+      followupItem1: 'Samodejni opomnik za termin 24 ur pred ogledom (načrtovano)',
+      followupItem2: 'Povratne informacije o pridobljenih strankah izboljšajo oceno oglaševanja',
+      demoDisclaimer:
+        'Predogled sistema z vzorčnimi podatki: samodejni odgovori, AI-kvalifikacija, povezava s koledarjem in opomniki se konfigurirajo glede na izbrani paket (na tej demo strani ni povezanih storitev v živo). Ročno kontaktiranje strank ostaja na strani podjetja.',
       prevStep: 'Prejšnji korak',
       nextStep: 'Naslednji korak',
-      footerLine: 'Urejeni prvi stiki namesto zgrešenih povratnih klicev.',
+      footerLine: 'Urejena obravnava od prvega klika do dogovorjenega termina.',
     },
     s4: {
       bubble: '„Katera povpraševanja nastanejo iz tega?“',
       heading: 'Merite tisto, kar zares šteje.',
       subtitle:
-        'Sami kliki še ne pomenijo uspeha. Natančno sledenje konverzijam pokaže, kateri iskalni pojmi dejansko prinašajo izpolnjene obrazce ali klice.',
+        'Sami kliki še ne pomenijo uspeha. Čisto sledenje konverzijam pokaže, koliko stane povpraševanje, kako uspešno stran pretvarja obiskovalce in kateri stiki dejansko vodijo do naročil.',
       eyebrow: 'KAKO SE OVREDNOTI SLEDENJE KONVERZIJAM',
-      cardTitle: 'Interaktivni pregled merilnih točk',
-      cardBadge: 'Shematski vzorčni podatki',
-      metrics: [
-        { key: 'klicks', label: 'Kliki na oglas', val: 'Primer A', sub: 'Raven iskalnih pojmov' },
-        { key: 'besuche', label: 'Ogledi strani', val: 'Primer B', sub: 'Hitrost nalaganja strani' },
-        { key: 'anfragen', label: 'Konverzije', val: 'Primer C', sub: 'Obrazec in klik za klic' },
-        { key: 'cvr', label: 'Stopnja povpraševanj', val: 'Primer D', sub: 'Osnova za optimizacijo' },
-      ],
-      chartTitlePrefix: 'Primer gibanja kazalnika',
-      chartTimelineRange: '1. teden → 4. teden',
-      chartWeeks: ['Začetek (1. teden)', '2. teden', '3. teden', 'Analiza (4. teden)'],
+      cardTitle: 'Štirje jasni kazalniki namesto splošnih klikov',
+      cardBadge: 'Beispielhafte Demonstrationsdaten · Vzorec podatkov',
+      demoTag: 'Vzorec demonstracijskih podatkov',
+      cardA: {
+        title: 'A – Strošek na povpraševanje',
+        mainValue: '50 €',
+        mainSub: 'na povpraševanje',
+        budgetLabel: 'Oglaševalski proračun',
+        budgetVal: '600 €',
+        leadsLabel: 'Povpraševanja',
+        leadsVal: '12',
+        resultLabel: 'Rezultat',
+        resultVal: '50 € / povpraševanje',
+        desc: 'Vidite, koliko povprečno namenite za eno novo povpraševanje.',
+      },
+      cardB: {
+        title: 'B – Konverzijska stopnja',
+        badge: '5 % stopnja',
+        visitorsLabel: 'Obiskovalci pristajalne strani',
+        visitorsVal: '400',
+        funnelArrow: '5 % postane povpraševanje',
+        leadsLabel: 'Oddani obrazci',
+        leadsVal: '20',
+        desc: 'Prepoznajte, kako dobro vaša pristajalna stran pretvarja obiskovalce v povpraševanja.',
+      },
+      cardC: {
+        title: 'C – Kakovost povpraševanj',
+        badge: '60 % ustreznih',
+        fitLabel: 'Ustrezna',
+        fitVal: '12 povpraševanj (60 %)',
+        unfitLabel: 'Neustrezna',
+        unfitVal: '8 povpraševanj (40 %)',
+        desc: 'Ločite med naključnimi stiki in povpraševanji, ki ustrezajo vašemu podjetju.',
+        note: 'Opomba: Ocena kakovosti je odvisna od podatkov, ki jih zabeleži podjetje (npr. ustreznost projekta, lokacija in potrebe) – ni samodejna funkcija.',
+      },
+      cardD: {
+        title: 'D – Od stika do naročila',
+        badge: '3 naročila',
+        stages: [
+          { label: 'Prejeta povpraševanja', count: '20' },
+          { label: 'Dogovorjeni ogledi', count: '12' },
+          { label: 'Poslane ponudbe', count: '8' },
+          { label: 'Pridobljena naročila', count: '3' },
+        ],
+        desc: 'Spremljajte, katera povpraševanja se dejansko spremenijo v naročila.',
+      },
       footnote:
-        '*Shematski prikaz brez resničnih podatkov strank. Bell´s Revenue v vašem računu nastavi čiste dogodke konverzij (oddaja obrazca in kliki za klic) skladno z varstvom podatkov.',
+        '*Vzorec demonstracijskih podatkov brez resničnih poslovnih rezultatov ali zagotovljenega prihodka. Oddani obrazci in kliki za klic se beležijo tehnično, medtem ko podatki o ogledih, ponudbah, naročilih in kakovosti temeljijo na povratnih informacijah podjetja.',
       footerLine: 'Jasen pregled nad tem, kam gre vaš proračun in kakšni rezultati nastajajo.',
     },
     s5: {
@@ -790,13 +1270,13 @@ const COPY: Record<
       phaseLabels: ['Faza 01', 'Faza 02', 'Faza 03', 'Faza 04'],
       details: {
         analysieren: {
-          title: 'Vrednotenje dejanskih podatkov uporabnikov in iskalnih vzorcev',
-          desc: 'Redno preverjamo, katere iskalne pojme so potencialne stranke dejansko vpisale in kateri oglasi pritegnejo največ pozornosti.',
+          title: 'Vrednotenje podatkov kampanj in iskalnih pojmov',
+          desc: 'Redno preverjamo, katere iskalne pojme so potencialne stranke dejansko vpisale in kateri oglasi sprožijo ustrezna povpraševanja.',
           boxTitle: 'Kaj analiziramo?',
           bullets: [
             'Dejanske iskalne pojme na Googlu',
             'Razmerje klikov pri besedilih oglasov',
-            'Čas zadrževanja na pristajalni strani',
+            'Stroške na klik, prikaze in zabeležene konverzije obrazcev',
           ],
         },
         anpassen: {
@@ -847,7 +1327,7 @@ const COPY: Record<
         {
           step: 'Korak 3',
           title: 'Sledenje',
-          desc: 'Meri dogovorjene aktivnosti in zagotavlja natančne podatke.',
+          desc: 'Meri dogovorjene aktivnosti, kot so obrazci in kliki za klic ob ustrezni nastavitvi.',
         },
         {
           step: 'Korak 4',
@@ -862,8 +1342,8 @@ const COPY: Record<
       ],
       feedbackTitle: 'Nenehna povratna zanka',
       feedbackDesc:
-        'Vsako novo povpraševanje izboljša celoten sistem: spoznanja iz meritev in predhodnega zajema se neposredno vračajo v natančnejše Google oglase in višjo uspešnost pristajalne strani.',
-      feedbackBadge: 'Stalno učenje ↺',
+        'Izmerjeni podatki in povratne informacije podjetja se redno uporabljajo pri optimizaciji oglasov, ključnih besed in pristajalnih strani.',
+      feedbackBadge: 'Podatkovna optimizacija ↺',
       flexibilityStrong: 'Največja prilagodljivost:',
       flexibilityRest:
         ' posamezne gradnike lahko vključite ciljano ali uporabite celoten sistem kot premišljen celovit paket.',
@@ -894,7 +1374,6 @@ const HandDrawnUnderline: React.FC<{ color?: string; className?: string }> = ({
 
 export const DetailedServices: React.FC<DetailedServicesProps> = ({
   language,
-  onCtaClick,
 }) => {
   const t = COPY[language];
 
@@ -923,16 +1402,10 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
   const [adsJourneyStep, setAdsJourneyStep] = useState<number>(0);
 
   // ---------------------------------------------------------------------------
-  // INTERACTIVE EXPERIENCE D: Communication Automation Simulator State
+  // INTERACTIVE EXPERIENCE D: SaaS Lead & Appointment System State
   // ---------------------------------------------------------------------------
   const [commSimStep, setCommSimStep] = useState<number>(1);
-
-  // ---------------------------------------------------------------------------
-  // INTERACTIVE EXPERIENCE E: Tracking Dashboard Metric Selector State
-  // ---------------------------------------------------------------------------
-  const [trackingMetric, setTrackingMetric] = useState<'klicks' | 'besuche' | 'anfragen' | 'cvr'>(
-    'anfragen'
-  );
+  const [leadFilter, setLeadFilter] = useState<'all' | 'booked' | 'manual'>('all');
 
   // ---------------------------------------------------------------------------
   // INTERACTIVE EXPERIENCE F: Continuous Optimization Stage State
@@ -940,8 +1413,6 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
   const [optStage, setOptStage] = useState<'analysieren' | 'anpassen' | 'messen' | 'verfeinern'>(
     'analysieren'
   );
-
-  const activeMetricObj = t.s4.metrics.find((m) => m.key === trackingMetric);
 
   return (
     <div className="w-full overflow-hidden">
@@ -1162,19 +1633,11 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
             </div>
           </div>
 
-          {/* Section Footer: Closing & CTA */}
-          <div className="pt-6 border-t border-slate-300/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center sm:text-left">
+          {/* Section Footer */}
+          <div className="pt-6 border-t border-slate-300/80">
+            <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center">
               {t.s1.footerLine}
             </p>
-            <button
-              type="button"
-              onClick={onCtaClick}
-              className="btn-swoop-primary !text-base !py-3 !px-7 shadow-md shrink-0"
-            >
-              <span>{t.ctaButton}</span>
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </button>
           </div>
         </div>
       </section>
@@ -1240,102 +1703,107 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
 
             {/* Interactive Step Content Box - Sized Wider & Stable Fixed Height Across Steps */}
             <div className="w-full rounded-[24px] sm:rounded-[32px] p-3.5 sm:p-7 bg-white border-2 sm:border-4 border-white shadow-2xl font-['Montserrat'] flex flex-col justify-between">
-              {/* Google Search Browser Container */}
+              {/* Steps 1 & 2: Google Search Container | Steps 3 & 4: Direct Landing Page & Email Inbox Previews */}
               <div className="rounded-2xl border border-slate-200 bg-[#FAFAFA] overflow-hidden shadow-xs mb-5">
-                {/* Desktop & Tablet Google Search Bar Header */}
-                <div className="hidden sm:block bg-white px-5 py-3 border-b border-slate-200">
-                  <div className="flex sm:items-center justify-between gap-2.5 mb-2.5">
-                    <div className="flex items-center gap-4 flex-1">
-                      <span className="text-2xl font-bold font-sans tracking-tight text-gray-800 select-none">
-                        Google
-                      </span>
+                {adsJourneyStep <= 1 && (
+                  <>
+                    {/* Desktop & Tablet Google Search Bar Header */}
+                    <div className="hidden sm:block bg-white px-5 py-3 border-b border-slate-200">
+                      <div className="flex sm:items-center justify-between gap-2.5 mb-2.5">
+                        <div className="flex items-center gap-4 flex-1">
+                          <span className="text-2xl font-bold font-sans tracking-tight text-gray-800 select-none">
+                            Google
+                          </span>
 
-                      <div className="flex-1 max-w-lg flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-300 bg-white shadow-xs">
-                        <Search className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                        <span className="text-xs text-gray-800 font-medium truncate">
-                          {adsJourneyStep === 0 ? t.s2.desktopQueryStep0 : t.s2.desktopQueryOther}
-                        </span>
-                        <div className="ml-auto flex items-center gap-1.5 text-gray-400 shrink-0 text-xs">
-                          <span className="cursor-pointer hover:text-gray-600">✕</span>
-                          <span className="text-slate-300">|</span>
-                          <span className="cursor-pointer hover:text-gray-600">🎙️</span>
-                          <span className="cursor-pointer hover:text-gray-600">📷</span>
+                          <div className="flex-1 max-w-lg flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-300 bg-white shadow-xs">
+                            <Search className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                            <span className="text-xs text-gray-800 font-medium truncate">
+                              {adsJourneyStep === 0 ? t.s2.desktopQueryStep0 : t.s2.desktopQueryOther}
+                            </span>
+                            <div className="ml-auto flex items-center gap-1.5 text-gray-400 shrink-0 text-xs">
+                              <span className="cursor-pointer hover:text-gray-600">✕</span>
+                              <span className="text-slate-300">|</span>
+                              <span className="cursor-pointer hover:text-gray-600">🎙️</span>
+                              <span className="cursor-pointer hover:text-gray-600">📷</span>
+                            </div>
+                          </div>
                         </div>
+
+                        <div className="flex items-center gap-2 text-xs text-gray-500">
+                          <span className="w-6 h-6 rounded-full bg-slate-100 text-gray-600 border border-slate-200 flex items-center justify-center font-bold text-[10px]">
+                            G
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Google Filter Sub-Tabs */}
+                      <div className="flex items-center gap-5 text-xs text-gray-500 pt-1 border-t border-slate-100 overflow-x-auto">
+                        <span className="font-semibold text-gray-900 pb-1.5 border-b-2 border-gray-900 flex items-center gap-1.5 cursor-pointer">
+                          <Search className="w-3 h-3 text-gray-800" />
+                          {t.s2.tabs.all}
+                        </span>
+                        <span className="pb-1.5 text-gray-500 hover:text-gray-800 cursor-pointer">
+                          {t.s2.tabs.images}
+                        </span>
+                        <span className="pb-1.5 text-gray-500 hover:text-gray-800 cursor-pointer">
+                          {t.s2.tabs.maps}
+                        </span>
+                        <span className="pb-1.5 text-gray-500 hover:text-gray-800 cursor-pointer">
+                          {t.s2.tabs.shopping}
+                        </span>
+                        <span className="pb-1.5 text-gray-500 hover:text-gray-800 cursor-pointer">
+                          {t.s2.tabs.videos}
+                        </span>
+                        <span className="pb-1.5 text-gray-500 hover:text-gray-800 cursor-pointer">
+                          {t.s2.tabs.news}
+                        </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs text-gray-500">
-                      <span className="w-6 h-6 rounded-full bg-slate-100 text-gray-600 border border-slate-200 flex items-center justify-center font-bold text-[10px]">
-                        G
-                      </span>
+                    {/* Mobile Dedicated Google Search Bar Header (Authentic mobile Google screen) */}
+                    <div className="block sm:hidden bg-white px-3.5 pt-2.5 pb-2 border-b border-slate-200">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xl font-bold font-sans tracking-tight text-gray-800 select-none">
+                          Google
+                        </span>
+                        <div className="w-6 h-6 rounded-full bg-slate-100 border border-slate-200 text-gray-700 flex items-center justify-center font-bold text-[10px]">
+                          G
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 px-3 py-2 rounded-full border border-slate-300 bg-white shadow-xs mb-2">
+                        <Search className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                        <span className="text-xs text-gray-800 font-medium truncate flex-1">
+                          {t.s2.mobileQuery}
+                        </span>
+                        <span className="text-gray-400 text-xs shrink-0">✕</span>
+                        <span className="text-slate-300 text-xs shrink-0">|</span>
+                        <span className="text-xs shrink-0">🎙️</span>
+                      </div>
+
+                      <div className="flex items-center gap-4 text-xs text-gray-500 pt-1.5 border-t border-slate-100 overflow-x-auto no-scrollbar whitespace-nowrap">
+                        <span className="font-semibold text-gray-900 pb-1 border-b-2 border-gray-900 flex items-center gap-1 shrink-0">
+                          <Search className="w-3 h-3 text-gray-800" />
+                          {t.s2.tabs.all}
+                        </span>
+                        <span className="pb-1 text-gray-500 shrink-0">{t.s2.tabs.images}</span>
+                        <span className="pb-1 text-gray-500 shrink-0">{t.s2.tabs.maps}</span>
+                        <span className="pb-1 text-gray-500 shrink-0">{t.s2.tabs.shopping}</span>
+                        <span className="pb-1 text-gray-500 shrink-0">{t.s2.tabs.videos}</span>
+                      </div>
                     </div>
-                  </div>
+                  </>
+                )}
 
-                  {/* Google Filter Sub-Tabs */}
-                  <div className="flex items-center gap-5 text-xs text-gray-500 pt-1 border-t border-slate-100 overflow-x-auto">
-                    <span className="font-semibold text-gray-900 pb-1.5 border-b-2 border-gray-900 flex items-center gap-1.5 cursor-pointer">
-                      <Search className="w-3 h-3 text-gray-800" />
-                      {t.s2.tabs.all}
-                    </span>
-                    <span className="pb-1.5 text-gray-500 hover:text-gray-800 cursor-pointer">
-                      {t.s2.tabs.images}
-                    </span>
-                    <span className="pb-1.5 text-gray-500 hover:text-gray-800 cursor-pointer">
-                      {t.s2.tabs.maps}
-                    </span>
-                    <span className="pb-1.5 text-gray-500 hover:text-gray-800 cursor-pointer">
-                      {t.s2.tabs.shopping}
-                    </span>
-                    <span className="pb-1.5 text-gray-500 hover:text-gray-800 cursor-pointer">
-                      {t.s2.tabs.videos}
-                    </span>
-                    <span className="pb-1.5 text-gray-500 hover:text-gray-800 cursor-pointer">
-                      {t.s2.tabs.news}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Mobile Dedicated Google Search Bar Header (Authentic mobile Google screen) */}
-                <div className="block sm:hidden bg-white px-3.5 pt-2.5 pb-2 border-b border-slate-200">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xl font-bold font-sans tracking-tight text-gray-800 select-none">
-                      Google
-                    </span>
-                    <div className="w-6 h-6 rounded-full bg-slate-100 border border-slate-200 text-gray-700 flex items-center justify-center font-bold text-[10px]">
-                      G
+                {/* Step Content Canvas */}
+                <div className="p-3.5 sm:p-5">
+                  {adsJourneyStep <= 1 && (
+                    <div className="text-[10px] text-gray-400 font-sans mb-3">
+                      {t.s2.schematicLabel}
                     </div>
-                  </div>
+                  )}
 
-                  <div className="flex items-center gap-2 px-3 py-2 rounded-full border border-slate-300 bg-white shadow-xs mb-2">
-                    <Search className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                    <span className="text-xs text-gray-800 font-medium truncate flex-1">
-                      {t.s2.mobileQuery}
-                    </span>
-                    <span className="text-gray-400 text-xs shrink-0">✕</span>
-                    <span className="text-slate-300 text-xs shrink-0">|</span>
-                    <span className="text-xs shrink-0">🎙️</span>
-                  </div>
-
-                  <div className="flex items-center gap-4 text-xs text-gray-500 pt-1.5 border-t border-slate-100 overflow-x-auto no-scrollbar whitespace-nowrap">
-                    <span className="font-semibold text-gray-900 pb-1 border-b-2 border-gray-900 flex items-center gap-1 shrink-0">
-                      <Search className="w-3 h-3 text-gray-800" />
-                      {t.s2.tabs.all}
-                    </span>
-                    <span className="pb-1 text-gray-500 shrink-0">{t.s2.tabs.images}</span>
-                    <span className="pb-1 text-gray-500 shrink-0">{t.s2.tabs.maps}</span>
-                    <span className="pb-1 text-gray-500 shrink-0">{t.s2.tabs.shopping}</span>
-                    <span className="pb-1 text-gray-500 shrink-0">{t.s2.tabs.videos}</span>
-                  </div>
-                </div>
-
-                {/* Google Search Results Canvas - Same Stable Size Across All Steps */}
-                <div className="p-3 sm:p-5">
-                  <div className="text-[10px] text-gray-400 font-sans mb-3">
-                    {t.s2.schematicLabel}
-                  </div>
-
-                  {/* Fixed-height Step Container so the window never shifts or jumps */}
-                  <div className="min-h-[300px] sm:h-[300px] flex flex-col justify-between">
+                  <div className="min-h-[300px] flex flex-col justify-between">
                     {adsJourneyStep === 0 && (
                       <div className="h-full flex flex-col justify-between space-y-3">
                         <div>
@@ -1485,87 +1953,228 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
                     )}
 
                     {adsJourneyStep === 2 && (
-                      <div className="h-full flex flex-col justify-between space-y-3">
+                      <div className="flex flex-col justify-between space-y-3.5">
                         <div>
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 pb-2 border-b border-slate-200 mb-2">
                             <div className="font-['Lilita_One'] text-base sm:text-lg text-gray-900">
                               {t.s2.step2.title}
                             </div>
-                            <span className="text-[10px] sm:text-[11px] bg-[#F1F3F5] text-gray-700 px-2.5 py-0.5 rounded-full font-bold border border-slate-200 self-start sm:self-auto shrink-0">
+                            <span className="text-[10px] sm:text-[11px] bg-[#EEF8F8] text-[#1F6B6F] px-2.5 py-0.5 rounded-full font-bold border border-[#57BBBD]/40 self-start sm:self-auto shrink-0">
                               {t.s2.step2.badge}
                             </span>
                           </div>
 
-                          <p className="text-xs text-gray-600 leading-relaxed mb-3">
+                          <p className="text-xs text-gray-600 leading-relaxed">
                             {t.s2.step2.desc}
                           </p>
                         </div>
 
-                        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F8F9FA] border border-slate-200 space-y-2 flex-1 flex flex-col justify-between">
-                          <div className="flex items-center justify-between">
-                            <div>
-                              <div className="font-bold text-xs sm:text-sm text-gray-900">
-                                {t.s2.step2.cardTitle}
-                              </div>
-                              <div className="text-[10px] sm:text-[11px] text-gray-500">
-                                {t.s2.step2.cardSub}
-                              </div>
+                        {/* Static Dedicated ThermoHaus Landing Page Preview */}
+                        <div className="rounded-2xl border-2 border-slate-200 bg-white overflow-hidden shadow-md">
+                          {/* Page Internal Brand Header (not a browser or Google Search) */}
+                          <div className="bg-[#122526] text-white px-4 py-2.5 flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="font-['Lilita_One'] text-base sm:text-lg text-white tracking-tight">
+                                Thermo<span className="text-[#FF9F1C]">Haus</span>
+                              </span>
+                              <span className="hidden sm:inline text-[11px] text-slate-300 truncate">
+                                · {t.s2.step2.brandTag}
+                              </span>
                             </div>
-                            <span className="text-[10px] sm:text-[11px] bg-white text-gray-800 font-bold px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-lg border border-slate-200 shrink-0">
-                              {t.s2.step2.cardBadge}
+                            <span className="text-[10px] font-bold bg-white/10 text-[#EEF8F8] px-2.5 py-1 rounded-full border border-white/15 shrink-0">
+                              {t.s2.step2.pageBadge}
                             </span>
                           </div>
-                          <div className="p-2.5 sm:p-3 bg-white rounded-xl border border-slate-200 text-xs text-gray-700 space-y-1">
-                            <div>
-                              ✓ <strong>{t.s2.step2.bullet1Label}</strong> {t.s2.step2.bullet1Text}
+
+                          {/* Landing Page Hero Split */}
+                          <div className="grid grid-cols-1 md:grid-cols-12">
+                            <div className="md:col-span-5 relative bg-slate-100">
+                              <img
+                                src={thermoHausImg}
+                                alt={t.s2.step2.imageAlt}
+                                className="w-full h-44 sm:h-52 md:h-full object-cover"
+                                loading="lazy"
+                              />
                             </div>
-                            <div>
-                              ✓ <strong>{t.s2.step2.bullet2Label}</strong> {t.s2.step2.bullet2Text}
+
+                            <div className="md:col-span-7 p-4 sm:p-5 bg-gradient-to-br from-[#EEF8F8] to-white flex flex-col justify-between space-y-3">
+                              <div className="space-y-2">
+                                <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#1F6B6F]">
+                                  {t.s2.step2.heroEyebrow}
+                                </div>
+                                <h4 className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] leading-snug">
+                                  {t.s2.step2.heroHeadline}
+                                </h4>
+                                <p className="text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+                                  {t.s2.step2.heroBody}
+                                </p>
+                              </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-[11px] text-[#122526] font-medium">
+                                {t.s2.step2.trustPoints.map((pt, i) => (
+                                  <div
+                                    key={i}
+                                    className="px-2.5 py-1.5 rounded-xl bg-white border border-[#57BBBD]/30 flex items-center gap-1.5"
+                                  >
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-[#43A4AA] shrink-0" />
+                                    <span className="leading-tight">{pt}</span>
+                                  </div>
+                                ))}
+                              </div>
+
+                              <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-2">
+                                <div className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#FF9F1C] text-[#122526] font-['Lilita_One'] text-xs sm:text-sm shadow-sm text-center select-none">
+                                  <span>{t.s2.step2.ctaLabel}</span>
+                                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                                </div>
+                                <span className="text-[10px] text-slate-500">
+                                  {t.s2.step2.ctaSub}
+                                </span>
+                              </div>
                             </div>
                           </div>
-                          <div className="text-[10px] sm:text-[11px] text-gray-500">
-                            {t.s2.step2.bottomNote}
-                          </div>
+                        </div>
+
+                        <div className="text-[11px] text-gray-500">
+                          {t.s2.step2.bottomNote}
                         </div>
                       </div>
                     )}
 
                     {adsJourneyStep === 3 && (
-                      <div className="h-full flex flex-col justify-between space-y-3">
+                      <div className="flex flex-col justify-between space-y-3.5">
                         <div>
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 pb-2 border-b border-slate-200 mb-2">
                             <div className="font-['Lilita_One'] text-base sm:text-lg text-gray-900">
                               {t.s2.step3.title}
                             </div>
-                            <span className="text-[10px] sm:text-[11px] bg-[#F1F3F5] text-gray-700 px-2.5 py-0.5 rounded-full font-bold border border-slate-200 self-start sm:self-auto shrink-0">
+                            <span className="text-[10px] sm:text-[11px] bg-[#EEF8F8] text-[#1F6B6F] px-2.5 py-0.5 rounded-full font-bold border border-[#57BBBD]/40 self-start sm:self-auto shrink-0">
                               {t.s2.step3.badge}
                             </span>
                           </div>
 
-                          <p className="text-xs text-gray-600 leading-relaxed mb-3">
+                          <p className="text-xs text-gray-600 leading-relaxed">
                             {t.s2.step3.desc}
                           </p>
                         </div>
 
-                        <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F8F9FA] border border-slate-200 text-xs text-gray-800 space-y-2 flex-1 flex flex-col justify-between">
-                          <div className="flex items-center gap-2 font-bold text-gray-900">
-                            <CheckCircle2 className="w-4 h-4 text-gray-800 shrink-0" />
-                            <span>{t.s2.step3.cardTitle}</span>
-                          </div>
-                          <div className="p-2.5 sm:p-3 bg-white rounded-xl border border-slate-200 text-xs space-y-1 text-gray-700">
-                            <div>
-                              <strong>{t.s2.step3.row1Label}</strong> {t.s2.step3.row1Value}
+                        {/* Realistic Static Business Email Inbox Mockup */}
+                        <div className="rounded-2xl border-2 border-slate-200 bg-white overflow-hidden shadow-md">
+                          {/* Inbox Top Bar */}
+                          <div className="bg-[#122526] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2 text-xs font-semibold">
+                              <Mail className="w-4 h-4 text-[#57BBBD] shrink-0" />
+                              <span>{t.s2.step3.inboxHeader}</span>
                             </div>
-                            <div>
-                              <strong>{t.s2.step3.row2Label}</strong> {t.s2.step3.row2Value}
+                            <span className="text-[10px] font-bold bg-[#FF9F1C] text-[#122526] px-2.5 py-0.5 rounded-full shrink-0">
+                              {t.s2.step3.demoBadge}
+                            </span>
+                          </div>
+
+                          {/* Email Subject & Action Row */}
+                          <div className="px-4 py-3 bg-[#F8F9FA] border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="space-y-1 min-w-0">
+                              <div className="text-xs sm:text-sm font-bold text-[#122526] break-words">
+                                <span className="text-slate-500 font-semibold mr-1.5">
+                                  {t.s2.step3.subjectLabel}
+                                </span>
+                                {t.s2.step3.subjectText}
+                              </div>
+                              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600">
+                                <span>
+                                  <strong>{t.s2.step3.fromLabel}</strong> {t.s2.step3.fromValue}
+                                </span>
+                                <span className="inline-flex items-center gap-1 text-slate-500">
+                                  <Calendar className="w-3 h-3 text-[#43A4AA]" />
+                                  {t.s2.step3.receivedLabel} {t.s2.step3.receivedTime}
+                                </span>
+                              </div>
                             </div>
-                            <div>
-                              <strong>{t.s2.step3.row3Label}</strong> {t.s2.step3.row3Value}
+
+                            {/* Static Reply / Call Visual Actions */}
+                            <div className="flex items-center gap-2 shrink-0 select-none">
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#57BBBD] text-[#122526] text-xs font-bold shadow-xs">
+                                <Reply className="w-3.5 h-3.5" />
+                                {t.s2.step3.replyButton}
+                              </span>
+                              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-[#122526] text-xs font-semibold">
+                                <Phone className="w-3.5 h-3.5 text-[#43A4AA]" />
+                                {t.s2.step3.callButton}
+                              </span>
                             </div>
                           </div>
-                          <div className="text-[10px] sm:text-[11px] text-gray-500">
-                            {t.s2.step3.bottomNote}
+
+                          {/* Structured Lead Details Inside Email Body */}
+                          <div className="p-4 space-y-3 text-xs">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                              <div className="p-2.5 rounded-xl bg-[#F8F8F8] border border-slate-200">
+                                <div className="text-[10px] font-bold uppercase text-slate-400">
+                                  {t.s2.step3.fields.nameLabel}
+                                </div>
+                                <div className="font-semibold text-[#122526] mt-0.5">
+                                  {t.s2.step3.fields.nameValue}
+                                </div>
+                              </div>
+                              <div className="p-2.5 rounded-xl bg-[#F8F8F8] border border-slate-200">
+                                <div className="text-[10px] font-bold uppercase text-slate-400">
+                                  {t.s2.step3.fields.emailLabel}
+                                </div>
+                                <div className="font-semibold text-[#122526] mt-0.5 break-all">
+                                  {t.s2.step3.fields.emailValue}
+                                </div>
+                              </div>
+                              <div className="p-2.5 rounded-xl bg-[#F8F8F8] border border-slate-200">
+                                <div className="text-[10px] font-bold uppercase text-slate-400">
+                                  {t.s2.step3.fields.phoneLabel}
+                                </div>
+                                <div className="font-semibold text-[#122526] mt-0.5">
+                                  {t.s2.step3.fields.phoneValue}
+                                </div>
+                              </div>
+                              <div className="p-2.5 rounded-xl bg-[#F8F8F8] border border-slate-200">
+                                <div className="text-[10px] font-bold uppercase text-slate-400 flex items-center gap-1">
+                                  <MapPin className="w-3 h-3 text-[#43A4AA]" />
+                                  {t.s2.step3.fields.locationLabel}
+                                </div>
+                                <div className="font-semibold text-[#122526] mt-0.5">
+                                  {t.s2.step3.fields.locationValue}
+                                </div>
+                              </div>
+                              <div className="p-2.5 rounded-xl bg-[#EEF8F8] border border-[#57BBBD]/40">
+                                <div className="text-[10px] font-bold uppercase text-[#1F6B6F]">
+                                  {t.s2.step3.fields.typeLabel}
+                                </div>
+                                <div className="font-semibold text-[#122526] mt-0.5">
+                                  {t.s2.step3.fields.typeValue}
+                                </div>
+                              </div>
+                              <div className="p-2.5 rounded-xl bg-[#F8F8F8] border border-slate-200">
+                                <div className="text-[10px] font-bold uppercase text-slate-400">
+                                  {t.s2.step3.fields.timelineLabel}
+                                </div>
+                                <div className="font-semibold text-[#122526] mt-0.5">
+                                  {t.s2.step3.fields.timelineValue}
+                                </div>
+                              </div>
+                            </div>
+
+                            <div className="p-3 rounded-xl bg-[#F8F8F8] border border-slate-200">
+                              <div className="text-[10px] font-bold uppercase text-slate-400 mb-1">
+                                {t.s2.step3.fields.descLabel}
+                              </div>
+                              <p className="text-xs text-slate-700 leading-relaxed">
+                                {t.s2.step3.fields.descValue}
+                              </p>
+                            </div>
+
+                            <div className="text-[10px] text-slate-500 pt-0.5">
+                              {t.s2.step3.inboxFootnote}
+                            </div>
                           </div>
+                        </div>
+
+                        <div className="text-[11px] text-gray-500">
+                          {t.s2.step3.bottomNote}
                         </div>
                       </div>
                     )}
@@ -1603,26 +2212,17 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
           </div>
 
           {/* Section Footer */}
-          <div className="pt-6 border-t border-[#122526]/15 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center sm:text-left">
+          <div className="pt-6 border-t border-[#122526]/15">
+            <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center">
               {t.s2.footerLine}
             </p>
-            <button
-              type="button"
-              onClick={onCtaClick}
-              className="btn-swoop-primary !text-base !py-3 !px-7 shadow-md shrink-0"
-            >
-              <span>{t.ctaButton}</span>
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </button>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SERVICE 3: COMMUNICATION AUTOMATION
+          SERVICE 3: LEAD MANAGEMENT & AUTOMATION SYSTEM (SaaS Showcase)
           Background: LIGHT (#FFFFFF)
-          Features: Interactive Conversation Simulator (D)
           ========================================================================= */}
       <section
         id="service-communication"
@@ -1631,9 +2231,8 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Section Header */}
           <div className="max-w-3xl mb-12 relative">
-            {/* Cloud speech bubble placed cleanly above heading */}
-            <div className="inline-flex mb-3.5 bg-[#122526] text-white px-3.5 py-1.5 rounded-2xl rounded-bl-none shadow-md border-2 border-[#57BBBD] items-center gap-2 text-xs font-bold font-['Montserrat'] rotate-1">
-              <span className="text-[#FF9F1C]">⚡</span>
+            <div className="inline-flex mb-3.5 bg-[#122526] text-white px-3.5 py-1.5 rounded-2xl rounded-bl-none shadow-md border-2 border-[#57BBBD] items-center gap-2 text-xs font-bold font-['Montserrat']">
+              <Workflow className="w-3.5 h-3.5 text-[#FF9F1C]" />
               <span>{t.s3.bubble}</span>
             </div>
 
@@ -1642,190 +2241,591 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
             </h2>
 
             <p className="text-base sm:text-lg text-[#122526]/85 font-['Montserrat'] font-medium leading-relaxed">
-              {t.s3.subtitleBeforeStrong1}
-              <strong>ADVANCED</strong>
-              {t.s3.subtitleAfterStrong1}
-              <strong>PREMIUM</strong>
-              {t.s3.subtitleAfterStrong2}
+              {t.s3.subtitle}
             </p>
             <HandDrawnUnderline color="#FF9F1C" className="w-44 h-3 mt-1" />
           </div>
 
-          {/* INTERACTIVE EXPERIENCE D: Interactive Conversation Simulator */}
-          <div className="mb-14">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#43A4AA] mb-4 font-['Montserrat']">
-              {t.s3.simIntro}
-            </div>
+          {/* Connected SaaS Product Presentation */}
+          <div className="mb-14 bg-[#F8F8F8] border border-slate-200 rounded-[28px] p-4 sm:p-7 font-['Montserrat']">
 
-            {/* 5 Progress Tabs */}
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-6 font-['Montserrat']">
-              {t.s3.tabs.map((label, idx) => {
-                const stepNum = idx + 1;
-                return (
-                  <button
-                    type="button"
-                    key={stepNum}
-                    onClick={() => setCommSimStep(stepNum)}
-                    className={`p-2.5 rounded-xl text-center text-xs font-bold transition-all cursor-pointer ${
-                      commSimStep === stepNum
-                        ? 'bg-[#122526] text-white shadow-md'
-                        : 'bg-[#EEF8F8] text-[#1F6B6F] hover:bg-[#57BBBD]/20'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Simulated Live Viewport */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#F8F8F8] p-6 sm:p-8 rounded-[32px] border-2 border-slate-200">
-              {/* Left: Chat Window */}
-              <div className="lg:col-span-6 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4 font-['Montserrat']">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100 text-xs">
-                  <span className="font-bold text-[#122526]">{t.s3.chatHeader}</span>
-                  <span className="text-[10px] bg-[#EEF8F8] text-[#1F6B6F] px-2.5 py-0.5 rounded-full font-bold border border-[#57BBBD]/30">
-                    {t.s3.stepPrefix}
-                    {commSimStep}
-                    {t.s3.stepTotal}
-                  </span>
-                </div>
-
-                {commSimStep >= 1 && (
-                  <div className="flex items-start gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-[#122526] text-white flex items-center justify-center text-xs font-bold shrink-0">
-                      {t.s3.customerInitial}
-                    </div>
-                    <div className="p-3 rounded-2xl rounded-tl-none bg-slate-100 text-xs text-slate-800 shadow-xs max-w-sm">
-                      {t.s3.msg1}
-                    </div>
-                  </div>
-                )}
-
-                {commSimStep >= 2 && (
-                  <div className="flex items-start gap-2.5 flex-row-reverse">
-                    <div className="w-7 h-7 rounded-full bg-[#57BBBD] text-[#122526] flex items-center justify-center text-xs font-bold shrink-0">
-                      ⚡
-                    </div>
-                    <div className="p-3 rounded-2xl rounded-tr-none bg-[#122526] text-white text-xs shadow-xs max-w-sm">
-                      {t.s3.msg2}
-                    </div>
-                  </div>
-                )}
-
-                {commSimStep >= 3 && (
-                  <div className="flex items-start gap-2.5">
-                    <div className="w-7 h-7 rounded-full bg-[#122526] text-white flex items-center justify-center text-xs font-bold shrink-0">
-                      {t.s3.customerInitial}
-                    </div>
-                    <div className="p-3 rounded-2xl rounded-tl-none bg-slate-100 text-xs text-slate-800 shadow-xs max-w-sm">
-                      {t.s3.msg3}
-                    </div>
-                  </div>
-                )}
-
-                {commSimStep >= 4 && (
-                  <div className="flex items-start gap-2.5 flex-row-reverse">
-                    <div className="w-7 h-7 rounded-full bg-[#57BBBD] text-[#122526] flex items-center justify-center text-xs font-bold shrink-0">
-                      ⚡
-                    </div>
-                    <div className="p-3 rounded-2xl rounded-tr-none bg-[#122526] text-white text-xs shadow-xs max-w-sm">
-                      {t.s3.msg4}
-                    </div>
-                  </div>
-                )}
-
-                {commSimStep < 4 && (
-                  <div className="p-3 bg-slate-50 rounded-xl text-center text-xs text-slate-400 italic">
-                    {t.s3.clickNextHint}
-                  </div>
-                )}
+            {/* 1. Connected Data-Flow Pipeline Strip */}
+            <div className="pb-5 mb-5 border-b border-slate-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#1F6B6F]">
+                  {t.s3.architectureLabel}
+                </span>
+                <span className="text-xs font-medium text-slate-500">
+                  {t.s3.workspaceDemoTag}
+                </span>
               </div>
 
-              {/* Right: Handover State */}
-              <div className="lg:col-span-6 bg-[#122526] text-white p-6 rounded-2xl shadow-xl border-2 border-[#57BBBD] font-['Montserrat'] space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-white/10 gap-2">
-                  <span className="text-xs font-bold text-[#57BBBD] uppercase font-mono">
-                    {t.s3.leadSheetTitle}
-                  </span>
-                  <span className="text-[10px] text-slate-400 shrink-0">{t.s3.leadSheetSub}</span>
-                </div>
-
-                <div className="space-y-2 text-xs">
-                  <div className="p-2.5 bg-white/5 rounded-xl border border-white/10 flex justify-between gap-2">
-                    <span className="text-slate-400">{t.s3.rows.customerLabel}</span>
-                    <span className="font-bold text-right">
-                      {commSimStep >= 1 ? t.s3.rows.customerActive : t.s3.rows.customerWaiting}
-                    </span>
-                  </div>
-                  <div className="p-2.5 bg-white/5 rounded-xl border border-white/10 flex justify-between gap-2">
-                    <span className="text-slate-400">{t.s3.rows.projectLabel}</span>
-                    <span className="font-bold text-[#FF9F1C] text-right">
-                      {commSimStep >= 1 ? t.s3.rows.projectActive : t.s3.rows.projectWaiting}
-                    </span>
-                  </div>
-                  <div className="p-2.5 bg-white/5 rounded-xl border border-white/10 flex justify-between gap-2">
-                    <span className="text-slate-400">{t.s3.rows.detailsLabel}</span>
-                    <span className="font-bold text-right">
-                      {commSimStep >= 3 ? t.s3.rows.detailsActive : t.s3.rows.detailsWaiting}
-                    </span>
-                  </div>
-                  <div className="p-2.5 bg-white/5 rounded-xl border border-white/10 flex justify-between gap-2">
-                    <span className="text-slate-400">{t.s3.rows.statusLabel}</span>
-                    <span className="font-bold text-[#57BBBD] text-right">
-                      {commSimStep === 5
-                        ? t.s3.rows.statusStep5
-                        : commSimStep === 4
-                        ? t.s3.rows.statusStep4
-                        : `${t.s3.rows.statusOtherPrefix}${commSimStep}${t.s3.rows.statusOtherSuffix}`}
-                    </span>
-                  </div>
-                </div>
-
-                {commSimStep === 5 && (
-                  <div className="p-2.5 bg-[#57BBBD]/20 rounded-xl text-xs text-[#EEF8F8] border border-[#57BBBD]/40">
-                    {t.s3.step5Note}
-                  </div>
-                )}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 items-stretch">
+                {t.s3.flowNodes.map((node, idx) => {
+                  const isActive = commSimStep === node.id;
+                  const NodeIcon =
+                    idx === 0
+                      ? FileText
+                      : idx === 1
+                      ? Mail
+                      : idx === 2
+                      ? MessageSquare
+                      : idx === 3
+                      ? UserCheck
+                      : Bell;
+                  return (
+                    <div key={node.id} className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setCommSimStep(node.id)}
+                        aria-current={isActive ? 'step' : undefined}
+                        className={`flex-1 h-full text-left px-3.5 py-2.5 rounded-xl border transition-colors duration-200 cursor-pointer flex items-center gap-2.5 ${
+                          isActive
+                            ? 'bg-[#122526] text-white border-[#122526] shadow-sm'
+                            : 'bg-white text-[#122526] border-slate-200 hover:border-[#57BBBD] hover:bg-[#EEF8F8]/40'
+                        }`}
+                      >
+                        <div
+                          className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors duration-200 ${
+                            isActive
+                              ? 'bg-[#FF9F1C] text-[#122526]'
+                              : 'bg-slate-100 text-[#122526]'
+                          }`}
+                        >
+                          <NodeIcon className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <div
+                            className={`text-[10px] font-mono tabular-nums font-bold ${
+                              isActive ? 'text-[#57BBBD]' : 'text-slate-400'
+                            }`}
+                          >
+                            0{node.id}
+                          </div>
+                          <div className="text-xs font-bold truncate">{node.label}</div>
+                          <div
+                            className={`text-[11px] truncate ${
+                              isActive ? 'text-slate-300' : 'text-slate-500'
+                            }`}
+                          >
+                            {node.sub}
+                          </div>
+                        </div>
+                      </button>
+                      {idx < 4 && (
+                        <ChevronRight
+                          className="w-4 h-4 text-slate-400 shrink-0 hidden lg:block"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Stepper Buttons */}
-            <div className="pt-4 flex items-center justify-between font-['Montserrat']">
-              <button
-                type="button"
-                onClick={() => setCommSimStep((prev) => Math.max(1, prev - 1))}
-                disabled={commSimStep === 1}
-                className="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-[#122526] disabled:opacity-40 cursor-pointer hover:bg-slate-50 flex items-center gap-1.5"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                {t.s3.prevStep}
-              </button>
-              <button
-                type="button"
-                onClick={() => setCommSimStep((prev) => Math.min(5, prev + 1))}
-                disabled={commSimStep === 5}
-                className="px-4 py-2 rounded-xl bg-[#57BBBD] text-[#122526] text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-[#122526] hover:text-white transition-colors flex items-center gap-1.5"
-              >
-                {t.s3.nextStep}
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+            {/* 2. Active Step Explanation + Step Navigation */}
+            {(() => {
+              const activeProcess = t.s3.processSteps[commSimStep - 1];
+              return (
+                <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-opacity duration-200">
+                  <div className="space-y-1 max-w-3xl">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="font-mono tabular-nums font-bold text-[#1F6B6F]">
+                        {activeProcess.num}
+                      </span>
+                      <span aria-hidden="true" className="text-slate-300">
+                        ·
+                      </span>
+                      <h3 className="font-['Lilita_One'] text-xl text-[#122526]">
+                        {activeProcess.title}
+                      </h3>
+                      <span aria-hidden="true" className="text-slate-300 hidden sm:inline">
+                        ·
+                      </span>
+                      <span className="text-xs font-semibold text-slate-500">
+                        {activeProcess.mechanism}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {activeProcess.summary}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setCommSimStep((prev) => Math.max(1, prev - 1))}
+                      disabled={commSimStep === 1}
+                      className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-[#122526] disabled:opacity-40 cursor-pointer hover:bg-slate-50 flex items-center gap-1.5 whitespace-nowrap"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      {t.s3.prevStep}
+                    </button>
+                    <span className="text-xs font-mono tabular-nums font-semibold text-slate-500 px-1.5 whitespace-nowrap">
+                      0{commSimStep} / 05
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setCommSimStep((prev) => Math.min(5, prev + 1))}
+                      disabled={commSimStep === 5}
+                      className="px-3.5 py-2 rounded-xl bg-[#57BBBD] text-[#122526] text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-[#122526] hover:text-white transition-colors flex items-center gap-1.5 whitespace-nowrap"
+                    >
+                      {t.s3.nextStep}
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* 3. Single-Step SaaS Viewport (strictly replaces content per selected step 1–5) */}
+            <div key={commSimStep} className="transition-opacity duration-200">
+              {commSimStep === 1 && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                  <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
+                      <div className="flex items-center gap-2 font-bold text-[#122526]">
+                        <FileText className="w-4 h-4 text-[#43A4AA]" />
+                        <span>{t.s3.chatMessages.formTag}</span>
+                      </div>
+                      <span className="font-mono tabular-nums text-[11px] text-slate-500">
+                        {t.s3.leads[0].time}
+                      </span>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-[#F8F8F8] border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                      {t.s3.chatMessages.formPayload}
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
+                      <div className="p-3 rounded-xl bg-[#F8F8F8] border border-slate-200">
+                        <div className="text-[11px] text-slate-500 mb-0.5">
+                          {t.s3.tableHeaders.lead}
+                        </div>
+                        <div className="font-bold text-[#122526]">{t.s3.leads[0].name}</div>
+                        <div className="text-[11px] text-slate-500">{t.s3.leads[0].region}</div>
+                      </div>
+                      <div className="p-3 rounded-xl bg-[#F8F8F8] border border-slate-200">
+                        <div className="text-[11px] text-slate-500 mb-0.5">
+                          {t.s3.tableHeaders.topic}
+                        </div>
+                        <div className="font-semibold text-[#122526]">{t.s3.leads[0].topic}</div>
+                      </div>
+                      <div className="p-3 rounded-xl bg-[#F8F8F8] border border-slate-200">
+                        <div className="text-[11px] text-slate-500 mb-0.5">
+                          {t.s3.tableHeaders.source}
+                        </div>
+                        <div className="font-semibold text-[#122526]">{t.s3.leads[0].source}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
+                      <span className="font-bold text-[#122526]">{t.s3.tableHeaders.status}</span>
+                      <span className="px-2.5 py-0.5 rounded-md border bg-white text-slate-700 border-slate-300 text-[11px] font-semibold">
+                        {t.s3.statuses.newLead}
+                      </span>
+                    </div>
+
+                    <div className="space-y-2.5 text-xs">
+                      <div className="p-3.5 rounded-xl bg-[#EEF8F8]/60 border border-[#57BBBD]/40 space-y-1">
+                        <div className="font-bold text-[#122526]">{t.s3.leads[0].name}</div>
+                        <div className="text-slate-600">{t.s3.leads[0].topic}</div>
+                        <div className="text-[11px] font-mono tabular-nums text-slate-500">
+                          {t.s3.leads[0].time} · {t.s3.leads[0].region} · {t.s3.leads[0].source}
+                        </div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-[#F8F8F8] border border-slate-200 space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-[#122526]">{t.s3.leads[4].name}</span>
+                          <span className="text-[11px] font-semibold text-slate-600">
+                            {t.s3.statuses.newLead}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-slate-600">{t.s3.leads[4].note}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {commSimStep === 2 && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                  <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
+                      <div className="flex items-center gap-2 font-bold text-[#122526]">
+                        <Mail className="w-4 h-4 text-[#43A4AA]" />
+                        <span>{t.s3.chatTitle}</span>
+                      </div>
+                      <span className="text-[11px] text-slate-500 font-medium">
+                        {t.s3.chatSubtitle}
+                      </span>
+                    </div>
+
+                    <div className="flex items-start justify-end">
+                      <div className="bg-[#122526] text-white p-4 rounded-xl rounded-tr-none max-w-xl space-y-1.5 text-xs sm:text-sm">
+                        <div className="flex items-center justify-between gap-4 text-[11px] text-[#57BBBD] font-semibold">
+                          <span>{t.s3.chatSenderAi}</span>
+                          <span className="font-mono tabular-nums text-slate-400">
+                            {t.s3.chatMessages.msg1Time}
+                          </span>
+                        </div>
+                        <p className="leading-relaxed">{t.s3.chatMessages.msg1Text}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
+                      <span className="font-bold text-[#122526]">{t.s3.tableHeaders.status}</span>
+                      <span className="px-2.5 py-0.5 rounded-md border bg-slate-50 text-slate-700 border-slate-200 text-[11px] font-semibold">
+                        {t.s3.statuses.replySent}
+                      </span>
+                    </div>
+
+                    <div className="space-y-2.5 text-xs">
+                      <div className="p-3.5 rounded-xl bg-[#EEF8F8]/60 border border-[#57BBBD]/40 space-y-1">
+                        <div className="font-bold text-[#122526]">{t.s3.leads[0].name}</div>
+                        <div className="text-slate-600">{t.s3.leads[0].topic}</div>
+                        <div className="text-[11px] font-mono tabular-nums text-[#1F6B6F]">
+                          {t.s3.chatMessages.msg1Time} · {t.s3.statuses.replySent}
+                        </div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-[#F8F8F8] border border-slate-200 space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-[#122526]">{t.s3.leads[3].name}</span>
+                          <span className="text-[11px] font-semibold text-slate-600">
+                            {t.s3.statuses.replySent}
+                          </span>
+                        </div>
+                        <div className="text-[11px] text-slate-600">{t.s3.leads[3].note}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {commSimStep === 3 && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                  <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 text-xs">
+                      <div className="flex items-center gap-2 font-bold text-[#122526]">
+                        <MessageSquare className="w-4 h-4 text-[#43A4AA]" />
+                        <span>{t.s3.chatTitle}</span>
+                      </div>
+                      <span className="px-2 py-0.5 rounded-md border bg-slate-100 text-[#122526] border-slate-300 text-[11px] font-semibold">
+                        {t.s3.statuses.inProgress}
+                      </span>
+                    </div>
+
+                    <div className="space-y-2.5 text-xs">
+                      <div className="flex items-start gap-2.5">
+                        <div className="bg-slate-100 text-[#122526] p-3 rounded-xl rounded-tl-none max-w-[88%] space-y-1">
+                          <div className="flex items-center justify-between gap-3 text-[10px] text-slate-500 font-semibold">
+                            <span>{t.s3.chatSenderLead}</span>
+                            <span className="font-mono tabular-nums">
+                              {t.s3.chatMessages.msg2Time}
+                            </span>
+                          </div>
+                          <p className="leading-relaxed">{t.s3.chatMessages.msg2Text}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start justify-end gap-2.5">
+                        <div className="bg-[#122526] text-white p-3 rounded-xl rounded-tr-none max-w-[88%] space-y-1">
+                          <div className="flex items-center justify-between gap-3 text-[10px] text-[#57BBBD] font-semibold">
+                            <span>{t.s3.chatSenderAi}</span>
+                            <span className="font-mono tabular-nums text-slate-400">
+                              {t.s3.chatMessages.msg3Time}
+                            </span>
+                          </div>
+                          <p className="leading-relaxed">{t.s3.chatMessages.msg3Text}</p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-start gap-2.5">
+                        <div className="bg-slate-100 text-[#122526] p-3 rounded-xl rounded-tl-none max-w-[88%] space-y-1">
+                          <div className="flex items-center justify-between gap-3 text-[10px] text-slate-500 font-semibold">
+                            <span>{t.s3.chatSenderLead}</span>
+                            <span className="font-mono tabular-nums">
+                              {t.s3.chatMessages.msg4Time}
+                            </span>
+                          </div>
+                          <p className="leading-relaxed">{t.s3.chatMessages.msg4Text}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3.5">
+                    <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#122526]">
+                        <CalendarCheck className="w-4 h-4 text-[#43A4AA]" />
+                        <span>{t.s3.calendarTitle}</span>
+                      </div>
+                      <span className="text-[11px] font-medium text-slate-500">
+                        {t.s3.calendarProvider}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
+                      <span>{t.s3.calendarMonth}</span>
+                      <span className="font-mono tabular-nums">09:00 – 17:00</span>
+                    </div>
+
+                    <div className="p-3.5 rounded-xl bg-[#F8F8F8] border border-dashed border-slate-300 text-xs text-slate-600 flex items-center gap-2">
+                      <Clock className="w-4 h-4 text-[#43A4AA] shrink-0" />
+                      <span>{t.s3.calendarPendingText}</span>
+                    </div>
+
+                    <div className="space-y-1.5 text-[11px] text-slate-600 font-mono tabular-nums">
+                      <div className="px-3 py-2 rounded-lg bg-[#EEF8F8]/70 border border-[#57BBBD] text-[#122526] font-semibold">
+                        {t.s3.calendarBookedTime}
+                      </div>
+                      <div className="px-3 py-2 rounded-lg bg-[#F8F8F8] border border-slate-200">
+                        {t.s3.calendarSlotFree1}
+                      </div>
+                      <div className="px-3 py-2 rounded-lg bg-[#F8F8F8] border border-slate-200">
+                        {t.s3.calendarSlotFree2}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {commSimStep === 4 && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                  <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                    <div className="bg-[#122526] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-bold">
+                        <UserCheck className="w-4 h-4 text-[#57BBBD]" />
+                        <span>{t.s3.workspaceTitle}</span>
+                      </div>
+
+                      <div className="flex items-center gap-1 bg-white/10 p-1 rounded-lg text-[11px]">
+                        <button
+                          type="button"
+                          onClick={() => setLeadFilter('all')}
+                          className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer transition-colors whitespace-nowrap ${
+                            leadFilter === 'all'
+                              ? 'bg-white text-[#122526]'
+                              : 'text-slate-300 hover:text-white'
+                          }`}
+                        >
+                          {t.s3.filterLabels.all}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setLeadFilter('booked')}
+                          className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer transition-colors whitespace-nowrap ${
+                            leadFilter === 'booked'
+                              ? 'bg-[#57BBBD] text-[#122526]'
+                              : 'text-slate-300 hover:text-white'
+                          }`}
+                        >
+                          {t.s3.filterLabels.booked}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setLeadFilter('manual')}
+                          className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer transition-colors whitespace-nowrap ${
+                            leadFilter === 'manual'
+                              ? 'bg-[#FF9F1C] text-[#122526]'
+                              : 'text-slate-300 hover:text-white'
+                          }`}
+                        >
+                          {t.s3.filterLabels.manual}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="hidden sm:grid sm:grid-cols-12 gap-2 px-4 py-2.5 bg-[#F8F8F8] border-b border-slate-200 text-[11px] font-bold text-slate-500">
+                      <div className="col-span-3">{t.s3.tableHeaders.lead}</div>
+                      <div className="col-span-4">{t.s3.tableHeaders.topic}</div>
+                      <div className="col-span-2">{t.s3.tableHeaders.source}</div>
+                      <div className="col-span-3 text-right">{t.s3.tableHeaders.status}</div>
+                    </div>
+
+                    <div className="divide-y divide-slate-100">
+                      {t.s3.leads
+                        .filter((lead) => {
+                          if (leadFilter === 'booked') return lead.statusKey === 'booked';
+                          if (leadFilter === 'manual') return lead.statusKey === 'manualNeeded';
+                          return true;
+                        })
+                        .map((lead) => {
+                          const statusLabel = t.s3.statuses[lead.statusKey];
+                          const statusStyle =
+                            lead.statusKey === 'booked'
+                              ? 'bg-[#EEF8F8] text-[#1F6B6F] border-[#57BBBD]'
+                              : lead.statusKey === 'manualNeeded'
+                              ? 'bg-[#FF9F1C]/20 text-[#122526] border-[#FF9F1C]'
+                              : lead.statusKey === 'inProgress'
+                              ? 'bg-slate-100 text-[#122526] border-slate-300'
+                              : lead.statusKey === 'replySent'
+                              ? 'bg-slate-50 text-slate-700 border-slate-200'
+                              : 'bg-white text-slate-700 border-slate-200';
+
+                          return (
+                            <div
+                              key={lead.id}
+                              className="px-4 py-3 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-2 items-start sm:items-center text-xs hover:bg-slate-50/70"
+                            >
+                              <div className="sm:col-span-3 min-w-0">
+                                <div className="font-bold text-[#122526] truncate">{lead.name}</div>
+                                <div className="text-[11px] text-slate-500 font-mono tabular-nums">
+                                  {lead.time} · {lead.region}
+                                </div>
+                              </div>
+
+                              <div className="sm:col-span-4 min-w-0">
+                                <div className="font-medium text-slate-800 truncate">
+                                  {lead.topic}
+                                </div>
+                                <div className="text-[11px] text-slate-500 truncate">{lead.note}</div>
+                              </div>
+
+                              <div className="sm:col-span-2 text-[11px] text-slate-600 font-medium">
+                                {lead.source}
+                              </div>
+
+                              <div className="sm:col-span-3 sm:text-right pt-1 sm:pt-0">
+                                <span
+                                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold ${statusStyle}`}
+                                >
+                                  {lead.statusKey === 'booked' && (
+                                    <CheckCircle2 className="w-3 h-3 shrink-0" />
+                                  )}
+                                  {lead.statusKey === 'manualNeeded' && (
+                                    <AlertCircle className="w-3 h-3 shrink-0" />
+                                  )}
+                                  <span>{statusLabel}</span>
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })}
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 flex flex-col gap-5">
+                    <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
+                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                        <div className="flex items-center gap-2 text-xs font-bold text-[#122526]">
+                          <CalendarCheck className="w-4 h-4 text-[#43A4AA]" />
+                          <span>{t.s3.calendarTitle}</span>
+                        </div>
+                        <span className="text-[11px] font-medium text-slate-500">
+                          {t.s3.calendarProvider}
+                        </span>
+                      </div>
+
+                      <div className="p-3.5 rounded-xl bg-[#EEF8F8] border border-[#57BBBD] space-y-1">
+                        <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#122526]">
+                          <span>{t.s3.calendarBookedTitle}</span>
+                          <CheckCircle2 className="w-4 h-4 text-[#1F6B6F] shrink-0" />
+                        </div>
+                        <div className="text-xs font-mono tabular-nums font-bold text-[#1F6B6F]">
+                          {t.s3.calendarBookedTime}
+                        </div>
+                        <div className="text-[11px] text-slate-600">{t.s3.calendarBookedMeta}</div>
+                      </div>
+                    </div>
+
+                    <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2.5 flex-1">
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#122526] pb-2 border-b border-slate-100">
+                        <AlertCircle className="w-4 h-4 text-[#FF9F1C]" />
+                        <span>{t.s3.manualQueueTitle}</span>
+                      </div>
+
+                      <div className="p-3.5 rounded-xl bg-[#FF9F1C]/10 border border-[#FF9F1C]/40 space-y-1.5 text-xs">
+                        <div className="font-bold text-[#122526]">{t.s3.manualQueueLead}</div>
+                        <p className="text-[11px] text-slate-700 leading-relaxed">
+                          {t.s3.manualQueueReason}
+                        </p>
+                        <div className="text-[11px] font-semibold text-[#122526] pt-0.5">
+                          {t.s3.manualQueueAction}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {commSimStep === 5 && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                  <div className="lg:col-span-7 bg-[#122526] text-white rounded-2xl p-5 sm:p-6 space-y-4 border border-[#FF9F1C]">
+                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#57BBBD]">
+                        <Bell className="w-4 h-4" />
+                        <span>{t.s3.followupTitle}</span>
+                      </div>
+                      <span className="font-mono tabular-nums text-[11px] text-slate-400">
+                        {t.s3.chatMessages.msg5Time}
+                      </span>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm text-slate-100 leading-relaxed">
+                      <div className="text-[11px] font-semibold text-[#57BBBD] mb-1">
+                        {t.s3.chatSenderAi}
+                      </div>
+                      {t.s3.chatMessages.msg5Text}
+                    </div>
+
+                    <div className="space-y-2.5 text-xs text-slate-200 leading-relaxed pt-1">
+                      <div className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-[#57BBBD] shrink-0 mt-0.5" />
+                        <span>{t.s3.followupItem1}</span>
+                      </div>
+                      <div className="flex items-start gap-2.5">
+                        <CheckCircle2 className="w-4 h-4 text-[#FF9F1C] shrink-0 mt-0.5" />
+                        <span>{t.s3.followupItem2}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3 flex flex-col justify-between">
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#122526] pb-2.5 border-b border-slate-100">
+                        <AlertCircle className="w-4 h-4 text-[#FF9F1C]" />
+                        <span>{t.s3.manualQueueTitle}</span>
+                      </div>
+
+                      <div className="p-3.5 rounded-xl bg-[#FF9F1C]/10 border border-[#FF9F1C]/40 space-y-1.5 text-xs">
+                        <div className="font-bold text-[#122526]">{t.s3.manualQueueLead}</div>
+                        <p className="text-[11px] text-slate-700 leading-relaxed">
+                          {t.s3.manualQueueReason}
+                        </p>
+                        <div className="text-[11px] font-semibold text-[#122526] pt-0.5">
+                          {t.s3.manualQueueAction}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-3 rounded-xl bg-[#EEF8F8] border border-[#57BBBD]/40 text-xs">
+                      <div className="font-bold text-[#122526]">{t.s3.calendarBookedTitle}</div>
+                      <div className="text-[11px] font-mono tabular-nums text-[#1F6B6F] mt-0.5">
+                        {t.s3.calendarBookedTime}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Subtle System Preview Disclaimer */}
+            <div className="mt-5 pt-4 border-t border-slate-200 text-[11px] text-slate-500 leading-relaxed">
+              {t.s3.demoDisclaimer}
             </div>
           </div>
 
           {/* Section Footer */}
-          <div className="pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center sm:text-left">
+          <div className="pt-6 border-t border-slate-200/80">
+            <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center">
               {t.s3.footerLine}
             </p>
-            <button
-              type="button"
-              onClick={onCtaClick}
-              className="btn-swoop-primary !text-base !py-3 !px-7 shadow-md shrink-0"
-            >
-              <span>{t.ctaButton}</span>
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </button>
           </div>
         </div>
       </section>
@@ -1858,10 +2858,10 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
             <HandDrawnUnderline color="#FF9F1C" className="w-44 h-3 mt-1" />
           </div>
 
-          {/* INTERACTIVE EXPERIENCE E: Interactive Analytics Dashboard */}
+          {/* INTERACTIVE EXPERIENCE E: 4 Distinct Business Metric Visualizations */}
           <div className="mb-14">
-            <div className="rounded-[32px] p-6 sm:p-8 bg-[#122526] text-white shadow-2xl border-4 border-white font-['Montserrat']">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 gap-2 mb-6">
+            <div className="rounded-[32px] p-5 sm:p-8 bg-[#122526] text-white shadow-2xl border-4 border-white font-['Montserrat']">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 gap-3 mb-6">
                 <div>
                   <span className="text-[10px] text-[#57BBBD] font-bold uppercase tracking-wider font-mono">
                     {t.s4.eyebrow}
@@ -1870,107 +2870,203 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
                     {t.s4.cardTitle}
                   </h3>
                 </div>
-                <span className="text-xs bg-white/10 text-[#FF9F1C] px-3 py-1 rounded-full font-bold self-start sm:self-auto">
+                <span className="text-xs bg-[#FF9F1C] text-[#122526] px-3 py-1 rounded-full font-bold self-start sm:self-auto shrink-0">
                   {t.s4.cardBadge}
                 </span>
               </div>
 
-              {/* 4 Switchable Metric Buttons */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-                {t.s4.metrics.map((item) => (
-                  <button
-                    type="button"
-                    key={item.key}
-                    onClick={() => setTrackingMetric(item.key)}
-                    className={`p-3.5 rounded-2xl text-left transition-all cursor-pointer border ${
-                      trackingMetric === item.key
-                        ? 'bg-[#57BBBD] text-[#122526] border-white shadow-lg'
-                        : 'bg-white/5 text-white border-white/10 hover:bg-white/10'
-                    }`}
-                  >
-                    <div className="text-xs font-bold opacity-80">{item.label}</div>
-                    <div className="font-['Lilita_One'] text-2xl my-1">{item.val}</div>
-                    <div className="text-[10px] opacity-75">{item.sub}</div>
-                  </button>
-                ))}
+              {/* 2x2 Grid with 4 Distinct Visualization Types */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+                {/* A – Kosten pro Anfrage: Highlighted KPI + Budget/Lead Breakdown */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/15 flex flex-col justify-between space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="font-['Lilita_One'] text-xl text-white">
+                      {t.s4.cardA.title}
+                    </h4>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#57BBBD] bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10 shrink-0">
+                      {t.s4.demoTag}
+                    </span>
+                  </div>
+
+                  {/* Highlighted KPI Box */}
+                  <div className="p-4 rounded-2xl bg-[#EEF8F8]/10 border border-[#57BBBD]/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                      <div className="font-['Lilita_One'] text-4xl sm:text-5xl text-[#FF9F1C] leading-none">
+                        {t.s4.cardA.mainValue}
+                      </div>
+                      <div className="text-xs text-slate-300 mt-1 font-medium">
+                        {t.s4.cardA.mainSub}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 text-center">
+                      <div className="px-2.5 py-2 rounded-xl bg-white/5 border border-white/10">
+                        <div className="text-[10px] text-slate-400">{t.s4.cardA.budgetLabel}</div>
+                        <div className="text-xs font-bold text-white mt-0.5">
+                          {t.s4.cardA.budgetVal}
+                        </div>
+                      </div>
+                      <div className="px-2.5 py-2 rounded-xl bg-white/5 border border-white/10">
+                        <div className="text-[10px] text-slate-400">{t.s4.cardA.leadsLabel}</div>
+                        <div className="text-xs font-bold text-white mt-0.5">
+                          {t.s4.cardA.leadsVal}
+                        </div>
+                      </div>
+                      <div className="px-2.5 py-2 rounded-xl bg-[#57BBBD]/20 border border-[#57BBBD]/40">
+                        <div className="text-[10px] text-[#57BBBD]">{t.s4.cardA.resultLabel}</div>
+                        <div className="text-xs font-bold text-white mt-0.5">
+                          {t.s4.cardA.resultVal}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-slate-200 leading-relaxed">{t.s4.cardA.desc}</p>
+                </div>
+
+                {/* B – Conversion-Rate: Visual 2-Stage Conversion Funnel */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/15 flex flex-col justify-between space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="font-['Lilita_One'] text-xl text-white">
+                      {t.s4.cardB.title}
+                    </h4>
+                    <span className="text-xs font-bold bg-[#57BBBD] text-[#122526] px-2.5 py-0.5 rounded-full shrink-0">
+                      {t.s4.cardB.badge}
+                    </span>
+                  </div>
+
+                  {/* Funnel Diagram */}
+                  <div className="space-y-2 py-1">
+                    <div className="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/20 flex items-center justify-between text-xs">
+                      <span className="text-slate-200 font-medium">{t.s4.cardB.visitorsLabel}</span>
+                      <span className="font-['Lilita_One'] text-lg text-white">
+                        {t.s4.cardB.visitorsVal}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-center gap-2 text-[11px] font-bold text-[#FF9F1C] py-0.5">
+                      <span>↓</span>
+                      <span>{t.s4.cardB.funnelArrow}</span>
+                      <span>↓</span>
+                    </div>
+
+                    <div className="w-[72%] sm:w-[62%] mx-auto px-4 py-2.5 rounded-xl bg-[#57BBBD] text-[#122526] flex items-center justify-between text-xs shadow-sm">
+                      <span className="font-bold">{t.s4.cardB.leadsLabel}</span>
+                      <span className="font-['Lilita_One'] text-lg text-[#122526]">
+                        {t.s4.cardB.leadsVal}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-slate-200 leading-relaxed">{t.s4.cardB.desc}</p>
+                </div>
+
+                {/* C – Qualität der Anfragen: Segmented Split Bar (Passend vs. Nicht passend) */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/15 flex flex-col justify-between space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="font-['Lilita_One'] text-xl text-white">
+                      {t.s4.cardC.title}
+                    </h4>
+                    <span className="text-xs font-bold bg-[#57BBBD] text-[#122526] px-2.5 py-0.5 rounded-full shrink-0">
+                      {t.s4.cardC.badge}
+                    </span>
+                  </div>
+
+                  <div className="space-y-3">
+                    {/* Segmented 60/40 Distribution Bar */}
+                    <div className="w-full h-4 rounded-full bg-white/10 overflow-hidden flex border border-white/15">
+                      <div
+                        className="h-full bg-[#57BBBD]"
+                        style={{ width: '60%' }}
+                        aria-label={t.s4.cardC.fitLabel}
+                      />
+                      <div
+                        className="h-full bg-white/20"
+                        style={{ width: '40%' }}
+                        aria-label={t.s4.cardC.unfitLabel}
+                      />
+                    </div>
+
+                    {/* Two Clear Segments */}
+                    <div className="grid grid-cols-2 gap-3 text-xs">
+                      <div className="p-3 rounded-xl bg-[#57BBBD]/15 border border-[#57BBBD]/50">
+                        <div className="text-[11px] font-bold text-[#57BBBD] uppercase">
+                          {t.s4.cardC.fitLabel}
+                        </div>
+                        <div className="font-bold text-white mt-0.5">{t.s4.cardC.fitVal}</div>
+                      </div>
+                      <div className="p-3 rounded-xl bg-white/5 border border-white/15">
+                        <div className="text-[11px] font-bold text-slate-400 uppercase">
+                          {t.s4.cardC.unfitLabel}
+                        </div>
+                        <div className="font-bold text-slate-300 mt-0.5">{t.s4.cardC.unfitVal}</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <p className="text-xs text-slate-200 leading-relaxed">{t.s4.cardC.desc}</p>
+                    <p className="text-[11px] text-slate-400 leading-relaxed">{t.s4.cardC.note}</p>
+                  </div>
+                </div>
+
+                {/* D – Umsatzpotenzial und Ergebnisse: 4-Stage Horizontal Sales Funnel */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-white/5 border border-white/15 flex flex-col justify-between space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="font-['Lilita_One'] text-xl text-white">
+                      {t.s4.cardD.title}
+                    </h4>
+                    <span className="text-xs font-bold bg-[#FF9F1C] text-[#122526] px-2.5 py-0.5 rounded-full shrink-0">
+                      {t.s4.cardD.badge}
+                    </span>
+                  </div>
+
+                  {/* 4-Stage Pipeline Bars */}
+                  <div className="space-y-2">
+                    {t.s4.cardD.stages.map((stage, idx) => {
+                      const widths = ['100%', '72%', '54%', '38%'];
+                      const isLast = idx === 3;
+                      return (
+                        <div key={idx} className="flex items-center gap-3 text-xs">
+                          <div className="flex-1 bg-white/5 rounded-xl overflow-hidden border border-white/10">
+                            <div
+                              className={`px-3 py-1.5 flex items-center justify-between gap-2 ${
+                                isLast
+                                  ? 'bg-[#FF9F1C] text-[#122526] font-bold'
+                                  : idx === 1
+                                  ? 'bg-[#57BBBD]/35 text-white'
+                                  : idx === 2
+                                  ? 'bg-[#57BBBD]/55 text-white'
+                                  : 'bg-white/15 text-white'
+                              }`}
+                              style={{ width: widths[idx] }}
+                            >
+                              <span className="font-['Lilita_One'] text-sm shrink-0">
+                                {stage.count}
+                              </span>
+                            </div>
+                          </div>
+                          <span className="w-40 sm:w-44 text-[11px] text-slate-200 font-medium shrink-0">
+                            {stage.label}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <p className="text-xs text-slate-200 leading-relaxed">{t.s4.cardD.desc}</p>
+                </div>
               </div>
 
-              {/* Interactive SVG Chart for the Active Metric */}
-              <div className="p-5 rounded-2xl bg-white/5 border border-white/10 mb-6">
-                <div className="flex items-center justify-between text-xs text-slate-300 mb-3">
-                  <span className="font-bold text-[#57BBBD]">
-                    {t.s4.chartTitlePrefix} ({activeMetricObj?.label ?? trackingMetric.toUpperCase()}):
-                  </span>
-                  <span className="text-slate-400 font-mono">{t.s4.chartTimelineRange}</span>
-                </div>
-
-                <div className="h-28 w-full relative flex items-end justify-between border-b border-white/20 pb-2">
-                  <svg
-                    className="absolute inset-0 w-full h-full"
-                    preserveAspectRatio="none"
-                    viewBox="0 0 400 100"
-                  >
-                    <defs>
-                      <linearGradient id="metricGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#FF9F1C" stopOpacity="0.4" />
-                        <stop offset="100%" stopColor="#FF9F1C" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d={
-                        trackingMetric === 'klicks'
-                          ? 'M 10 70 Q 130 50 260 30 T 390 15 L 390 100 L 10 100 Z'
-                          : trackingMetric === 'besuche'
-                          ? 'M 10 75 Q 130 55 260 35 T 390 20 L 390 100 L 10 100 Z'
-                          : trackingMetric === 'anfragen'
-                          ? 'M 10 85 Q 130 65 260 40 T 390 15 L 390 100 L 10 100 Z'
-                          : 'M 10 65 Q 130 55 260 30 T 390 18 L 390 100 L 10 100 Z'
-                      }
-                      fill="url(#metricGrad)"
-                    />
-                    <path
-                      d={
-                        trackingMetric === 'klicks'
-                          ? 'M 10 70 Q 130 50 260 30 T 390 15'
-                          : trackingMetric === 'besuche'
-                          ? 'M 10 75 Q 130 55 260 35 T 390 20'
-                          : trackingMetric === 'anfragen'
-                          ? 'M 10 85 Q 130 65 260 40 T 390 15'
-                          : 'M 10 65 Q 130 55 260 30 T 390 18'
-                      }
-                      fill="none"
-                      stroke="#FF9F1C"
-                      strokeWidth="3.5"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </div>
-
-                <div className="flex justify-between text-[11px] text-slate-400 pt-2 font-mono">
-                  <span>{t.s4.chartWeeks[0]}</span>
-                  <span>{t.s4.chartWeeks[1]}</span>
-                  <span>{t.s4.chartWeeks[2]}</span>
-                  <span className="text-[#FF9F1C] font-bold">{t.s4.chartWeeks[3]}</span>
-                </div>
-              </div>
-
-              <div className="text-[10px] text-slate-400">{t.s4.footnote}</div>
+              <div className="text-[11px] text-slate-400 leading-relaxed">{t.s4.footnote}</div>
             </div>
           </div>
 
           {/* Section Footer */}
-          <div className="pt-6 border-t border-[#122526]/15 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center sm:text-left">
+          <div className="pt-6 border-t border-[#122526]/15">
+            <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center">
               {t.s4.footerLine}
             </p>
-            <button
-              type="button"
-              onClick={onCtaClick}
-              className="btn-swoop-primary !text-base !py-3 !px-7 shadow-md shrink-0"
-            >
-              <span>{t.ctaButton}</span>
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </button>
           </div>
         </div>
       </section>
@@ -2134,18 +3230,10 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
           </div>
 
           {/* Section Footer */}
-          <div className="pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center sm:text-left">
+          <div className="pt-6 border-t border-slate-200/80">
+            <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center">
               {t.s5.footerLine}
             </p>
-            <button
-              type="button"
-              onClick={onCtaClick}
-              className="btn-swoop-primary !text-base !py-3 !px-7 shadow-md shrink-0"
-            >
-              <span>{t.ctaButton}</span>
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </button>
           </div>
         </div>
       </section>

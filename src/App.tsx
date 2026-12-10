@@ -14,7 +14,7 @@ import { Language, APP_META, getInitialLanguage } from './i18n';
 export default function App() {
   const [language, setLanguage] = useState<Language>(getInitialLanguage);
   const [selectedPackage, setSelectedPackage] = useState<
-    'BASIC' | 'ADVANCED' | 'PREMIUM' | 'Allgemeine Anfrage'
+    'STARTER' | 'ADVANCED' | 'PREMIUM' | 'Allgemeine Anfrage'
   >('Allgemeine Anfrage');
   const [legalModalType, setLegalModalType] = useState<'impressum' | 'datenschutz' | null>(null);
 
@@ -43,7 +43,7 @@ export default function App() {
     }
   };
 
-  const handleSelectPackage = (pkg: 'BASIC' | 'ADVANCED' | 'PREMIUM') => {
+  const handleSelectPackage = (pkg: 'STARTER' | 'ADVANCED' | 'PREMIUM') => {
     setSelectedPackage(pkg);
     scrollToContact();
   };
@@ -61,7 +61,6 @@ export default function App() {
         {/* Section 1: Hero (BLUE: #57BBBD) */}
         <Hero
           language={language}
-          onPrimaryCtaClick={scrollToContact}
           onSecondaryCtaClick={scrollToDemo}
         />
 
@@ -72,7 +71,7 @@ export default function App() {
         <DemoShowcase language={language} />
 
         {/* Detailed Service Sections & Interplay Journey */}
-        <DetailedServices language={language} onCtaClick={scrollToContact} />
+        <DetailedServices language={language} />
 
         {/* Section 4: Packages - BASIC, ADVANCED, PREMIUM (DARK: #122526) */}
         <Packages language={language} onSelectPackage={handleSelectPackage} />
@@ -91,7 +90,6 @@ export default function App() {
       {/* Footer (DARK: #122526) */}
       <Footer
         language={language}
-        onOpenImpressum={() => setLegalModalType('impressum')}
         onOpenDatenschutz={() => setLegalModalType('datenschutz')}
       />
 

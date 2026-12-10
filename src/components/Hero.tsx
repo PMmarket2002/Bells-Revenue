@@ -1,11 +1,10 @@
 import React from 'react';
 import heroHeatpumpImg from '../assets/images/hero_austrian_heatpump_home_1792449410978.jpg';
-import { ArrowRight, CheckCircle2, Search, Layout, MessageSquare } from 'lucide-react';
+import { CheckCircle2, Search, Layout, MessageSquare } from 'lucide-react';
 import { Language } from '../i18n';
 
 interface HeroProps {
   language: Language;
-  onPrimaryCtaClick: () => void;
   onSecondaryCtaClick: () => void;
 }
 
@@ -14,7 +13,6 @@ const COPY: Record<
   {
     headline: string;
     subheadline: string;
-    primaryCta: string;
     secondaryCta: string;
     bullets: [string, string, string];
     browserTitle: string;
@@ -34,7 +32,6 @@ const COPY: Record<
     headline: 'Mehr Anfragen für Ihren Heizungs- und Wärmepumpenbetrieb.',
     subheadline:
       'Mit gezielten Google Ads und einer überzeugenden Landingpage erreichen Sie Menschen, die aktiv nach einer neuen Heizung oder Wärmepumpe suchen.',
-    primaryCta: 'Kostenloses Erstgespräch anfragen',
     secondaryCta: 'Demo ansehen',
     bullets: [
       'Fokus Heizung, Wärmepumpe & Fachbetriebe',
@@ -58,7 +55,6 @@ const COPY: Record<
     headline: 'Več povpraševanj za vaše podjetje za ogrevanje in toplotne črpalke.',
     subheadline:
       'S ciljanimi Google Ads oglasi in prepričljivo pristajalno stranjo dosežete ljudi, ki aktivno iščejo novo ogrevanje ali toplotno črpalko.',
-    primaryCta: 'Zahtevajte brezplačni uvodni posvet',
     secondaryCta: 'Oglejte si demo',
     bullets: [
       'Fokus: ogrevanje, toplotne črpalke in strokovni izvajalci',
@@ -82,7 +78,6 @@ const COPY: Record<
 
 export const Hero: React.FC<HeroProps> = ({
   language,
-  onPrimaryCtaClick,
   onSecondaryCtaClick,
 }) => {
   const t = COPY[language];
@@ -115,17 +110,8 @@ export const Hero: React.FC<HeroProps> = ({
               {t.subheadline}
             </p>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Demo CTA */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto mb-7">
-              <button
-                type="button"
-                onClick={onPrimaryCtaClick}
-                className="btn-swoop-primary group !text-base sm:!text-lg !py-3.5 !px-7 shadow-xl lg:!bg-[#122526] lg:!text-white lg:hover:!bg-[#1c383a]"
-              >
-                <span>{t.primaryCta}</span>
-                <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
-              </button>
-
               <button
                 type="button"
                 onClick={onSecondaryCtaClick}
