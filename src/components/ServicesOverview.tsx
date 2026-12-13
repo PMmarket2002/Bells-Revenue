@@ -34,61 +34,61 @@ const COPY: Record<
   de: {
     heading: 'Relevante Anfragen statt ungenutzter Klicks.',
     subtitle:
-      'Wir verbinden gezielte Google Ads mit fokussierten Landingpages und sauberer Erfolgsmessung – damit aus regionalen Suchanfragen echte Kundenkontakte entstehen.',
+      'Kein Marketing-Fachjargon, sondern ein klarer Ablauf für Ihren Betrieb: passende Suchanfragen abholen, gezielt informieren und Ergebnisse messbar machen.',
     pillars: [
       {
-        title: 'Aktive Nachfrage abholen',
-        desc: 'Erreichen Sie Eigentümer und Betriebe genau dann, wenn diese konkret nach einer Wärmepumpe, einem Heizungstausch oder einer lokalen Dienstleistung suchen.',
+        title: 'Relevante Anfragen',
+        desc: 'Ihre Werbung richtet sich gezielt an Menschen in Ihrer Region, die aktiv nach Wärmepumpen, einem Heizungstausch oder einer Wartung suchen.',
       },
       {
-        title: 'Zur Anfrage führen',
-        desc: 'Werbeklicks landen auf einer spezialisierten Landingpage statt auf einer allgemeinen Website – mit klarer Struktur und einfacher Kontaktaufnahme.',
+        title: 'Eine Landingpage mit klarem Ziel',
+        desc: 'Statt Besucher auf eine unübersichtliche allgemeine Website zu schicken, führt eine eigene Seite klar durch Ihr Angebot direkt zur Anfrage.',
       },
       {
-        title: 'Messen & verbessern',
-        desc: 'Relevante Conversions wie Formularanfragen und Anrufklicks werden erfasst, damit Kampagnen datenbasiert nachgeschärft werden können.',
+        title: 'Messbare Ergebnisse',
+        desc: 'Wir verfolgen genau, welche Anzeigen echte Anfragen auslösen und wo es sinnvoll ist, Kampagnen oder Seite weiter zu verbessern.',
       },
     ],
     imageAlt: 'Heizungs- und Wärmepumpeninstallateur im Beratungsgespräch vor Ort',
     audienceHeading:
-      'Spezialisiert auf Heizung & Wärmepumpe – offen für regionale Fachbetriebe',
+      'Ausgerichtet auf Heizungs-, Wärmepumpen- und Installationsbetriebe in Österreich',
     audienceDesc:
-      'Unser Fokus liegt auf Betrieben in Österreich und Slowenien, die konkrete Projektanfragen aus ihrer Region gewinnen möchten:',
+      'Unser Schwerpunkt liegt auf regionalen Fachbetrieben, die planbar konkrete Projektanfragen aus ihrem Einzugsgebiet gewinnen möchten:',
     audiences: [
-      'Heizung & Wärmepumpen',
-      'Installations- & Handwerksbetriebe',
-      'Lokale Dienstleister',
-      'Regionale Fachunternehmen',
+      'Wärmepumpen & Neuinstallation',
+      'Heizungstausch & Sanierung',
+      'Installations- & Fachbetriebe',
+      'Regionale Meisterbetriebe',
     ],
   },
   si: {
     heading: 'Ustrezna povpraševanja namesto neizkoriščenih klikov.',
     subtitle:
-      'Povezujemo ciljane Google Ads oglase s fokusiranimi pristajalnimi stranmi in natančnim merjenjem rezultatov – da se regionalna iskanja spremenijo v prave stike strank.',
+      'Brez zapletenega žargona, z jasnim potekom za vaše podjetje: doseči prava iskanja, jasno predstaviti ponudbo in sproti meriti rezultate.',
     pillars: [
       {
-        title: 'Ujemite aktivno povpraševanje',
-        desc: 'Dosezite lastnike nepremičnin in podjetja natančno takrat, ko konkretno iščejo toplotno črpalko, menjavo ogrevanja ali lokalno strokovno storitev.',
+        title: 'Ustrezna povpraševanja',
+        desc: 'Oglaševanje je usmerjeno k ljudem v vaši regiji, ki aktivno iščejo toplotne črpalke, menjavo ogrevanja ali strokovne ogrevalne storitve.',
       },
       {
-        title: 'Usmerite k povpraševanju',
-        desc: 'Kliki na oglase vodijo na specializirano pristajalno stran namesto na splošno spletno mesto – z jasno strukturo in enostavnim oddajanjem povpraševanja.',
+        title: 'Pristajalna stran z jasnim ciljem',
+        desc: 'Obiskovalca namesto na nepregledno splošno spletno stran usmerimo na namensko stran, ki ga jasno vodi do oddaje povpraševanja.',
       },
       {
-        title: 'Merite in izboljšujte',
-        desc: 'Beležijo se ključne konverzije, kot so oddani obrazci in kliki za klic, kar omogoča sprotno izboljševanje kampanj na podlagi podatkov.',
+        title: 'Merljivi rezultati',
+        desc: 'Spremljamo, kateri oglasi dejansko prinašajo povpraševanja in kje je smiselno kampanje ali stran še izboljšati.',
       },
     ],
     imageAlt: 'Monter ogrevanja in toplotnih črpalk na svetovanju pri stranki na lokaciji',
     audienceHeading:
-      'Specializirani za ogrevanje in toplotne črpalke – odprti tudi za druga regionalna podjetja',
+      'Usmerjeno na avstrijska podjetja za ogrevanje, toplotne črpalke in menjavo sistemov',
     audienceDesc:
-      'Osredotočeni smo na podjetja v Avstriji in Sloveniji, ki želijo pridobivati konkretna projektna povpraševanja iz svoje regije:',
+      'Naš poudarek je na regionalnih strokovnih podjetjih, ki želijo na svojem območju pridobivati konkretna projektna povpraševanja:',
     audiences: [
-      'Ogrevanje in toplotne črpalke',
-      'Inštalaterska in obrtniška podjetja',
-      'Lokalni ponudniki storitev',
-      'Regionalna strokovna podjetja',
+      'Toplotne črpalke in novogradnje',
+      'Menjava ogrevanja in sanacije',
+      'Inštalaterska in strokovna podjetja',
+      'Regionalni obrtni izvajalci',
     ],
   },
 };

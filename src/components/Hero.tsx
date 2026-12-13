@@ -29,14 +29,14 @@ const COPY: Record<
   }
 > = {
   de: {
-    headline: 'Mehr Anfragen für Ihren Heizungs- und Wärmepumpenbetrieb.',
+    headline: 'Mehr passende Anfragen für Ihren Heizungs- und Wärmepumpenbetrieb.',
     subheadline:
-      'Mit gezielten Google Ads und einer überzeugenden Landingpage erreichen Sie Menschen, die aktiv nach einer neuen Heizung oder Wärmepumpe suchen.',
+      'Bell’s Revenue verbindet gezielte Google Ads, eine eigene Landingpage und klares Tracking – damit aus Anzeigen keine bloßen Klicks, sondern nachvollziehbare Kundenanfragen entstehen.',
     secondaryCta: 'Demo ansehen',
     bullets: [
-      'Fokus Heizung, Wärmepumpe & Fachbetriebe',
-      'Messbare Anfragen in Ihrer Region',
-      'Klarer Ablauf ohne Fachchinesisch',
+      'Spezialisiert auf Heizung, Wärmepumpe & Sanierung',
+      'Durchdachter Weg von der Suche zur Anfrage',
+      'Messbare Ergebnisse statt bloßer Klickzahlen',
     ],
     browserTitle: 'Arbeitsprobe: Heizungs-Landingpage',
     imageAlt:
@@ -52,14 +52,14 @@ const COPY: Record<
     ],
   },
   si: {
-    headline: 'Več povpraševanj za vaše podjetje za ogrevanje in toplotne črpalke.',
+    headline: 'Več ustreznih povpraševanj za vaše ogrevalno podjetje.',
     subheadline:
-      'S ciljanimi Google Ads oglasi in prepričljivo pristajalno stranjo dosežete ljudi, ki aktivno iščejo novo ogrevanje ali toplotno črpalko.',
+      'Bell’s Revenue povezuje ciljane Google Ads oglase, namensko pristajalno stran in jasno merjenje rezultatov – da iz oglasov ne nastanejo le kliki, temveč konkretna povpraševanja.',
     secondaryCta: 'Oglejte si demo',
     bullets: [
-      'Fokus: ogrevanje, toplotne črpalke in strokovni izvajalci',
-      'Merljiva povpraševanja v vaši regiji',
-      'Jasen potek brez zapletenega žargona',
+      'Fokus: ogrevanje, toplotne črpalke in menjava sistemov',
+      'Premišljena pot od iskanja do povpraševanja',
+      'Merljivi rezultati namesto zgolj klikov',
     ],
     browserTitle: 'Delovni vzorec: pristajalna stran za ogrevanje',
     imageAlt:
