@@ -2,6 +2,7 @@ import React from 'react';
 import installerImg from '../assets/images/installer_heatpump_austria_1792449411609.jpg';
 import { ExternalLink, CheckCircle2, Smartphone, ShieldCheck } from 'lucide-react';
 import { Language } from '../i18n';
+import { BackgroundPattern } from './BackgroundPattern';
 
 export const DEMO_URL = 'https://demo.bellsrevenue.com';
 
@@ -63,9 +64,10 @@ export const DemoShowcase: React.FC<DemoShowcaseProps> = ({ language }) => {
   return (
     <section
       id="demo-landingpage"
-      className="py-16 lg:py-24 bg-[#57BBBD] text-[#122526] border-t-2 border-[#122526]/10 relative"
+      className="py-16 lg:py-24 bg-[#57BBBD] text-[#122526] border-t-2 border-[#122526]/10 relative overflow-hidden"
     >
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <BackgroundPattern variant="teal" />
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         <div className="rounded-[36px] bg-white border-4 border-white shadow-2xl p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">

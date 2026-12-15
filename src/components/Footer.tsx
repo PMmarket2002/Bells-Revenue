@@ -51,8 +51,13 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Brand & Short Description */}
           <div className="md:col-span-7">
-            <div className="flex items-center mb-3">
-              <span className="brand-wordmark font-['Lilita_One'] text-2xl tracking-tight text-white">
+            <div className="flex items-center gap-2 mb-3">
+              <img
+                src="/assets/aistudio/Turquoise_B_Growth_Chart_Logo_48766138.png"
+                alt="Bell´s Revenue"
+                className="h-7 w-7 object-contain shrink-0"
+              />
+              <span className="brand-wordmark font-['Lilita_One'] text-2xl tracking-tight text-white leading-none">
                 Bell´s <span className="text-[#FF9F1C]">Revenue</span>
               </span>
             </div>

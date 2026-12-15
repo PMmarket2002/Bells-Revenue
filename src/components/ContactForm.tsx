@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { CheckCircle2, Mail, Phone, AlertCircle, Copy, Check } from 'lucide-react';
 import { Language } from '../i18n';
+import { BackgroundPattern } from './BackgroundPattern';
 
 interface ContactFormProps {
   language: Language;
@@ -339,6 +340,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       id="contact"
       className="py-20 lg:py-28 bg-[#57BBBD] text-[#122526] relative overflow-hidden border-t-4 border-[#122526]/10"
     >
+      <BackgroundPattern variant="teal" />
       {/* Decorative Swoop elements */}
       <div
         className="absolute top-0 right-0 w-80 h-80 rounded-full bg-white/20 blur-2xl pointer-events-none"

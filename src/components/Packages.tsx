@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check, Info, HelpCircle } from 'lucide-react';
 import { Language } from '../i18n';
+import { BackgroundPattern } from './BackgroundPattern';
 
 interface PackagesProps {
   language: Language;
@@ -255,6 +256,7 @@ export const Packages: React.FC<PackagesProps> = ({ language, onSelectPackage })
       id="packages"
       className="py-20 lg:py-28 bg-[#122526] text-white relative overflow-hidden border-y-4 border-[#57BBBD]"
     >
+      <BackgroundPattern variant="dark" />
       {/* Decorative ambient teal glow */}
       <div
         className="absolute top-0 right-0 w-96 h-96 rounded-full bg-[#57BBBD]/15 blur-3xl pointer-events-none"
@@ -281,7 +283,7 @@ export const Packages: React.FC<PackagesProps> = ({ language, onSelectPackage })
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch mb-10">
 
           {/* 1. STARTER */}
-          <div className="h-full rounded-[32px] bg-white/5 border border-white/15 p-8 flex flex-col justify-between hover:border-[#57BBBD] transition-all">
+          <div className="h-full rounded-[32px] bg-[#1E3031] border border-white/15 p-8 flex flex-col justify-between hover:border-[#57BBBD] transition-all">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-[#57BBBD] mb-2 font-['Montserrat']">
                 {t.starter.eyebrow}
@@ -316,7 +318,7 @@ export const Packages: React.FC<PackagesProps> = ({ language, onSelectPackage })
               </ul>
 
               {t.starter.scopeNote && (
-                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-[11px] text-slate-300 leading-relaxed font-['Montserrat'] mb-6">
+                <div className="p-3.5 rounded-2xl bg-[#293A3B] border border-white/10 text-[11px] text-slate-300 leading-relaxed font-['Montserrat'] mb-6">
                   {t.starter.scopeNote}
                 </div>
               )}
@@ -381,7 +383,7 @@ export const Packages: React.FC<PackagesProps> = ({ language, onSelectPackage })
           </div>
 
           {/* 3. PREMIUM */}
-          <div className="h-full rounded-[32px] bg-white/5 border border-white/15 p-8 flex flex-col justify-between hover:border-[#57BBBD] transition-all">
+          <div className="h-full rounded-[32px] bg-[#1E3031] border border-white/15 p-8 flex flex-col justify-between hover:border-[#57BBBD] transition-all">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-[#57BBBD] mb-2 font-['Montserrat']">
                 {t.premium.eyebrow}
@@ -416,7 +418,7 @@ export const Packages: React.FC<PackagesProps> = ({ language, onSelectPackage })
               </ul>
 
               {t.premium.scopeNote && (
-                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-[11px] text-slate-300 leading-relaxed font-['Montserrat'] mb-6">
+                <div className="p-3.5 rounded-2xl bg-[#293A3B] border border-white/10 text-[11px] text-slate-300 leading-relaxed font-['Montserrat'] mb-6">
                   {t.premium.scopeNote}
                 </div>
               )}
@@ -434,7 +436,7 @@ export const Packages: React.FC<PackagesProps> = ({ language, onSelectPackage })
         </div>
 
         {/* Commercial Transparency Box */}
-        <div className="rounded-2xl bg-white/5 border border-white/15 p-5 sm:p-6 max-w-4xl mx-auto font-['Montserrat'] mb-14">
+        <div className="rounded-2xl bg-[#1E3031] border border-white/15 p-5 sm:p-6 max-w-4xl mx-auto font-['Montserrat'] mb-14">
           <div className="flex items-start gap-3">
             <Info className="w-5 h-5 text-[#FF9F1C] shrink-0 mt-0.5" />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
@@ -465,7 +467,7 @@ export const Packages: React.FC<PackagesProps> = ({ language, onSelectPackage })
             {t.faq.items.map((item, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl bg-white/5 border border-white/15 p-5 sm:p-6"
+                className="rounded-2xl bg-[#1E3031] border border-white/15 p-5 sm:p-6"
               >
                 <div className="flex items-start gap-3">
                   <HelpCircle className="w-5 h-5 text-[#FF9F1C] shrink-0 mt-0.5" />

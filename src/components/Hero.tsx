@@ -2,6 +2,7 @@ import React from 'react';
 import heroHeatpumpImg from '../assets/images/hero_austrian_heatpump_home_1792449410978.jpg';
 import { CheckCircle2, Search, Layout, MessageSquare } from 'lucide-react';
 import { Language } from '../i18n';
+import { BackgroundPattern } from './BackgroundPattern';
 
 interface HeroProps {
   language: Language;
@@ -84,6 +85,7 @@ export const Hero: React.FC<HeroProps> = ({
 
   return (
     <section className="relative overflow-hidden bg-[#57BBBD] text-[#122526] pt-10 pb-14 lg:pt-16 lg:pb-22 border-b-4 border-[#122526]/10">
+      <BackgroundPattern variant="teal" />
       {/* Decorative Swoop-style subtle ambient circles */}
       <div
         className="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-white/20 blur-3xl pointer-events-none"

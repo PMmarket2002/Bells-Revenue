@@ -4,24 +4,22 @@ import {
   ArrowLeft,
   Search,
   CheckCircle2,
-  RotateCcw,
   Mail,
   Reply,
   MapPin,
   Phone,
   Calendar,
   Workflow,
-  FileText,
   MessageSquare,
   CalendarCheck,
-  UserCheck,
+  ListChecks,
   Bell,
   ChevronRight,
-  Clock,
   AlertCircle,
 } from 'lucide-react';
 import thermoHausImg from '../assets/images/austrian_modern_residence_1792449412123.jpg';
 import { Language } from '../i18n';
+import { BackgroundPattern } from './BackgroundPattern';
 
 interface DetailedServicesProps {
   language: Language;
@@ -209,76 +207,68 @@ const COPY: Record<
       bubble: string;
       heading: string;
       subtitle: string;
-      architectureLabel: string;
+      stepsLabel: string;
+      demoTag: string;
       flowNodes: [
-        { id: number; label: string; sub: string },
-        { id: number; label: string; sub: string },
-        { id: number; label: string; sub: string },
-        { id: number; label: string; sub: string },
-        { id: number; label: string; sub: string },
+        { id: number; label: string },
+        { id: number; label: string },
+        { id: number; label: string },
+        { id: number; label: string },
+        { id: number; label: string },
       ];
-      processSteps: [
-        { num: string; title: string; summary: string; mechanism: string },
-        { num: string; title: string; summary: string; mechanism: string },
-        { num: string; title: string; summary: string; mechanism: string },
-        { num: string; title: string; summary: string; mechanism: string },
-        { num: string; title: string; summary: string; mechanism: string },
+      stepDetails: [
+        { num: string; title: string; desc: string },
+        { num: string; title: string; desc: string },
+        { num: string; title: string; desc: string },
+        { num: string; title: string; desc: string },
+        { num: string; title: string; desc: string },
       ];
-      workspaceTitle: string;
-      workspaceDemoTag: string;
-      filterLabels: { all: string; booked: string; manual: string };
-      tableHeaders: { lead: string; topic: string; source: string; status: string };
-      statuses: {
-        newLead: string;
-        replySent: string;
-        inProgress: string;
-        booked: string;
-        manualNeeded: string;
+      step1Chat: {
+        customerLabel: string;
+        botLabel: string;
+        messages: [
+          { sender: 'customer' | 'bot'; text: string },
+          { sender: 'customer' | 'bot'; text: string },
+          { sender: 'customer' | 'bot'; text: string },
+          { sender: 'customer' | 'bot'; text: string },
+        ];
       };
-      leads: Array<{
-        id: string;
+      step2Notification: {
+        title: string;
         name: string;
-        region: string;
-        topic: string;
-        source: string;
-        time: string;
-        statusKey: 'newLead' | 'replySent' | 'inProgress' | 'booked' | 'manualNeeded';
-        note: string;
-      }>;
-      chatTitle: string;
-      chatSubtitle: string;
-      chatSenderLead: string;
-      chatSenderAi: string;
-      chatMessages: {
-        formTag: string;
-        formPayload: string;
-        msg1Time: string;
-        msg1Text: string;
-        msg2Time: string;
-        msg2Text: string;
-        msg3Time: string;
-        msg3Text: string;
-        msg4Time: string;
-        msg4Text: string;
-        msg5Time: string;
-        msg5Text: string;
+        serviceLabel: string;
+        serviceValue: string;
+        contactLabel: string;
+        contactValue: string;
+        statusLabel: string;
+        statusValue: string;
       };
-      calendarTitle: string;
-      calendarProvider: string;
-      calendarMonth: string;
-      calendarPendingText: string;
-      calendarBookedTitle: string;
-      calendarBookedTime: string;
-      calendarBookedMeta: string;
-      calendarSlotFree1: string;
-      calendarSlotFree2: string;
-      manualQueueTitle: string;
-      manualQueueLead: string;
-      manualQueueReason: string;
-      manualQueueAction: string;
-      followupTitle: string;
-      followupItem1: string;
-      followupItem2: string;
+      step3List: {
+        title: string;
+        items: [
+          { name: string; service: string; status: string; tone: 'booked' | 'waiting' | 'manual' },
+          { name: string; service: string; status: string; tone: 'booked' | 'waiting' | 'manual' },
+          { name: string; service: string; status: string; tone: 'booked' | 'waiting' | 'manual' },
+        ];
+      };
+      step4Calendar: {
+        headerTitle: string;
+        integrationTag: string;
+        badge: string;
+        name: string;
+        topic: string;
+        time: string;
+      };
+      step5Followup: {
+        badge: string;
+        name: string;
+        serviceLabel: string;
+        serviceValue: string;
+        statusLabel: string;
+        statusValue: string;
+        nextStepLabel: string;
+        nextStepText: string;
+      };
       demoDisclaimer: string;
       prevStep: string;
       nextStep: string;
@@ -376,23 +366,6 @@ const COPY: Record<
         };
       };
       footerLine: string;
-    };
-    s6: {
-      heading: string;
-      subtitle: string;
-      eyebrow: string;
-      modules: [
-        { step: string; title: string; desc: string },
-        { step: string; title: string; desc: string },
-        { step: string; title: string; desc: string },
-        { step: string; title: string; desc: string },
-        { step: string; title: string; desc: string },
-      ];
-      feedbackTitle: string;
-      feedbackDesc: string;
-      feedbackBadge: string;
-      flexibilityStrong: string;
-      flexibilityRest: string;
     };
   }
 > = {
@@ -562,166 +535,99 @@ const COPY: Record<
       footerLine: 'Planbare Sichtbarkeit für genau die Leistungen, die Sie anbieten.',
     },
     s3: {
-      bubble: 'Nach der Anfrage (je nach Paket & Einrichtung)',
+      bubble: 'Ablauf nach dem Klick (je nach Einrichtung)',
       heading: 'Weniger manuelle Arbeit. Besser organisierte Anfragen.',
       subtitle:
-        'Mit dem Eingang einer Anfrage ist die Arbeit noch nicht getan. Je nach vereinbartem Umfang und passender Einrichtung unterstützt das System Ihren Betrieb dabei, neue Anfragen sofort zu beantworten, häufige Fragen zu klären, Zusatzinformationen einzusammeln und Interessenten zur Terminwahl zu führen. Jeder Kontakt erhält einen klaren Status, bestätigte Termine lassen sich mit Ihrem Kalender verbinden und Sonderfälle werden für den persönlichen Rückruf markiert – für weniger manuelle Arbeit und besseren Überblick.',
-      architectureLabel: 'Datenfluss im System (klicken Sie durch die 5 Stufen)',
+        'Schnellere Antworten, weniger manuelle Arbeit und volle Übersicht: So greifen automatische Erstantwort, Benachrichtigung, Anfragen-Übersicht, Google Calendar und der persönliche Nachfass-Schritt sinnvoll ineinander – damit keine Anfrage liegen bleibt.',
+      stepsLabel: '5 Schritte im Ablauf (Schritt auswählen)',
+      demoTag: 'Demonstrationsbeispiel',
       flowNodes: [
-        { id: 1, label: 'Anzeige & Formular', sub: 'Anfrage erfassen' },
-        { id: 2, label: 'Sofort-Antwort', sub: 'Bestätigung & Fragen' },
-        { id: 3, label: 'AI-Qualifizierung', sub: 'Bedarf & Terminwahl' },
-        { id: 4, label: 'Lead-Übersicht', sub: 'Status & Google Calendar' },
-        { id: 5, label: 'Nachverfolgung', sub: 'Erinnerung & Auswertung' },
+        { id: 1, label: 'Chatbot-Antwort' },
+        { id: 2, label: 'Benachrichtigung' },
+        { id: 3, label: 'Anfragen-Übersicht' },
+        { id: 4, label: 'Google Calendar' },
+        { id: 5, label: 'Weiterer Kontakt' },
       ],
-      processSteps: [
+      stepDetails: [
         {
           num: '01',
-          title: 'Neue Anfrage',
-          summary:
-            'Ein Besucher sendet das Kontaktformular auf der Landingpage ab. Das System erfasst Kontaktdaten, Projektbeschreibung und verfügbare Herkunftsdaten.',
-          mechanism: 'Datenbasis: Formular-Eingang + Kampagnen-Quelle',
+          title: 'Chatbot antwortet dem Interessenten',
+          desc: 'Sobald ein Interessent eine Frage stellt, reagiert der Chatbot sofort – auch außerhalb Ihrer Geschäftszeiten. Er beantwortet häufige Fragen, erfasst erste Eckdaten zu Gebäude, aktuellem Heizsystem und gewünschter Leistung und führt den Interessenten gezielt zur Terminvereinbarung.',
         },
         {
           num: '02',
-          title: 'Sofortige Rückmeldung',
-          summary:
-            'Eine automatische Bestätigung geht direkt heraus. In erweiterten Setups beantwortet ein AI-Assistent häufige Fragen und erfasst fehlende Eckdaten.',
-          mechanism: 'Reaktion: Sofortbestätigung / konfigurierbarer AI-Dialog',
+          title: 'Betrieb erhält eine Benachrichtigung',
+          desc: 'Sobald ein Gespräch abgeschlossen ist oder Kontaktdaten hinterlassen wurden, fasst das System die wichtigsten Angaben mit Name, Kontakt und gewünschter Leistung kompakt zusammen. Sofern eine entsprechende Anbindung eingerichtet ist, erhält Ihr Betrieb die Benachrichtigung direkt über den vereinbarten Kanal – etwa per E-Mail oder Nachricht.',
         },
         {
           num: '03',
-          title: 'Qualifizierung & Terminfindung',
-          summary:
-            'Der AI-Assistent klärt wichtige Eckdaten im Dialog und unterstützt bei der Terminwahl. Bei Kalender-Anbindung prüft er freie Zeiten und trägt den Termin nach Bestätigung ein.',
-          mechanism: 'Abgleich: Verfügbarkeit prüfen → Termin bestätigen',
+          title: 'Übersichtliche Anfragenliste',
+          desc: 'Alle eingegangenen Anfragen werden an einem Ort übersichtlich gesammelt, statt zwischen verschiedenen E-Mails und Notizen unterzugehen. Ist diese Übersicht eingerichtet, sieht Ihr Betrieb sofort, welcher Interessent bereits einen Termin hat, wer noch auf eine Rückmeldung wartet und wo ein persönlicher Rückruf nötig ist.',
         },
         {
           num: '04',
-          title: 'Strukturierte Lead-Übersicht',
-          summary:
-            'Jeder Lead erhält einen eindeutigen Status. Vereinbarte Termine landen optional im Google Calendar; Sonderfälle bleiben für den persönlichen Rückruf markiert.',
-          mechanism: 'Ordnung: Status-Tracking + Warteschlange für manuellen Kontakt',
+          title: 'Vereinbarter Termin in Google Calendar',
+          desc: 'Wählt und bestätigt ein Interessent im Dialog tatsächlich einen passenden Zeitpunkt für das Erstgespräch, wird ein verbindlich vereinbarter Termin vorgemerkt – statt bloßer Formular-Einträge. Bei bestehender Google-Calendar-Integration erscheint der Termin direkt samt den wichtigsten Angaben in Ihrem Kalender.',
         },
         {
           num: '05',
-          title: 'Nachverfolgung & Ergebnisse',
-          summary:
-            'Erinnerungen und Folgeschritte lassen sich gezielt auslösen. Rückmeldungen zu gewonnenen Aufträgen helfen dabei, den Erfolg der Anzeigen real zu bewerten.',
-          mechanism: 'Übersicht: Offene Fälle, Termine & Kampagnen-Feedback',
+          title: 'Anfrage benötigt weiteren Kontakt',
+          desc: 'Hat ein Interessent eine spezielle Rückfrage oder bucht im Chat noch keinen festen Termin, geht die Anfrage trotzdem nicht verloren. Sie wird klar für den persönlichen Kontakt vorgemerkt, sodass Ihr Betrieb – oder nach Vereinbarung unsere Agentur – gezielt nachfassen und das Gespräch übernehmen kann.',
         },
       ],
-      workspaceTitle: 'Lead- & Termin-Übersicht',
-      workspaceDemoTag: 'Beispieldaten · Systemvorschau',
-      filterLabels: { all: 'Alle (5)', booked: 'Termine', manual: 'Manueller Kontakt' },
-      tableHeaders: {
-        lead: 'Interessent',
-        topic: 'Anliegen & Region',
-        source: 'Quelle',
-        status: 'Aktueller Status',
+      step1Chat: {
+        customerLabel: 'Interessent',
+        botLabel: 'Chatbot',
+        messages: [
+          { sender: 'customer', text: '„Ich interessiere mich für einen Heizungstausch.“' },
+          { sender: 'bot', text: '„Gerne helfen wir weiter. Um welches Gebäude handelt es sich?“' },
+          { sender: 'customer', text: '„Um ein Einfamilienhaus.“' },
+          {
+            sender: 'bot',
+            text: '„Danke! Gerne unterstützen wir Sie auch bei einem Termin für ein Erstgespräch.“',
+          },
+        ],
       },
-      statuses: {
-        newLead: 'Neue Anfrage',
-        replySent: 'Rückmeldung gesendet',
-        inProgress: 'Gespräch läuft',
-        booked: 'Termin vereinbart',
-        manualNeeded: 'Manueller Kontakt nötig',
+      step2Notification: {
+        title: 'Neue Anfrage',
+        name: 'Max M.',
+        serviceLabel: 'Leistung:',
+        serviceValue: 'Heizungstausch',
+        contactLabel: 'Kontakt:',
+        contactValue: '0664 XXX XXX',
+        statusLabel: 'Status:',
+        statusValue: 'Wartet auf Bearbeitung',
       },
-      leads: [
-        {
-          id: 'lead-1',
-          name: 'Markus Hofer',
-          region: '8045 Graz',
-          topic: 'Luft-Wasser-Wärmepumpe (165 m²)',
-          source: 'Google Ads',
-          time: '14:28',
-          statusKey: 'booked',
-          note: 'Do, 21.05. · 10:00 Uhr bestätigt',
-        },
-        {
-          id: 'lead-2',
-          name: 'Sabine Gruber',
-          region: '4020 Linz',
-          topic: 'Heizungstausch Mehrfamilienhaus (Sonderlösung)',
-          source: 'Google Ads',
-          time: '13:45',
-          statusKey: 'manualNeeded',
-          note: 'Techniker-Rückruf erforderlich',
-        },
-        {
-          id: 'lead-3',
-          name: 'Thomas Krenn',
-          region: '9020 Klagenfurt',
-          topic: 'Ölheizung ersetzen · Einfamilienhaus',
-          source: 'Google Ads',
-          time: '12:10',
-          statusKey: 'inProgress',
-          note: 'AI fragt Baujahr & Heizkörper ab',
-        },
-        {
-          id: 'lead-4',
-          name: 'Elena Novak',
-          region: '5020 Salzburg',
-          topic: 'Neubau Wärmepumpe & Fußbodenheizung',
-          source: 'Meta Ads',
-          time: '11:04',
-          statusKey: 'replySent',
-          note: 'Erstbestätigung automatisch zugestellt',
-        },
-        {
-          id: 'lead-5',
-          name: 'Lukas Bauer',
-          region: '1190 Wien',
-          topic: 'Wartung & Effizienzcheck Wärmepumpe',
-          source: 'Google Ads',
-          time: '09:52',
-          statusKey: 'newLead',
-          note: 'Über Landingpage-Formular eingegangen',
-        },
-      ],
-      chatTitle: 'Dialog-Ablauf: Markus Hofer',
-      chatSubtitle: 'Konfigurierbarer AI-Assistent',
-      chatSenderLead: 'Interessent',
-      chatSenderAi: 'AI-Assistent',
-      chatMessages: {
-        formTag: 'Formular übermittelt · Quelle: Google Ads',
-        formPayload:
-          'Wärmepumpe · 8045 Graz · „Möchten unsere Ölheizung tauschen, ca. 165 m², Fußbodenheizung vorhanden.“',
-        msg1Time: '14:28',
-        msg1Text:
-          'Vielen Dank für Ihre Anfrage bei ThermoHaus. Für die Vorbereitung: Wann ist der Heizungstausch geplant und passt ein Vor-Ort-Termin nächste Woche?',
-        msg2Time: '14:30',
-        msg2Text:
-          'Umsetzung gerne im Sommer. Nächste Woche wäre mir Donnerstagvormittag am liebsten. Ist eine Förderung in der Steiermark möglich?',
-        msg3Time: '14:30',
-        msg3Text:
-          'Ja, je nach Anlage sind Bundes- und Landesförderungen prüfbar. Im Kalender ist Donnerstag, 21.05. um 10:00 Uhr frei – soll ich diesen Termin für die Besichtigung vormerken?',
-        msg4Time: '14:31',
-        msg4Text: 'Ja, Donnerstag 10:00 Uhr passt perfekt.',
-        msg5Time: '14:31',
-        msg5Text:
-          'Termin für Do, 21.05. um 10:00 Uhr vorgemerkt. Eine Bestätigung sowie eine Erinnerung vor dem Termin wurden eingeplant.',
+      step3List: {
+        title: 'Anfragen-Übersicht',
+        items: [
+          { name: 'Max M.', service: 'Heizungstausch', status: 'Termin vereinbart', tone: 'booked' },
+          { name: 'Anna K.', service: 'Wärmepumpe', status: 'Wartet auf Antwort', tone: 'waiting' },
+          { name: 'Peter S.', service: 'Heizungsservice', status: 'Kontakt nötig', tone: 'manual' },
+        ],
       },
-      calendarTitle: 'Termin- & Kalenderansicht',
-      calendarProvider: 'Google Calendar (optional)',
-      calendarMonth: 'Mai · KW 21',
-      calendarPendingText: 'Wartet auf Bestätigung eines Zeitfensters im Dialog.',
-      calendarBookedTitle: 'Vor-Ort-Besichtigung: Markus Hofer',
-      calendarBookedTime: 'Do, 21.05. · 10:00 – 10:45',
-      calendarBookedMeta: '8045 Graz · Wärmepumpe 165 m²',
-      calendarSlotFree1: 'Fr, 22.05. · 14:30 Uhr — Verfügbar',
-      calendarSlotFree2: 'Mo, 25.05. · 09:00 Uhr — Verfügbar',
-      manualQueueTitle: 'Fälle für manuellen Kontakt',
-      manualQueueLead: 'Sabine Gruber · 4020 Linz',
-      manualQueueReason: 'Sonderanlage im Mehrfamilienhaus — individuelle technische Klärung nötig.',
-      manualQueueAction: 'Status: Manueller Kontakt nötig (Rückruf durch Betrieb)',
-      followupTitle: 'Nachverfolgung & Auswertung',
-      followupItem1: 'Automatische Termin-Erinnerung 24 Std. vor Besichtigung (eingeplant)',
-      followupItem2: 'Erfasste Aufträge fließen in die Auswertung der Werbekampagnen zurück',
+      step4Calendar: {
+        headerTitle: 'Google Calendar',
+        integrationTag: 'Integrationsbeispiel',
+        badge: 'Vereinbarter Termin',
+        name: 'Max M.',
+        topic: 'Erstgespräch – Heizungstausch',
+        time: 'Dienstag um 10:00 Uhr',
+      },
+      step5Followup: {
+        badge: 'Weiteres Vorgehen nötig',
+        name: 'Anna K.',
+        serviceLabel: 'Leistung:',
+        serviceValue: 'Wärmepumpe',
+        statusLabel: 'Status:',
+        statusValue: 'Wartet auf persönlichen Kontakt',
+        nextStepLabel: 'Nächster Schritt:',
+        nextStepText: 'Der Betrieb oder nach Vereinbarung unsere Agentur kontaktiert den Interessenten.',
+      },
       demoDisclaimer:
-        'Systemvorschau mit Beispieldaten: Automatische Antworten, AI-Qualifizierung, Kalenderabgleich und Erinnerungen werden je nach Paket individuell eingerichtet (keine aktivierte Live-Anbindung auf dieser Demoseite). Persönliche Kundenanrufe erfolgen durch Ihren Betrieb.',
-      prevStep: 'Vorheriger Schritt',
-      nextStep: 'Nächster Schritt',
+        'Demonstrationsbeispiel: Benachrichtigungen, Anfragen-Übersicht, Google-Calendar-Anbindung und weiterführende Abläufe werden je nach vereinbartem Paket eingerichtet.',
+      prevStep: 'Zurück',
+      nextStep: 'Weiter',
       footerLine: 'Strukturierte Bearbeitung vom ersten Klick bis zum vereinbarten Termin.',
     },
     s4: {
@@ -832,46 +738,6 @@ const COPY: Record<
         },
       },
       footerLine: 'Laufende Betreuung und gezielte Weiterentwicklung statt einmaliger Einrichtung.',
-    },
-    s6: {
-      heading: 'Alle Bausteine greifen ineinander.',
-      subtitle:
-        'Statt einzelner Insellösungen verbinden wir Werbung, Landingpage, Auswertung und Anfrage-Organisation zu einem abgestimmten Gesamtablauf für Ihren Betrieb.',
-      eyebrow: '5 Bausteine – 1 klarer Ablauf',
-      modules: [
-        {
-          step: 'Schritt 1',
-          title: 'Google Ads',
-          desc: 'Bringt passende Besucher mit konkretem Bedarf aus Ihrer Region.',
-        },
-        {
-          step: 'Schritt 2',
-          title: 'Landingpage',
-          desc: 'Führt Besucher übersichtlich bis zur Kontaktanfrage.',
-        },
-        {
-          step: 'Schritt 3',
-          title: 'Tracking',
-          desc: 'Macht sichtbar, welche Anzeigen und Seiten Ergebnisse liefern.',
-        },
-        {
-          step: 'Schritt 4',
-          title: 'Lead-Organisation',
-          desc: 'Hilft Ihrem Betrieb bei der geordneten weiteren Bearbeitung.',
-        },
-        {
-          step: 'Schritt 5',
-          title: 'Optimierung',
-          desc: 'Entwickelt Anzeigen und Seite auf Basis der Daten weiter.',
-        },
-      ],
-      feedbackTitle: 'Abgestimmtes Zusammenspiel',
-      feedbackDesc:
-        'Messwerte aus dem Tracking und Ihre Rückmeldungen aus dem Alltag fließen regelmäßig zurück in die laufende Verbesserung von Anzeigen und Landingpage.',
-      feedbackBadge: 'Verbundener Ablauf ↺',
-      flexibilityStrong: 'Passend zum Bedarf:',
-      flexibilityRest:
-        ' Sie entscheiden sich für den Leistungsumfang, der aktuell zu Ihrem Betrieb passt – von der klaren Basis bis zu erweiterten Abläufen.',
     },
   },
   si: {
@@ -1039,166 +905,99 @@ const COPY: Record<
       footerLine: 'Načrtna vidnost natančno za tiste storitve, ki jih ponujate.',
     },
     s3: {
-      bubble: 'Po oddanem povpraševanju (glede na paket & nastavitev)',
+      bubble: 'Potek po oddanem povpraševanju',
       heading: 'Manj ročnega dela. Bolje organizirana povpraševanja.',
       subtitle:
-        'Z oddajo povpraševanja se delo šele začne. Glede na dogovorjen obseg in ustrezno nastavitev lahko sistem pomaga pri takojšnjem odzivu na novo povpraševanje, zbiranju dodatnih informacij, odgovarjanju na pogosta vprašanja in usmerjanju stranke k dogovoru za termin. Vsako povpraševanje dobi jasen status, potrjeni termini se lahko povežejo s koledarjem, primeri za osebni stik pa ostanejo posebej označeni – za manj ročnega dela in boljši pregled.',
-      architectureLabel: 'Pretok podatkov v sistemu (kliknite skozi 5 korakov)',
+        'Hitrejši odziv, manj ročnega dela in boljša organizacija: od prvega odgovora chatbota in obvestila podjetniku do pregledne evidence, termina v Google Calendar in nadaljnjega stika – zato nobeno povpraševanje ne ostane spregledano.',
+      stepsLabel: '5 korakov procesa (izberite korak)',
+      demoTag: 'Demonstracijski primer',
       flowNodes: [
-        { id: 1, label: 'Oglas & obrazec', sub: 'Zajem povpraševanja' },
-        { id: 2, label: 'Takojšen odziv', sub: 'Potrditev & vprašanja' },
-        { id: 3, label: 'AI-kvalifikacija', sub: 'Potrebe & termin' },
-        { id: 4, label: 'Evidenca leadov', sub: 'Status & Google Calendar' },
-        { id: 5, label: 'Nadaljnji stik', sub: 'Opomniki & rezultati' },
+        { id: 1, label: 'Odgovor chatbota' },
+        { id: 2, label: 'Obvestilo podjetniku' },
+        { id: 3, label: 'Evidenca povpraševanj' },
+        { id: 4, label: 'Google Calendar' },
+        { id: 5, label: 'Nadaljnji stik' },
       ],
-      processSteps: [
+      stepDetails: [
         {
           num: '01',
-          title: 'Novo povpraševanje',
-          summary:
-            'Obiskovalec prek landing pagea odda kontaktni obrazec. Sistem zabeleži kontaktne podatke, vsebino povpraševanja in razpoložljive podatke o viru pridobitve.',
-          mechanism: 'Osnova: podatki iz obrazca + vir oglaševanja',
+          title: 'Chatbot odgovori potencialni stranki',
+          desc: 'Ko obiskovalec postavi vprašanje na strani, se chatbot odzove takoj – tudi izven delovnega časa. Odgovori na najpogostejša vprašanja, zbere osnovne podatke o objektu, vrsti ogrevanja in želeni storitvi ter stranko naravno usmeri k dogovoru za uvodni posvet.',
         },
         {
           num: '02',
-          title: 'Takojšen odziv',
-          summary:
-            'Sistem pošlje samodejno potrditev prejema. Pri naprednejši konfiguraciji AI-asistent odgovarja na pogosta vprašanja in zbira dodatne informacije o projektu.',
-          mechanism: 'Odziv: samodejna potrditev / nastavljiv AI-pogovor',
+          title: 'Podjetnik prejme obvestilo o novem povpraševanju',
+          desc: 'Takoj ko stranka zaključi pogovor ali pusti kontaktne podatke, sistem pripravi kratek povzetek povpraševanja z imenom, kontaktom in izbrano storitvijo. Če je takšna integracija vzpostavljena, podjetnik obvestilo prejme neposredno po dogovorjenem kanalu (npr. po e-pošti ali sporočilu) in je takoj na tekočem.',
         },
         {
           num: '03',
-          title: 'Kvalifikacija in dogovor',
-          summary:
-            'AI-asistent preveri ključne informacije in pomaga izbrati ustrezen termin. Če je povezan s koledarjem, preveri razpoložljivost in po potrditvi zabeleži rezervacijo.',
-          mechanism: 'Uskladitev: preverjanje koledarja → potrditev termina',
+          title: 'Pregledna evidenca povpraševanj',
+          desc: 'Vsa zbrana povpraševanja se pregledno shranijo na eno mesto, namesto da bi se izgubljala med različnimi sporočili ali zapiski. Če je evidenca vzpostavljena, podjetnik takoj vidi, katera stranka že ima dogovorjen termin, katera še čaka na odgovor in pri kom je potreben osebni klic.',
         },
         {
           num: '04',
-          title: 'Organizirana evidenca',
-          summary:
-            'Vsak lead dobi jasen status. Dogovorjeni termini se lahko zapišejo v Google Calendar; primeri za osebno obravnavo ostanejo označeni za ročni stik.',
-          mechanism: 'Preglednost: sledenje statusu + seznam za ročni stik',
+          title: 'Dogovorjeni termin v Google Calendar',
+          desc: 'Ko potencialna stranka v pogovoru izbere in potrdi ustrezen čas za uvodni posvet, se v koledar zapiše dejansko dogovorjen termin – ne zgolj neobvezujoča oddaja obrazca. Pri vzpostavljeni povezavi z Google Calendar je termin takoj viden v vašem urniku skupaj z osnovnimi podatki o povpraševanju.',
         },
         {
           num: '05',
-          title: 'Nadaljnji stik in rezultati',
-          summary:
-            'Sistem lahko sproži opomnike in nadaljnja sporočila. Podatki o dejansko pridobljenih strankah omogočajo boljše vrednotenje rezultatov oglaševanja.',
-          mechanism: 'Nadzor: odprti primeri, termini & povratna informacija',
+          title: 'Povpraševanje potrebuje nadaljnji stik',
+          desc: 'Če ima stranka specifično vprašanje ali v pogovoru še ne potrdi termina, povpraševanje kljub temu ne gre v prazno. Sistem ga posebej označi kot primer za nadaljnji osebni stik, zato lahko podjetnik – ali po dogovoru naša agencija – stranko pravočasno pokliče in prevzame pogovor.',
         },
       ],
-      workspaceTitle: 'Pregled leadov in terminov',
-      workspaceDemoTag: 'Vzorčni podatki · Predogled sistema',
-      filterLabels: { all: 'Vsi (5)', booked: 'Termini', manual: 'Ročni stik' },
-      tableHeaders: {
-        lead: 'Stranka',
-        topic: 'Povpraševanje & kraj',
-        source: 'Vir',
-        status: 'Trenutni status',
+      step1Chat: {
+        customerLabel: 'Stranka',
+        botLabel: 'Chatbot',
+        messages: [
+          { sender: 'customer', text: '»Zanima me menjava ogrevalnega sistema.«' },
+          { sender: 'bot', text: '»Z veseljem vam pomagamo. Za kakšen objekt gre?«' },
+          { sender: 'customer', text: '»Za enodružinsko hišo.«' },
+          {
+            sender: 'bot',
+            text: '»Hvala! Lahko vam pomagamo tudi pri dogovoru za uvodni posvet.«',
+          },
+        ],
       },
-      statuses: {
-        newLead: 'Novo povpraševanje',
-        replySent: 'Odziv poslan',
-        inProgress: 'Pogovor v teku',
-        booked: 'Termin dogovorjen',
-        manualNeeded: 'Potreben ročni stik',
+      step2Notification: {
+        title: 'Novo povpraševanje',
+        name: 'Max M.',
+        serviceLabel: 'Storitev:',
+        serviceValue: 'Menjava ogrevanja',
+        contactLabel: 'Kontakt:',
+        contactValue: '031 XXX XXX',
+        statusLabel: 'Status:',
+        statusValue: 'Čaka na obdelavo',
       },
-      leads: [
-        {
-          id: 'lead-1',
-          name: 'Markus Hofer',
-          region: '8045 Graz',
-          topic: 'Toplotna črpalka zrak–voda (165 m²)',
-          source: 'Google Ads',
-          time: '14:28',
-          statusKey: 'booked',
-          note: 'Čet, 21.05. · 10:00 potrjeno',
-        },
-        {
-          id: 'lead-2',
-          name: 'Sabine Gruber',
-          region: '4020 Linz',
-          topic: 'Menjava ogrevanja večstanovanjska hiša',
-          source: 'Google Ads',
-          time: '13:45',
-          statusKey: 'manualNeeded',
-          note: 'Potreben osebni klic tehnika',
-        },
-        {
-          id: 'lead-3',
-          name: 'Thomas Krenn',
-          region: '9020 Klagenfurt',
-          topic: 'Menjava oljne peči · Enodružinska hiša',
-          source: 'Google Ads',
-          time: '12:10',
-          statusKey: 'inProgress',
-          note: 'AI zbira letnik hiše in radiatorje',
-        },
-        {
-          id: 'lead-4',
-          name: 'Elena Novak',
-          region: '5020 Salzburg',
-          topic: 'Novogradnja toplotna črpalka & talno gretje',
-          source: 'Meta Ads',
-          time: '11:04',
-          statusKey: 'replySent',
-          note: 'Samodejno potrdilo poslano',
-        },
-        {
-          id: 'lead-5',
-          name: 'Lukas Bauer',
-          region: '1190 Wien',
-          topic: 'Servis in pregled toplotne črpalke',
-          source: 'Google Ads',
-          time: '09:52',
-          statusKey: 'newLead',
-          note: 'Oddano prek landing page obrazca',
-        },
-      ],
-      chatTitle: 'Potek pogovora: Markus Hofer',
-      chatSubtitle: 'Nastavljiv AI-asistent',
-      chatSenderLead: 'Stranka',
-      chatSenderAi: 'AI-asistent',
-      chatMessages: {
-        formTag: 'Obrazec oddan · Vir: Google Ads',
-        formPayload:
-          'Toplotna črpalka · 8045 Graz · „Želimo zamenjati oljno peč, pribl. 165 m², talno ogrevanje urejeno.“',
-        msg1Time: '14:28',
-        msg1Text:
-          'Hvala za vaše povpraševanje pri ThermoHaus. Za pripravo: kdaj načrtujete menjavo in ali vam ustreza ogled naslednji teden?',
-        msg2Time: '14:30',
-        msg2Text:
-          'Izvedbo načrtujemo poleti. Naslednji teden bi mi najbolj ustrezal četrtek dopoldne. Ali obstajajo subvencije?',
-        msg3Time: '14:30',
-        msg3Text:
-          'Da, glede na sistem je mogoče preveriti subvencije. V koledarju je prost četrtek, 21.05. ob 10:00 – naj ta termin zabeležim za ogled?',
-        msg4Time: '14:31',
-        msg4Text: 'Da, četrtek ob 10:00 popolnoma ustreza.',
-        msg5Time: '14:31',
-        msg5Text:
-          'Termin za čet, 21.05. ob 10:00 je potrjen. Potrdilo in opomnik pred ogledom sta vključena v razpored.',
+      step3List: {
+        title: 'Evidenca povpraševanj',
+        items: [
+          { name: 'Max M.', service: 'Menjava ogrevanja', status: 'Termin dogovorjen', tone: 'booked' },
+          { name: 'Anna K.', service: 'Toplotna črpalka', status: 'Čaka na odgovor', tone: 'waiting' },
+          { name: 'Peter S.', service: 'Servis ogrevanja', status: 'Potreben stik', tone: 'manual' },
+        ],
       },
-      calendarTitle: 'Koledar in razpored',
-      calendarProvider: 'Google Calendar (opcijsko)',
-      calendarMonth: 'Maj · Teden 21',
-      calendarPendingText: 'Čaka na potrditev izbranega termina v pogovoru.',
-      calendarBookedTitle: 'Ogled na lokaciji: Markus Hofer',
-      calendarBookedTime: 'Čet, 21.05. · 10:00 – 10:45',
-      calendarBookedMeta: '8045 Graz · Toplotna črpalka 165 m²',
-      calendarSlotFree1: 'Pet, 22.05. · 14:30 — Prosto',
-      calendarSlotFree2: 'Pon, 25.05. · 09:00 — Prosto',
-      manualQueueTitle: 'Primeri za ročni stik',
-      manualQueueLead: 'Sabine Gruber · 4020 Linz',
-      manualQueueReason: 'Posebna rešitev v večstanovanjski stavbi — potreben oseben tehnični posvet.',
-      manualQueueAction: 'Status: Potreben ročni stik (klic podjetja)',
-      followupTitle: 'Nadaljnji stik & rezultati',
-      followupItem1: 'Samodejni opomnik za termin 24 ur pred ogledom (načrtovano)',
-      followupItem2: 'Povratne informacije o pridobljenih strankah izboljšajo oceno oglaševanja',
+      step4Calendar: {
+        headerTitle: 'Google Calendar',
+        integrationTag: 'Možnost integracije',
+        badge: 'Dogovorjeni termin',
+        name: 'Max M.',
+        topic: 'Uvodni posvet – menjava ogrevanja',
+        time: 'Torek ob 10.00',
+      },
+      step5Followup: {
+        badge: 'Potrebno nadaljnje ukrepanje',
+        name: 'Anna K.',
+        serviceLabel: 'Storitev:',
+        serviceValue: 'Toplotna črpalka',
+        statusLabel: 'Status:',
+        statusValue: 'Čaka na osebni stik',
+        nextStepLabel: 'Naslednji korak:',
+        nextStepText: 'podjetnik ali po dogovoru naša agencija kontaktira potencialno stranko.',
+      },
       demoDisclaimer:
-        'Predogled sistema z vzorčnimi podatki: samodejni odgovori, AI-kvalifikacija, povezava s koledarjem in opomniki se konfigurirajo glede na izbrani paket (na tej demo strani ni povezanih storitev v živo). Ročno kontaktiranje strank ostaja na strani podjetja.',
-      prevStep: 'Prejšnji korak',
-      nextStep: 'Naslednji korak',
+        'Demonstracijski primer: obvestila, evidenca povpraševanj, povezava z Google Calendar in nadaljnja obravnava se vzpostavijo glede na izbrani paket in dogovorjeno konfiguracijo.',
+      prevStep: 'Nazaj',
+      nextStep: 'Naprej',
       footerLine: 'Urejena obravnava od prvega klika do dogovorjenega termina.',
     },
     s4: {
@@ -1309,46 +1108,6 @@ const COPY: Record<
       },
       footerLine: 'Stalno spremljanje in ciljne izboljšave namesto enkratne nastavitve.',
     },
-    s6: {
-      heading: 'Vsi gradniki delujejo usklajeno.',
-      subtitle:
-        'Namesto nepovezanih orodij združujemo oglaševanje, pristajalno stran, merjenje in organizacijo povpraševanj v pregleden sistem za vaše podjetje.',
-      eyebrow: '5 gradnikov – 1 usklajen potek',
-      modules: [
-        {
-          step: 'Korak 1',
-          title: 'Google Ads',
-          desc: 'Pritegne ustrezne obiskovalce s konkretnim zanimanjem.',
-        },
-        {
-          step: 'Korak 2',
-          title: 'Pristajalna stran',
-          desc: 'Usmeri obiskovalca k jasni oddaji povpraševanja.',
-        },
-        {
-          step: 'Korak 3',
-          title: 'Sledenje',
-          desc: 'Pokaže, kateri oglasi in strani prinašajo rezultate.',
-        },
-        {
-          step: 'Korak 4',
-          title: 'Organizacija leadov',
-          desc: 'Pomaga podjetju pri nadaljnjem delu s kontakti.',
-        },
-        {
-          step: 'Korak 5',
-          title: 'Optimizacija',
-          desc: 'Izboljšuje oglase in stran na podlagi zbranih podatkov.',
-        },
-      ],
-      feedbackTitle: 'Usklajeno delovanje v praksi',
-      feedbackDesc:
-        'Merljivi rezultati in vaše povratne informacije iz prakse se redno uporabljajo za sprotno izboljševanje oglasov in pristajalne strani.',
-      feedbackBadge: 'Povezan sistem ↺',
-      flexibilityStrong: 'Prilagojeno vašim potrebam:',
-      flexibilityRest:
-        ' izberete obseg, ki najbolj ustreza vašemu podjetju – od jasne osnove do naprednejše organizacije povpraševanj.',
-    },
   },
 };
 
@@ -1403,10 +1162,9 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
   const [adsJourneyStep, setAdsJourneyStep] = useState<number>(0);
 
   // ---------------------------------------------------------------------------
-  // INTERACTIVE EXPERIENCE D: SaaS Lead & Appointment System State
+  // INTERACTIVE EXPERIENCE D: Lead & Automation Stepper State
   // ---------------------------------------------------------------------------
   const [commSimStep, setCommSimStep] = useState<number>(1);
-  const [leadFilter, setLeadFilter] = useState<'all' | 'booked' | 'manual'>('all');
 
   // ---------------------------------------------------------------------------
   // INTERACTIVE EXPERIENCE F: Continuous Optimization Stage State
@@ -1650,8 +1408,9 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
           ========================================================================= */}
       <section
         id="service-google-ads"
-        className="py-20 lg:py-28 bg-[#57BBBD] text-[#122526] border-t-2 border-[#122526]/10 relative"
+        className="py-20 lg:py-28 bg-[#57BBBD] text-[#122526] border-t-2 border-[#122526]/10 relative overflow-hidden"
       >
+        <BackgroundPattern variant="teal" />
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Section Header with Speech Bubble */}
           <div className="max-w-3xl mb-12 relative">
@@ -2247,17 +2006,17 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
             <HandDrawnUnderline color="#FF9F1C" className="w-44 h-3 mt-1" />
           </div>
 
-          {/* Connected SaaS Product Presentation */}
-          <div className="mb-14 bg-[#F8F8F8] border border-slate-200 rounded-[28px] p-4 sm:p-7 font-['Montserrat']">
+          {/* Minimalist 5-Step Automation Showcase */}
+          <div className="mb-14 bg-[#F8F8F8] border border-slate-200 rounded-[28px] p-5 sm:p-8 font-['Montserrat']">
 
-            {/* 1. Connected Data-Flow Pipeline Strip */}
-            <div className="pb-5 mb-5 border-b border-slate-200">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            {/* 1. 5-Step Interactive Selector */}
+            <div className="pb-6 mb-6 border-b border-slate-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#1F6B6F]">
-                  {t.s3.architectureLabel}
+                  {t.s3.stepsLabel}
                 </span>
                 <span className="text-xs font-medium text-slate-500">
-                  {t.s3.workspaceDemoTag}
+                  {t.s3.demoTag}
                 </span>
               </div>
 
@@ -2266,24 +2025,24 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
                   const isActive = commSimStep === node.id;
                   const NodeIcon =
                     idx === 0
-                      ? FileText
-                      : idx === 1
-                      ? Mail
-                      : idx === 2
                       ? MessageSquare
+                      : idx === 1
+                      ? Bell
+                      : idx === 2
+                      ? ListChecks
                       : idx === 3
-                      ? UserCheck
-                      : Bell;
+                      ? CalendarCheck
+                      : AlertCircle;
                   return (
                     <div key={node.id} className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => setCommSimStep(node.id)}
                         aria-current={isActive ? 'step' : undefined}
-                        className={`flex-1 h-full text-left px-3.5 py-2.5 rounded-xl border transition-colors duration-200 cursor-pointer flex items-center gap-2.5 ${
+                        className={`flex-1 h-full text-left px-3.5 py-3 rounded-xl border transition-colors duration-200 cursor-pointer flex items-center gap-2.5 ${
                           isActive
                             ? 'bg-[#122526] text-white border-[#122526] shadow-sm'
-                            : 'bg-white text-[#122526] border-slate-200 hover:border-[#57BBBD] hover:bg-[#EEF8F8]/40'
+                            : 'bg-white text-[#122526] border-slate-200 hover:border-[#57BBBD] hover:bg-[#EEF8F8]/50'
                         }`}
                       >
                         <div
@@ -2303,14 +2062,7 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
                           >
                             0{node.id}
                           </div>
-                          <div className="text-xs font-bold truncate">{node.label}</div>
-                          <div
-                            className={`text-[11px] truncate ${
-                              isActive ? 'text-slate-300' : 'text-slate-500'
-                            }`}
-                          >
-                            {node.sub}
-                          </div>
+                          <div className="text-xs font-bold leading-snug">{node.label}</div>
                         </div>
                       </button>
                       {idx < 4 && (
@@ -2325,499 +2077,272 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
               </div>
             </div>
 
-            {/* 2. Active Step Explanation + Step Navigation */}
+            {/* 2. Single Active Step Content (Strictly One Step Visible at a Time) */}
             {(() => {
-              const activeProcess = t.s3.processSteps[commSimStep - 1];
+              const activeStep = t.s3.stepDetails[commSimStep - 1];
               return (
-                <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 mb-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-opacity duration-200">
-                  <div className="space-y-1 max-w-3xl">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-mono tabular-nums font-bold text-[#1F6B6F]">
-                        {activeProcess.num}
+                <div
+                  key={commSimStep}
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center transition-opacity duration-200"
+                >
+                  {/* Left: Step Explanation + Navigation */}
+                  <div className="lg:col-span-5 space-y-5">
+                    <div className="space-y-2.5">
+                      <span className="inline-block text-xs font-mono tabular-nums font-bold text-[#1F6B6F] bg-[#EEF8F8] px-3 py-1 rounded-full border border-[#57BBBD]/40">
+                        {activeStep.num} / 05
                       </span>
-                      <span aria-hidden="true" className="text-slate-300">
-                        ·
-                      </span>
-                      <h3 className="font-['Lilita_One'] text-xl text-[#122526]">
-                        {activeProcess.title}
+                      <h3 className="font-['Lilita_One'] text-2xl sm:text-3xl text-[#122526] leading-tight">
+                        {activeStep.title}
                       </h3>
-                      <span aria-hidden="true" className="text-slate-300 hidden sm:inline">
-                        ·
-                      </span>
-                      <span className="text-xs font-semibold text-slate-500">
-                        {activeProcess.mechanism}
-                      </span>
+                      <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        {activeStep.desc}
+                      </p>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {activeProcess.summary}
-                    </p>
+
+                    <div className="flex items-center gap-2.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setCommSimStep((prev) => Math.max(1, prev - 1))}
+                        disabled={commSimStep === 1}
+                        className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-[#122526] disabled:opacity-40 cursor-pointer hover:bg-slate-50 flex items-center gap-1.5 whitespace-nowrap"
+                      >
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        {t.s3.prevStep}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCommSimStep((prev) => Math.min(5, prev + 1))}
+                        disabled={commSimStep === 5}
+                        className="px-4 py-2 rounded-xl bg-[#57BBBD] text-[#122526] text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-[#122526] hover:text-white transition-colors flex items-center gap-1.5 whitespace-nowrap"
+                      >
+                        {t.s3.nextStep}
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setCommSimStep((prev) => Math.max(1, prev - 1))}
-                      disabled={commSimStep === 1}
-                      className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-[#122526] disabled:opacity-40 cursor-pointer hover:bg-slate-50 flex items-center gap-1.5 whitespace-nowrap"
-                    >
-                      <ArrowLeft className="w-3.5 h-3.5" />
-                      {t.s3.prevStep}
-                    </button>
-                    <span className="text-xs font-mono tabular-nums font-semibold text-slate-500 px-1.5 whitespace-nowrap">
-                      0{commSimStep} / 05
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setCommSimStep((prev) => Math.min(5, prev + 1))}
-                      disabled={commSimStep === 5}
-                      className="px-3.5 py-2 rounded-xl bg-[#57BBBD] text-[#122526] text-xs font-bold disabled:opacity-40 cursor-pointer hover:bg-[#122526] hover:text-white transition-colors flex items-center gap-1.5 whitespace-nowrap"
-                    >
-                      {t.s3.nextStep}
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
+                  {/* Right: Minimalist Illustration Card for Selected Step */}
+                  <div className="lg:col-span-7">
+                    {commSimStep === 1 && (
+                      <div className="bg-white border border-slate-200 rounded-[24px] p-5 sm:p-7 space-y-3.5 shadow-xs">
+                        {t.s3.step1Chat.messages.map((msg, idx) => {
+                          const isBot = msg.sender === 'bot';
+                          return (
+                            <div
+                              key={idx}
+                              className={`flex ${isBot ? 'justify-end' : 'justify-start'}`}
+                            >
+                              <div
+                                className={`max-w-[85%] rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed ${
+                                  isBot
+                                    ? 'bg-[#122526] text-white rounded-tr-none'
+                                    : 'bg-[#EEF8F8] text-[#122526] border border-[#57BBBD]/40 rounded-tl-none'
+                                }`}
+                              >
+                                <div
+                                  className={`text-[11px] font-bold mb-0.5 ${
+                                    isBot ? 'text-[#57BBBD]' : 'text-[#1F6B6F]'
+                                  }`}
+                                >
+                                  {isBot ? t.s3.step1Chat.botLabel : t.s3.step1Chat.customerLabel}
+                                </div>
+                                <div>{msg.text}</div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+
+                    {commSimStep === 2 && (
+                      <div className="flex justify-center">
+                        {/* Minimalist black iPhone outline with message bubble only */}
+                        <div className="w-full max-w-[310px] rounded-[44px] border-[5px] border-black bg-white px-4 pt-3.5 pb-4 shadow-sm">
+                          <div className="w-20 h-4 rounded-full bg-black mx-auto mb-6" />
+
+                          <div className="rounded-2xl rounded-tl-none bg-[#EEF8F8] border border-[#57BBBD] p-4 sm:p-5 space-y-3">
+                            <div className="flex items-center gap-2">
+                              <Bell className="w-4 h-4 text-[#1F6B6F] shrink-0" />
+                              <div className="font-['Lilita_One'] text-base text-[#122526]">
+                                {t.s3.step2Notification.title}
+                              </div>
+                            </div>
+
+                            <div className="pt-2 border-t border-[#57BBBD]/30 space-y-1.5 text-sm text-[#122526]">
+                              <div className="font-['Lilita_One'] text-xl">
+                                {t.s3.step2Notification.name}
+                              </div>
+                              <div className="text-xs sm:text-sm">
+                                <span className="text-slate-500">
+                                  {t.s3.step2Notification.serviceLabel}{' '}
+                                </span>
+                                <span className="font-semibold">
+                                  {t.s3.step2Notification.serviceValue}
+                                </span>
+                              </div>
+                              <div className="text-xs sm:text-sm">
+                                <span className="text-slate-500">
+                                  {t.s3.step2Notification.contactLabel}{' '}
+                                </span>
+                                <span className="font-mono font-semibold">
+                                  {t.s3.step2Notification.contactValue}
+                                </span>
+                              </div>
+                              <div className="pt-1">
+                                <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#FF9F1C]/20 border border-[#FF9F1C] text-xs font-bold text-[#122526]">
+                                  {t.s3.step2Notification.statusLabel}{' '}
+                                  {t.s3.step2Notification.statusValue}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="w-24 h-1 rounded-full bg-black/80 mx-auto mt-6" />
+                        </div>
+                      </div>
+                    )}
+
+                    {commSimStep === 3 && (
+                      <div className="flex justify-center">
+                        {/* Minimalist black iPhone outline with inquiry messages only */}
+                        <div className="w-full max-w-[310px] rounded-[44px] border-[5px] border-black bg-white px-4 pt-3.5 pb-4 shadow-sm">
+                          <div className="w-20 h-4 rounded-full bg-black mx-auto mb-5" />
+
+                          <div className="space-y-2.5">
+                            <div className="px-1 pb-1 font-['Lilita_One'] text-base text-[#122526] text-center">
+                              {t.s3.step3List.title}
+                            </div>
+
+                            {t.s3.step3List.items.map((item, idx) => {
+                              const badgeStyle =
+                                item.tone === 'booked'
+                                  ? 'bg-[#EEF8F8] text-[#1F6B6F] border-[#57BBBD]'
+                                  : item.tone === 'manual'
+                                  ? 'bg-[#FF9F1C]/20 text-[#122526] border-[#FF9F1C]'
+                                  : 'bg-white text-slate-700 border-slate-300';
+                              return (
+                                <div
+                                  key={idx}
+                                  className="rounded-2xl rounded-tl-none bg-[#F8F8F8] border border-slate-200 px-3.5 py-3 space-y-1.5"
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <div className="font-['Lilita_One'] text-base text-[#122526]">
+                                      {item.name}
+                                    </div>
+                                    <span
+                                      className={`inline-flex items-center px-2 py-0.5 rounded-lg border text-[11px] font-bold shrink-0 ${badgeStyle}`}
+                                    >
+                                      {item.status}
+                                    </span>
+                                  </div>
+                                  <div className="text-xs font-medium text-slate-600">
+                                    {item.service}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+
+                          <div className="w-24 h-1 rounded-full bg-black/80 mx-auto mt-5" />
+                        </div>
+                      </div>
+                    )}
+
+                    {commSimStep === 4 && (
+                      <div className="flex justify-center">
+                        {/* Minimalist black iPhone outline with Google Calendar message only */}
+                        <div className="w-full max-w-[310px] rounded-[44px] border-[5px] border-black bg-white px-4 pt-3.5 pb-4 shadow-sm">
+                          <div className="w-20 h-4 rounded-full bg-black mx-auto mb-6" />
+
+                          <div className="rounded-2xl rounded-tl-none bg-[#EEF8F8] border border-[#57BBBD] overflow-hidden">
+                            <div className="bg-[#122526] text-white px-4 py-2.5 flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2">
+                                <CalendarCheck className="w-4 h-4 text-[#57BBBD] shrink-0" />
+                                <span className="font-bold text-xs">{t.s3.step4Calendar.headerTitle}</span>
+                              </div>
+                              <span className="text-[10px] text-slate-300 font-medium">
+                                {t.s3.step4Calendar.integrationTag}
+                              </span>
+                            </div>
+
+                            <div className="p-4 space-y-3">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-[#57BBBD]/50 text-[11px] font-bold text-[#1F6B6F]">
+                                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                                <span>{t.s3.step4Calendar.badge}</span>
+                              </span>
+
+                              <div className="space-y-0.5">
+                                <div className="font-['Lilita_One'] text-xl text-[#122526]">
+                                  {t.s3.step4Calendar.name}
+                                </div>
+                                <div className="text-xs sm:text-sm font-semibold text-slate-700">
+                                  {t.s3.step4Calendar.topic}
+                                </div>
+                              </div>
+
+                              <div className="p-3 rounded-xl bg-white border border-[#57BBBD]/40 flex items-center gap-2.5 text-xs sm:text-sm font-bold text-[#122526]">
+                                <Calendar className="w-4 h-4 text-[#1F6B6F] shrink-0" />
+                                <span>{t.s3.step4Calendar.time}</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="w-24 h-1 rounded-full bg-black/80 mx-auto mt-6" />
+                        </div>
+                      </div>
+                    )}
+
+                    {commSimStep === 5 && (
+                      <div className="flex justify-center">
+                        {/* Minimalist black iPhone outline with follow-up message only */}
+                        <div className="w-full max-w-[310px] rounded-[44px] border-[5px] border-black bg-white px-4 pt-3.5 pb-4 shadow-sm">
+                          <div className="w-20 h-4 rounded-full bg-black mx-auto mb-6" />
+
+                          <div className="rounded-2xl rounded-tl-none bg-[#F8F8F8] border border-[#FF9F1C] p-4 sm:p-5 space-y-3.5">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FF9F1C]/20 border border-[#FF9F1C] text-[11px] font-bold text-[#122526]">
+                              <AlertCircle className="w-3.5 h-3.5 text-[#122526] shrink-0" />
+                              <span>{t.s3.step5Followup.badge}</span>
+                            </span>
+
+                            <div className="space-y-1 text-sm text-[#122526]">
+                              <div className="font-['Lilita_One'] text-xl">
+                                {t.s3.step5Followup.name}
+                              </div>
+                              <div className="text-xs sm:text-sm text-slate-700">
+                                <span className="text-slate-500">
+                                  {t.s3.step5Followup.serviceLabel}{' '}
+                                </span>
+                                <span className="font-semibold">
+                                  {t.s3.step5Followup.serviceValue}
+                                </span>
+                              </div>
+                              <div className="text-xs sm:text-sm text-slate-700">
+                                <span className="text-slate-500">
+                                  {t.s3.step5Followup.statusLabel}{' '}
+                                </span>
+                                <span className="font-semibold text-[#122526]">
+                                  {t.s3.step5Followup.statusValue}
+                                </span>
+                              </div>
+                            </div>
+
+                            <div className="pt-2.5 border-t border-slate-200 text-xs text-[#122526] leading-relaxed">
+                              <span className="font-bold">{t.s3.step5Followup.nextStepLabel} </span>
+                              <span>{t.s3.step5Followup.nextStepText}</span>
+                            </div>
+                          </div>
+
+                          <div className="w-24 h-1 rounded-full bg-black/80 mx-auto mt-6" />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </div>
               );
             })()}
 
-            {/* 3. Single-Step SaaS Viewport (strictly replaces content per selected step 1–5) */}
-            <div key={commSimStep} className="transition-opacity duration-200">
-              {commSimStep === 1 && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                  <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
-                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
-                      <div className="flex items-center gap-2 font-bold text-[#122526]">
-                        <FileText className="w-4 h-4 text-[#43A4AA]" />
-                        <span>{t.s3.chatMessages.formTag}</span>
-                      </div>
-                      <span className="font-mono tabular-nums text-[11px] text-slate-500">
-                        {t.s3.leads[0].time}
-                      </span>
-                    </div>
-
-                    <div className="p-4 rounded-xl bg-[#F8F8F8] border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                      {t.s3.chatMessages.formPayload}
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
-                      <div className="p-3 rounded-xl bg-[#F8F8F8] border border-slate-200">
-                        <div className="text-[11px] text-slate-500 mb-0.5">
-                          {t.s3.tableHeaders.lead}
-                        </div>
-                        <div className="font-bold text-[#122526]">{t.s3.leads[0].name}</div>
-                        <div className="text-[11px] text-slate-500">{t.s3.leads[0].region}</div>
-                      </div>
-                      <div className="p-3 rounded-xl bg-[#F8F8F8] border border-slate-200">
-                        <div className="text-[11px] text-slate-500 mb-0.5">
-                          {t.s3.tableHeaders.topic}
-                        </div>
-                        <div className="font-semibold text-[#122526]">{t.s3.leads[0].topic}</div>
-                      </div>
-                      <div className="p-3 rounded-xl bg-[#F8F8F8] border border-slate-200">
-                        <div className="text-[11px] text-slate-500 mb-0.5">
-                          {t.s3.tableHeaders.source}
-                        </div>
-                        <div className="font-semibold text-[#122526]">{t.s3.leads[0].source}</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
-                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
-                      <span className="font-bold text-[#122526]">{t.s3.tableHeaders.status}</span>
-                      <span className="px-2.5 py-0.5 rounded-md border bg-white text-slate-700 border-slate-300 text-[11px] font-semibold">
-                        {t.s3.statuses.newLead}
-                      </span>
-                    </div>
-
-                    <div className="space-y-2.5 text-xs">
-                      <div className="p-3.5 rounded-xl bg-[#EEF8F8]/60 border border-[#57BBBD]/40 space-y-1">
-                        <div className="font-bold text-[#122526]">{t.s3.leads[0].name}</div>
-                        <div className="text-slate-600">{t.s3.leads[0].topic}</div>
-                        <div className="text-[11px] font-mono tabular-nums text-slate-500">
-                          {t.s3.leads[0].time} · {t.s3.leads[0].region} · {t.s3.leads[0].source}
-                        </div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-[#F8F8F8] border border-slate-200 space-y-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-[#122526]">{t.s3.leads[4].name}</span>
-                          <span className="text-[11px] font-semibold text-slate-600">
-                            {t.s3.statuses.newLead}
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-slate-600">{t.s3.leads[4].note}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {commSimStep === 2 && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                  <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
-                      <div className="flex items-center gap-2 font-bold text-[#122526]">
-                        <Mail className="w-4 h-4 text-[#43A4AA]" />
-                        <span>{t.s3.chatTitle}</span>
-                      </div>
-                      <span className="text-[11px] text-slate-500 font-medium">
-                        {t.s3.chatSubtitle}
-                      </span>
-                    </div>
-
-                    <div className="flex items-start justify-end">
-                      <div className="bg-[#122526] text-white p-4 rounded-xl rounded-tr-none max-w-xl space-y-1.5 text-xs sm:text-sm">
-                        <div className="flex items-center justify-between gap-4 text-[11px] text-[#57BBBD] font-semibold">
-                          <span>{t.s3.chatSenderAi}</span>
-                          <span className="font-mono tabular-nums text-slate-400">
-                            {t.s3.chatMessages.msg1Time}
-                          </span>
-                        </div>
-                        <p className="leading-relaxed">{t.s3.chatMessages.msg1Text}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
-                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
-                      <span className="font-bold text-[#122526]">{t.s3.tableHeaders.status}</span>
-                      <span className="px-2.5 py-0.5 rounded-md border bg-slate-50 text-slate-700 border-slate-200 text-[11px] font-semibold">
-                        {t.s3.statuses.replySent}
-                      </span>
-                    </div>
-
-                    <div className="space-y-2.5 text-xs">
-                      <div className="p-3.5 rounded-xl bg-[#EEF8F8]/60 border border-[#57BBBD]/40 space-y-1">
-                        <div className="font-bold text-[#122526]">{t.s3.leads[0].name}</div>
-                        <div className="text-slate-600">{t.s3.leads[0].topic}</div>
-                        <div className="text-[11px] font-mono tabular-nums text-[#1F6B6F]">
-                          {t.s3.chatMessages.msg1Time} · {t.s3.statuses.replySent}
-                        </div>
-                      </div>
-                      <div className="p-3.5 rounded-xl bg-[#F8F8F8] border border-slate-200 space-y-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-[#122526]">{t.s3.leads[3].name}</span>
-                          <span className="text-[11px] font-semibold text-slate-600">
-                            {t.s3.statuses.replySent}
-                          </span>
-                        </div>
-                        <div className="text-[11px] text-slate-600">{t.s3.leads[3].note}</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {commSimStep === 3 && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                  <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100 text-xs">
-                      <div className="flex items-center gap-2 font-bold text-[#122526]">
-                        <MessageSquare className="w-4 h-4 text-[#43A4AA]" />
-                        <span>{t.s3.chatTitle}</span>
-                      </div>
-                      <span className="px-2 py-0.5 rounded-md border bg-slate-100 text-[#122526] border-slate-300 text-[11px] font-semibold">
-                        {t.s3.statuses.inProgress}
-                      </span>
-                    </div>
-
-                    <div className="space-y-2.5 text-xs">
-                      <div className="flex items-start gap-2.5">
-                        <div className="bg-slate-100 text-[#122526] p-3 rounded-xl rounded-tl-none max-w-[88%] space-y-1">
-                          <div className="flex items-center justify-between gap-3 text-[10px] text-slate-500 font-semibold">
-                            <span>{t.s3.chatSenderLead}</span>
-                            <span className="font-mono tabular-nums">
-                              {t.s3.chatMessages.msg2Time}
-                            </span>
-                          </div>
-                          <p className="leading-relaxed">{t.s3.chatMessages.msg2Text}</p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start justify-end gap-2.5">
-                        <div className="bg-[#122526] text-white p-3 rounded-xl rounded-tr-none max-w-[88%] space-y-1">
-                          <div className="flex items-center justify-between gap-3 text-[10px] text-[#57BBBD] font-semibold">
-                            <span>{t.s3.chatSenderAi}</span>
-                            <span className="font-mono tabular-nums text-slate-400">
-                              {t.s3.chatMessages.msg3Time}
-                            </span>
-                          </div>
-                          <p className="leading-relaxed">{t.s3.chatMessages.msg3Text}</p>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-2.5">
-                        <div className="bg-slate-100 text-[#122526] p-3 rounded-xl rounded-tl-none max-w-[88%] space-y-1">
-                          <div className="flex items-center justify-between gap-3 text-[10px] text-slate-500 font-semibold">
-                            <span>{t.s3.chatSenderLead}</span>
-                            <span className="font-mono tabular-nums">
-                              {t.s3.chatMessages.msg4Time}
-                            </span>
-                          </div>
-                          <p className="leading-relaxed">{t.s3.chatMessages.msg4Text}</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3.5">
-                    <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
-                      <div className="flex items-center gap-2 text-xs font-bold text-[#122526]">
-                        <CalendarCheck className="w-4 h-4 text-[#43A4AA]" />
-                        <span>{t.s3.calendarTitle}</span>
-                      </div>
-                      <span className="text-[11px] font-medium text-slate-500">
-                        {t.s3.calendarProvider}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-slate-500">
-                      <span>{t.s3.calendarMonth}</span>
-                      <span className="font-mono tabular-nums">09:00 – 17:00</span>
-                    </div>
-
-                    <div className="p-3.5 rounded-xl bg-[#F8F8F8] border border-dashed border-slate-300 text-xs text-slate-600 flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-[#43A4AA] shrink-0" />
-                      <span>{t.s3.calendarPendingText}</span>
-                    </div>
-
-                    <div className="space-y-1.5 text-[11px] text-slate-600 font-mono tabular-nums">
-                      <div className="px-3 py-2 rounded-lg bg-[#EEF8F8]/70 border border-[#57BBBD] text-[#122526] font-semibold">
-                        {t.s3.calendarBookedTime}
-                      </div>
-                      <div className="px-3 py-2 rounded-lg bg-[#F8F8F8] border border-slate-200">
-                        {t.s3.calendarSlotFree1}
-                      </div>
-                      <div className="px-3 py-2 rounded-lg bg-[#F8F8F8] border border-slate-200">
-                        {t.s3.calendarSlotFree2}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {commSimStep === 4 && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                  <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl overflow-hidden">
-                    <div className="bg-[#122526] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-xs font-bold">
-                        <UserCheck className="w-4 h-4 text-[#57BBBD]" />
-                        <span>{t.s3.workspaceTitle}</span>
-                      </div>
-
-                      <div className="flex items-center gap-1 bg-white/10 p-1 rounded-lg text-[11px]">
-                        <button
-                          type="button"
-                          onClick={() => setLeadFilter('all')}
-                          className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer transition-colors whitespace-nowrap ${
-                            leadFilter === 'all'
-                              ? 'bg-white text-[#122526]'
-                              : 'text-slate-300 hover:text-white'
-                          }`}
-                        >
-                          {t.s3.filterLabels.all}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setLeadFilter('booked')}
-                          className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer transition-colors whitespace-nowrap ${
-                            leadFilter === 'booked'
-                              ? 'bg-[#57BBBD] text-[#122526]'
-                              : 'text-slate-300 hover:text-white'
-                          }`}
-                        >
-                          {t.s3.filterLabels.booked}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setLeadFilter('manual')}
-                          className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer transition-colors whitespace-nowrap ${
-                            leadFilter === 'manual'
-                              ? 'bg-[#FF9F1C] text-[#122526]'
-                              : 'text-slate-300 hover:text-white'
-                          }`}
-                        >
-                          {t.s3.filterLabels.manual}
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="hidden sm:grid sm:grid-cols-12 gap-2 px-4 py-2.5 bg-[#F8F8F8] border-b border-slate-200 text-[11px] font-bold text-slate-500">
-                      <div className="col-span-3">{t.s3.tableHeaders.lead}</div>
-                      <div className="col-span-4">{t.s3.tableHeaders.topic}</div>
-                      <div className="col-span-2">{t.s3.tableHeaders.source}</div>
-                      <div className="col-span-3 text-right">{t.s3.tableHeaders.status}</div>
-                    </div>
-
-                    <div className="divide-y divide-slate-100">
-                      {t.s3.leads
-                        .filter((lead) => {
-                          if (leadFilter === 'booked') return lead.statusKey === 'booked';
-                          if (leadFilter === 'manual') return lead.statusKey === 'manualNeeded';
-                          return true;
-                        })
-                        .map((lead) => {
-                          const statusLabel = t.s3.statuses[lead.statusKey];
-                          const statusStyle =
-                            lead.statusKey === 'booked'
-                              ? 'bg-[#EEF8F8] text-[#1F6B6F] border-[#57BBBD]'
-                              : lead.statusKey === 'manualNeeded'
-                              ? 'bg-[#FF9F1C]/20 text-[#122526] border-[#FF9F1C]'
-                              : lead.statusKey === 'inProgress'
-                              ? 'bg-slate-100 text-[#122526] border-slate-300'
-                              : lead.statusKey === 'replySent'
-                              ? 'bg-slate-50 text-slate-700 border-slate-200'
-                              : 'bg-white text-slate-700 border-slate-200';
-
-                          return (
-                            <div
-                              key={lead.id}
-                              className="px-4 py-3 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-2 items-start sm:items-center text-xs hover:bg-slate-50/70"
-                            >
-                              <div className="sm:col-span-3 min-w-0">
-                                <div className="font-bold text-[#122526] truncate">{lead.name}</div>
-                                <div className="text-[11px] text-slate-500 font-mono tabular-nums">
-                                  {lead.time} · {lead.region}
-                                </div>
-                              </div>
-
-                              <div className="sm:col-span-4 min-w-0">
-                                <div className="font-medium text-slate-800 truncate">
-                                  {lead.topic}
-                                </div>
-                                <div className="text-[11px] text-slate-500 truncate">{lead.note}</div>
-                              </div>
-
-                              <div className="sm:col-span-2 text-[11px] text-slate-600 font-medium">
-                                {lead.source}
-                              </div>
-
-                              <div className="sm:col-span-3 sm:text-right pt-1 sm:pt-0">
-                                <span
-                                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold ${statusStyle}`}
-                                >
-                                  {lead.statusKey === 'booked' && (
-                                    <CheckCircle2 className="w-3 h-3 shrink-0" />
-                                  )}
-                                  {lead.statusKey === 'manualNeeded' && (
-                                    <AlertCircle className="w-3 h-3 shrink-0" />
-                                  )}
-                                  <span>{statusLabel}</span>
-                                </span>
-                              </div>
-                            </div>
-                          );
-                        })}
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-5 flex flex-col gap-5">
-                    <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
-                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
-                        <div className="flex items-center gap-2 text-xs font-bold text-[#122526]">
-                          <CalendarCheck className="w-4 h-4 text-[#43A4AA]" />
-                          <span>{t.s3.calendarTitle}</span>
-                        </div>
-                        <span className="text-[11px] font-medium text-slate-500">
-                          {t.s3.calendarProvider}
-                        </span>
-                      </div>
-
-                      <div className="p-3.5 rounded-xl bg-[#EEF8F8] border border-[#57BBBD] space-y-1">
-                        <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#122526]">
-                          <span>{t.s3.calendarBookedTitle}</span>
-                          <CheckCircle2 className="w-4 h-4 text-[#1F6B6F] shrink-0" />
-                        </div>
-                        <div className="text-xs font-mono tabular-nums font-bold text-[#1F6B6F]">
-                          {t.s3.calendarBookedTime}
-                        </div>
-                        <div className="text-[11px] text-slate-600">{t.s3.calendarBookedMeta}</div>
-                      </div>
-                    </div>
-
-                    <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2.5 flex-1">
-                      <div className="flex items-center gap-2 text-xs font-bold text-[#122526] pb-2 border-b border-slate-100">
-                        <AlertCircle className="w-4 h-4 text-[#FF9F1C]" />
-                        <span>{t.s3.manualQueueTitle}</span>
-                      </div>
-
-                      <div className="p-3.5 rounded-xl bg-[#FF9F1C]/10 border border-[#FF9F1C]/40 space-y-1.5 text-xs">
-                        <div className="font-bold text-[#122526]">{t.s3.manualQueueLead}</div>
-                        <p className="text-[11px] text-slate-700 leading-relaxed">
-                          {t.s3.manualQueueReason}
-                        </p>
-                        <div className="text-[11px] font-semibold text-[#122526] pt-0.5">
-                          {t.s3.manualQueueAction}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {commSimStep === 5 && (
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                  <div className="lg:col-span-7 bg-[#122526] text-white rounded-2xl p-5 sm:p-6 space-y-4 border border-[#FF9F1C]">
-                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-                      <div className="flex items-center gap-2 text-xs font-bold text-[#57BBBD]">
-                        <Bell className="w-4 h-4" />
-                        <span>{t.s3.followupTitle}</span>
-                      </div>
-                      <span className="font-mono tabular-nums text-[11px] text-slate-400">
-                        {t.s3.chatMessages.msg5Time}
-                      </span>
-                    </div>
-
-                    <div className="p-4 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm text-slate-100 leading-relaxed">
-                      <div className="text-[11px] font-semibold text-[#57BBBD] mb-1">
-                        {t.s3.chatSenderAi}
-                      </div>
-                      {t.s3.chatMessages.msg5Text}
-                    </div>
-
-                    <div className="space-y-2.5 text-xs text-slate-200 leading-relaxed pt-1">
-                      <div className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#57BBBD] shrink-0 mt-0.5" />
-                        <span>{t.s3.followupItem1}</span>
-                      </div>
-                      <div className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#FF9F1C] shrink-0 mt-0.5" />
-                        <span>{t.s3.followupItem2}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-3 flex flex-col justify-between">
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-2 text-xs font-bold text-[#122526] pb-2.5 border-b border-slate-100">
-                        <AlertCircle className="w-4 h-4 text-[#FF9F1C]" />
-                        <span>{t.s3.manualQueueTitle}</span>
-                      </div>
-
-                      <div className="p-3.5 rounded-xl bg-[#FF9F1C]/10 border border-[#FF9F1C]/40 space-y-1.5 text-xs">
-                        <div className="font-bold text-[#122526]">{t.s3.manualQueueLead}</div>
-                        <p className="text-[11px] text-slate-700 leading-relaxed">
-                          {t.s3.manualQueueReason}
-                        </p>
-                        <div className="text-[11px] font-semibold text-[#122526] pt-0.5">
-                          {t.s3.manualQueueAction}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-[#EEF8F8] border border-[#57BBBD]/40 text-xs">
-                      <div className="font-bold text-[#122526]">{t.s3.calendarBookedTitle}</div>
-                      <div className="text-[11px] font-mono tabular-nums text-[#1F6B6F] mt-0.5">
-                        {t.s3.calendarBookedTime}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
             {/* Subtle System Preview Disclaimer */}
-            <div className="mt-5 pt-4 border-t border-slate-200 text-[11px] text-slate-500 leading-relaxed">
+            <div className="mt-6 pt-4 border-t border-slate-200 text-[11px] text-slate-500 leading-relaxed">
               {t.s3.demoDisclaimer}
             </div>
           </div>
@@ -2838,8 +2363,9 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
           ========================================================================= */}
       <section
         id="service-tracking"
-        className="py-20 lg:py-28 bg-[#57BBBD] text-[#122526] border-t-2 border-[#122526]/10 relative"
+        className="py-20 lg:py-28 bg-[#57BBBD] text-[#122526] border-t-2 border-[#122526]/10 relative overflow-hidden"
       >
+        <BackgroundPattern variant="teal" />
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Section Header */}
           <div className="max-w-3xl mb-12 relative">
@@ -3234,151 +2760,6 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
           <div className="pt-6 border-t border-slate-200/80">
             <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center">
               {t.s5.footerLine}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 6: HOW THE SERVICES WORK TOGETHER
-          Background: BLUE (#57BBBD)
-          Features: Connected Visual Ecosystem with Feedback Loop
-          ========================================================================= */}
-      <section
-        id="services-interplay"
-        className="py-20 lg:py-28 bg-[#57BBBD] text-[#122526] border-t-2 border-[#122526]/10 relative"
-      >
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-['Lilita_One'] text-[#122526] mb-3">
-              {t.s6.heading}
-            </h2>
-
-            <p className="text-base sm:text-lg text-[#122526]/90 font-['Montserrat'] font-medium">
-              {t.s6.subtitle}
-            </p>
-          </div>
-
-          {/* Connected System Architecture with Feedback Loop */}
-          <div className="rounded-[36px] p-6 sm:p-10 bg-white border-4 border-white shadow-2xl mb-12 relative overflow-hidden">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#1F6B6F] mb-6 text-center font-['Montserrat']">
-              {t.s6.eyebrow}
-            </div>
-
-            {/* Linear Steps 1 to 5 */}
-            <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 font-['Montserrat'] mb-8">
-              <div className="p-4 rounded-2xl bg-[#EEF8F8] border border-[#57BBBD]/30 text-center flex flex-col justify-between">
-                <div>
-                  <div className="text-[10px] font-bold text-[#57BBBD] uppercase mb-1">
-                    {t.s6.modules[0].step}
-                  </div>
-                  <div className="w-10 h-10 rounded-xl bg-[#57BBBD]/25 text-[#1F6B6F] flex items-center justify-center mx-auto mb-2 text-lg">
-                    🔍
-                  </div>
-                  <div className="font-['Lilita_One'] text-lg text-[#122526] mb-1">
-                    {t.s6.modules[0].title}
-                  </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
-                    {t.s6.modules[0].desc}
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#EEF8F8] border border-[#57BBBD]/30 text-center flex flex-col justify-between">
-                <div>
-                  <div className="text-[10px] font-bold text-[#FF9F1C] uppercase mb-1">
-                    {t.s6.modules[1].step}
-                  </div>
-                  <div className="w-10 h-10 rounded-xl bg-[#FF9F1C]/25 text-[#122526] flex items-center justify-center mx-auto mb-2 text-lg">
-                    🖥️
-                  </div>
-                  <div className="font-['Lilita_One'] text-lg text-[#122526] mb-1">
-                    {t.s6.modules[1].title}
-                  </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
-                    {t.s6.modules[1].desc}
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#EEF8F8] border border-[#57BBBD]/30 text-center flex flex-col justify-between">
-                <div>
-                  <div className="text-[10px] font-bold text-[#43A4AA] uppercase mb-1">
-                    {t.s6.modules[2].step}
-                  </div>
-                  <div className="w-10 h-10 rounded-xl bg-[#57BBBD]/25 text-[#1F6B6F] flex items-center justify-center mx-auto mb-2 text-lg">
-                    📊
-                  </div>
-                  <div className="font-['Lilita_One'] text-lg text-[#122526] mb-1">
-                    {t.s6.modules[2].title}
-                  </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
-                    {t.s6.modules[2].desc}
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#EEF8F8] border border-[#57BBBD]/30 text-center flex flex-col justify-between">
-                <div>
-                  <div className="text-[10px] font-bold text-[#122526] uppercase mb-1">
-                    {t.s6.modules[3].step}
-                  </div>
-                  <div className="w-10 h-10 rounded-xl bg-[#122526] text-white flex items-center justify-center mx-auto mb-2 text-lg">
-                    💬
-                  </div>
-                  <div className="font-['Lilita_One'] text-lg text-[#122526] mb-1">
-                    {t.s6.modules[3].title}
-                  </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
-                    {t.s6.modules[3].desc}
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#EEF8F8] border border-[#57BBBD]/30 text-center flex flex-col justify-between">
-                <div>
-                  <div className="text-[10px] font-bold text-[#FF9F1C] uppercase mb-1">
-                    {t.s6.modules[4].step}
-                  </div>
-                  <div className="w-10 h-10 rounded-xl bg-[#57BBBD]/25 text-[#1F6B6F] flex items-center justify-center mx-auto mb-2 text-lg">
-                    ⚙️
-                  </div>
-                  <div className="font-['Lilita_One'] text-lg text-[#122526] mb-1">
-                    {t.s6.modules[4].title}
-                  </div>
-                  <p className="text-[11px] text-slate-600 leading-snug">
-                    {t.s6.modules[4].desc}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* VISUAL FEEDBACK LOOP ARCHITECTURE */}
-            <div className="p-5 rounded-2xl bg-[#EEF8F8] border-2 border-[#57BBBD] flex flex-col sm:flex-row items-center justify-between gap-4 font-['Montserrat']">
-              <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-[#57BBBD] flex items-center justify-center text-[#122526] shrink-0 shadow-sm">
-                  <RotateCcw className="w-6 h-6" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-[#1F6B6F] uppercase tracking-wider flex items-center gap-2">
-                    <span>{t.s6.feedbackTitle}</span>
-                    <span className="w-2 h-2 rounded-full bg-[#FF9F1C] animate-pulse" />
-                  </div>
-                  <p className="text-xs text-slate-700 leading-relaxed">{t.s6.feedbackDesc}</p>
-                </div>
-              </div>
-              <span className="text-xs font-bold text-[#122526] bg-white px-3.5 py-2 rounded-xl border border-slate-200 shrink-0 shadow-xs">
-                {t.s6.feedbackBadge}
-              </span>
-            </div>
-          </div>
-
-          {/* Modular Flexibility Callout */}
-          <div className="p-5 rounded-2xl bg-white/95 border-2 border-white text-center max-w-2xl mx-auto shadow-md">
-            <p className="text-xs sm:text-sm text-[#122526] font-['Montserrat'] font-medium leading-relaxed">
-              <strong>{t.s6.flexibilityStrong}</strong>
-              {t.s6.flexibilityRest}
             </p>
           </div>
         </div>
