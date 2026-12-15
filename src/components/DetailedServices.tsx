@@ -217,11 +217,11 @@ const COPY: Record<
         { id: number; label: string },
       ];
       stepDetails: [
-        { num: string; title: string; desc: string },
-        { num: string; title: string; desc: string },
-        { num: string; title: string; desc: string },
-        { num: string; title: string; desc: string },
-        { num: string; title: string; desc: string },
+        { num: string; title: string; desc: string; benefit: string },
+        { num: string; title: string; desc: string; benefit: string },
+        { num: string; title: string; desc: string; benefit: string },
+        { num: string; title: string; desc: string; benefit: string },
+        { num: string; title: string; desc: string; benefit: string },
       ];
       step1Chat: {
         customerLabel: string;
@@ -273,6 +273,7 @@ const COPY: Record<
       prevStep: string;
       nextStep: string;
       footerLine: string;
+      footerSubline: string;
     };
     s4: {
       bubble: string;
@@ -535,14 +536,14 @@ const COPY: Record<
       footerLine: 'Planbare Sichtbarkeit für genau die Leistungen, die Sie anbieten.',
     },
     s3: {
-      bubble: 'Ablauf nach dem Klick (je nach Einrichtung)',
-      heading: 'Weniger manuelle Arbeit. Besser organisierte Anfragen.',
+      bubble: 'Während Sie beim Kunden im Einsatz sind',
+      heading: 'Anfragen im Griff. Auch wenn Sie im Einsatz sind.',
       subtitle:
-        'Schnellere Antworten, weniger manuelle Arbeit und volle Übersicht: So greifen automatische Erstantwort, Benachrichtigung, Anfragen-Übersicht, Google Calendar und der persönliche Nachfass-Schritt sinnvoll ineinander – damit keine Anfrage liegen bleibt.',
+        'Wenn Sie auf Montage oder bei einer Besichtigung sind, können Sie nicht immer sofort auf neue Anfragen reagieren. Das System hilft bei der ersten Rückmeldung, sammelt Basisdaten und ordnet die nächsten Schritte – damit Sie weniger Büroaufwand haben und klar sehen, was erledigt ist und wo Ihr Einsatz gefragt bleibt.',
       stepsLabel: '5 Schritte im Ablauf (Schritt auswählen)',
       demoTag: 'Demonstrationsbeispiel',
       flowNodes: [
-        { id: 1, label: 'Chatbot-Antwort' },
+        { id: 1, label: 'Sofortige Erstantwort' },
         { id: 2, label: 'Benachrichtigung' },
         { id: 3, label: 'Anfragen-Übersicht' },
         { id: 4, label: 'Google Calendar' },
@@ -551,84 +552,100 @@ const COPY: Record<
       stepDetails: [
         {
           num: '01',
-          title: 'Chatbot antwortet dem Interessenten',
-          desc: 'Sobald ein Interessent eine Frage stellt, reagiert der Chatbot sofort – auch außerhalb Ihrer Geschäftszeiten. Er beantwortet häufige Fragen, erfasst erste Eckdaten zu Gebäude, aktuellem Heizsystem und gewünschter Leistung und führt den Interessenten gezielt zur Terminvereinbarung.',
+          title: 'Interessenten erhalten Antwort – auch wenn Sie im Einsatz sind.',
+          desc: 'Sobald ein Interessent anfragt, kann der Chatbot erste Fragen sofort beantworten, Basisdaten zum Gebäude erfassen und den nächsten Schritt aufzeigen. So hängt Ihre erste Rückmeldung nicht davon ab, ob Sie gerade das Werkzeug aus der Hand legen können.',
+          benefit: 'Ihr Vorteil: Interessenten warten nicht im Ungewissen und Sie sparen manuelles Erstantworten.',
         },
         {
           num: '02',
-          title: 'Betrieb erhält eine Benachrichtigung',
-          desc: 'Sobald ein Gespräch abgeschlossen ist oder Kontaktdaten hinterlassen wurden, fasst das System die wichtigsten Angaben mit Name, Kontakt und gewünschter Leistung kompakt zusammen. Sofern eine entsprechende Anbindung eingerichtet ist, erhält Ihr Betrieb die Benachrichtigung direkt über den vereinbarten Kanal – etwa per E-Mail oder Nachricht.',
+          title: 'Neue Anfrage. Klare Infos. Kein Rätselraten.',
+          desc: 'Nach Eingang einer Anfrage erhalten Sie – je nach eingerichteter Anbindung – eine kompakte Benachrichtigung mit Kontaktdaten, gewünschter Leistung und den erfassten Eckdaten.',
+          benefit: 'Ihr Vorteil: Sie erfassen das Anliegen sofort, ohne lange Gesprächsverläufe durchlesen zu müssen.',
         },
         {
           num: '03',
-          title: 'Übersichtliche Anfragenliste',
-          desc: 'Alle eingegangenen Anfragen werden an einem Ort übersichtlich gesammelt, statt zwischen verschiedenen E-Mails und Notizen unterzugehen. Ist diese Übersicht eingerichtet, sieht Ihr Betrieb sofort, welcher Interessent bereits einen Termin hat, wer noch auf eine Rückmeldung wartet und wo ein persönlicher Rückruf nötig ist.',
+          title: 'Immer im Blick, wer Ihren nächsten Schritt braucht.',
+          desc: 'Ist eine Übersicht als Teil der Lösung eingerichtet, verfolgen Sie Anfragen samt Daten und Status an einem Ort. So unterscheiden Sie sofort zwischen neuen Kontakten, fixierten Terminen und offenen Rückrufen.',
+          benefit: 'Ihr Vorteil: Kein Zusammensuchen einzelner E-Mails und Nachrichten mehr pro Kontakt.',
         },
         {
           num: '04',
-          title: 'Vereinbarter Termin in Google Calendar',
-          desc: 'Wählt und bestätigt ein Interessent im Dialog tatsächlich einen passenden Zeitpunkt für das Erstgespräch, wird ein verbindlich vereinbarter Termin vorgemerkt – statt bloßer Formular-Einträge. Bei bestehender Google-Calendar-Integration erscheint der Termin direkt samt den wichtigsten Angaben in Ihrem Kalender.',
+          title: 'Vereinbarte Besichtigungen auf einen Blick.',
+          desc: 'Wird ein Termin im Dialog verbindlich bestätigt und ist die Anbindung eingerichtet, lässt er sich direkt in Google Calendar eintragen. So behalten Sie künftige Objektbesichtigungen und Termine sauber im Blick.',
+          benefit: 'Ihr Vorteil: Weniger manuelles Abtippen von Terminen und planbarere Arbeitswochen.',
         },
         {
           num: '05',
-          title: 'Anfrage benötigt weiteren Kontakt',
-          desc: 'Hat ein Interessent eine spezielle Rückfrage oder bucht im Chat noch keinen festen Termin, geht die Anfrage trotzdem nicht verloren. Sie wird klar für den persönlichen Kontakt vorgemerkt, sodass Ihr Betrieb – oder nach Vereinbarung unsere Agentur – gezielt nachfassen und das Gespräch übernehmen kann.',
+          title: 'Keine wichtige Anfrage bleibt ohne nächsten Schritt.',
+          desc: 'Lässt sich ein Termin nicht direkt automatisch vereinbaren, wird die Anfrage für die weitere Bearbeitung vorgemerkt. So wissen Sie genau, wen Sie anrufen sollten – oder wer nach vorheriger Vereinbarung durch unsere Agentur kontaktiert wird.',
+          benefit: 'Ihr Vorteil: Interessenten gehen nicht in alten Nachrichtenverläufen unter.',
         },
       ],
       step1Chat: {
         customerLabel: 'Interessent',
         botLabel: 'Chatbot',
         messages: [
-          { sender: 'customer', text: '„Ich interessiere mich für einen Heizungstausch.“' },
-          { sender: 'bot', text: '„Gerne helfen wir weiter. Um welches Gebäude handelt es sich?“' },
-          { sender: 'customer', text: '„Um ein Einfamilienhaus.“' },
+          {
+            sender: 'customer',
+            text: '„Ich interessiere mich für eine Wärmepumpe für unser Einfamilienhaus. Wie läuft der nächste Schritt ab?“',
+          },
           {
             sender: 'bot',
-            text: '„Danke! Gerne unterstützen wir Sie auch bei einem Termin für ein Erstgespräch.“',
+            text: '„Gerne helfen wir weiter. Zuerst erfassen wir ein paar Basisdaten, danach stimmen Sie mit dem Fachbetrieb den Besichtigungstermin ab.“',
+          },
+          {
+            sender: 'customer',
+            text: '„Gut, es ist ein Haus mit Heizkörpern, aktuell nutzen wir eine Ölheizung.“',
+          },
+          {
+            sender: 'bot',
+            text: '„Danke, das reicht für die erste Übersicht. Möchten Sie einen Termin für das Erstgespräch wählen?“',
           },
         ],
       },
       step2Notification: {
         title: 'Neue Anfrage',
-        name: 'Max M.',
+        name: 'Lukas Gruber',
         serviceLabel: 'Leistung:',
-        serviceValue: 'Heizungstausch',
+        serviceValue: 'Wärmepumpen-Montage',
         contactLabel: 'Kontakt:',
         contactValue: '0664 XXX XXX',
         statusLabel: 'Status:',
-        statusValue: 'Wartet auf Bearbeitung',
+        statusValue: 'wartet auf Besichtigungstermin',
       },
       step3List: {
         title: 'Anfragen-Übersicht',
         items: [
-          { name: 'Max M.', service: 'Heizungstausch', status: 'Termin vereinbart', tone: 'booked' },
-          { name: 'Anna K.', service: 'Wärmepumpe', status: 'Wartet auf Antwort', tone: 'waiting' },
-          { name: 'Peter S.', service: 'Heizungsservice', status: 'Kontakt nötig', tone: 'manual' },
+          { name: 'Lukas Gruber', service: 'Wärmepumpen-Montage', status: 'Neue Anfrage', tone: 'waiting' },
+          { name: 'Anna Moser', service: 'Heizungstausch', status: 'Termin vereinbart', tone: 'booked' },
+          { name: 'Stefan Hofer', service: 'Wärmepumpe', status: 'Weiterer Kontakt nötig', tone: 'manual' },
         ],
       },
       step4Calendar: {
         headerTitle: 'Google Calendar',
-        integrationTag: 'Integrationsbeispiel',
-        badge: 'Vereinbarter Termin',
-        name: 'Max M.',
-        topic: 'Erstgespräch – Heizungstausch',
-        time: 'Dienstag um 10:00 Uhr',
+        integrationTag: 'Integrationsoption',
+        badge: 'Bestätigter Besichtigungstermin',
+        name: 'Anna Moser',
+        topic: 'Objektbesichtigung – Wärmepumpen-Montage',
+        time: 'Dienstag, 10:00 Uhr',
       },
       step5Followup: {
-        badge: 'Weiteres Vorgehen nötig',
-        name: 'Anna K.',
+        badge: 'Weiterer Kontakt nötig',
+        name: 'Stefan Hofer',
         serviceLabel: 'Leistung:',
-        serviceValue: 'Wärmepumpe',
+        serviceValue: 'Wärmepumpen-Montage',
         statusLabel: 'Status:',
-        statusValue: 'Wartet auf persönlichen Kontakt',
+        statusValue: 'Noch kein Termin vereinbart',
         nextStepLabel: 'Nächster Schritt:',
-        nextStepText: 'Der Betrieb oder nach Vereinbarung unsere Agentur kontaktiert den Interessenten.',
+        nextStepText: 'Rückruf durch Ihren Betrieb oder Kontaktaufnahme je nach Vereinbarung.',
       },
       demoDisclaimer:
         'Demonstrationsbeispiel: Benachrichtigungen, Anfragen-Übersicht, Google-Calendar-Anbindung und weiterführende Abläufe werden je nach vereinbartem Paket eingerichtet.',
       prevStep: 'Zurück',
       nextStep: 'Weiter',
-      footerLine: 'Strukturierte Bearbeitung vom ersten Klick bis zum vereinbarten Termin.',
+      footerLine: 'Sie konzentrieren sich auf die Montage. Um Ihre Anfragen ist besser gesorgt.',
+      footerSubline:
+        'Weniger manuelles Antworten, besserer Überblick über Kontakte und ein klarer nächster Schritt je Anfrage – Sie behalten die Kontrolle, das System spart Büroaufwand.',
     },
     s4: {
       bubble: '„Welche Anfragen entstehen daraus?“',
@@ -905,14 +922,14 @@ const COPY: Record<
       footerLine: 'Načrtna vidnost natančno za tiste storitve, ki jih ponujate.',
     },
     s3: {
-      bubble: 'Potek po oddanem povpraševanju',
-      heading: 'Manj ročnega dela. Bolje organizirana povpraševanja.',
+      bubble: 'Ko ste vi na terenu in pri strankah',
+      heading: 'Povpraševanja pod nadzorom. Tudi ko ste na terenu.',
       subtitle:
-        'Hitrejši odziv, manj ročnega dela in boljša organizacija: od prvega odgovora chatbota in obvestila podjetniku do pregledne evidence, termina v Google Calendar in nadaljnjega stika – zato nobeno povpraševanje ne ostane spregledano.',
+        'Ko ste na montaži, ne morete vedno takoj odgovoriti na novo povpraševanje. Sistem pomaga poskrbeti za prvi odziv, zbiranje osnovnih informacij in organizacijo naslednjih korakov – da imate manj administracije in jasen pregled nad tem, kaj je že urejeno in kaj še potrebuje vašo pozornost.',
       stepsLabel: '5 korakov procesa (izberite korak)',
       demoTag: 'Demonstracijski primer',
       flowNodes: [
-        { id: 1, label: 'Odgovor chatbota' },
+        { id: 1, label: 'Prvi odziv takoj' },
         { id: 2, label: 'Obvestilo podjetniku' },
         { id: 3, label: 'Evidenca povpraševanj' },
         { id: 4, label: 'Google Calendar' },
@@ -921,84 +938,100 @@ const COPY: Record<
       stepDetails: [
         {
           num: '01',
-          title: 'Chatbot odgovori potencialni stranki',
-          desc: 'Ko obiskovalec postavi vprašanje na strani, se chatbot odzove takoj – tudi izven delovnega časa. Odgovori na najpogostejša vprašanja, zbere osnovne podatke o objektu, vrsti ogrevanja in želeni storitvi ter stranko naravno usmeri k dogovoru za uvodni posvet.',
+          title: 'Stranka dobi odgovor, tudi ko ste na terenu.',
+          desc: 'Ko potencialna stranka odda povpraševanje, lahko chatbot takoj odgovori na začetna vprašanja, zbere osnovne informacije in jo usmeri k naslednjemu koraku. Tako vaš prvi odziv ni odvisen od tega, ali lahko v tistem trenutku odložite delo.',
+          benefit: 'Glavna korist: stranka dobi hitrejši odziv, vam pa ni treba vsakega začetnega sporočila obravnavati ročno.',
         },
         {
           num: '02',
-          title: 'Podjetnik prejme obvestilo o novem povpraševanju',
-          desc: 'Takoj ko stranka zaključi pogovor ali pusti kontaktne podatke, sistem pripravi kratek povzetek povpraševanja z imenom, kontaktom in izbrano storitvijo. Če je takšna integracija vzpostavljena, podjetnik obvestilo prejme neposredno po dogovorjenem kanalu (npr. po e-pošti ali sporočilu) in je takoj na tekočem.',
+          title: 'Novo povpraševanje. Jasne informacije. Brez ugibanja.',
+          desc: 'Ko stranka pošlje povpraševanje, lahko glede na vzpostavljeno integracijo prejmete kratko obvestilo s kontaktnimi podatki, želeno storitvijo in zbranimi informacijami.',
+          benefit: 'Glavna korist: hitro razumete bistvo povpraševanja, ne da bi pregledovali dolgo dopisovanje.',
         },
         {
           num: '03',
-          title: 'Pregledna evidenca povpraševanj',
-          desc: 'Vsa zbrana povpraševanja se pregledno shranijo na eno mesto, namesto da bi se izgubljala med različnimi sporočili ali zapiski. Če je evidenca vzpostavljena, podjetnik takoj vidi, katera stranka že ima dogovorjen termin, katera še čaka na odgovor in pri kom je potreben osebni klic.',
+          title: 'Vedno veste, kdo potrebuje vaš naslednji korak.',
+          desc: 'Kadar je evidenca vzpostavljena kot del storitve, lahko povpraševanja spremljate na enem mestu skupaj z zbranimi podatki in trenutnim statusom. Tako takoj ločite med novimi kontakti, dogovorjenimi termini in strankami, ki jih morate še kontaktirati.',
+          benefit: 'Glavna korist: konec iskanja po e-pošti in posameznih sporočilih za vsak kontakt posebej.',
         },
         {
           num: '04',
-          title: 'Dogovorjeni termin v Google Calendar',
-          desc: 'Ko potencialna stranka v pogovoru izbere in potrdi ustrezen čas za uvodni posvet, se v koledar zapiše dejansko dogovorjen termin – ne zgolj neobvezujoča oddaja obrazca. Pri vzpostavljeni povezavi z Google Calendar je termin takoj viden v vašem urniku skupaj z osnovnimi podatki o povpraševanju.',
+          title: 'Dogovorjeni ogledi na enem mestu.',
+          desc: 'Ko je termin v pogovoru dejansko potrjen in je povezava vzpostavljena, se lahko zabeleži v Google Calendar. Tako imate pregled nad prihodnjimi ogledi objektov in drugimi dogovorjenimi obveznostmi.',
+          benefit: 'Glavna korist: manj ročnega prepisovanja terminov in lažje načrtovanje delovnega tedna.',
         },
         {
           num: '05',
-          title: 'Povpraševanje potrebuje nadaljnji stik',
-          desc: 'Če ima stranka specifično vprašanje ali v pogovoru še ne potrdi termina, povpraševanje kljub temu ne gre v prazno. Sistem ga posebej označi kot primer za nadaljnji osebni stik, zato lahko podjetnik – ali po dogovoru naša agencija – stranko pravočasno pokliče in prevzame pogovor.',
+          title: 'Nobeno pomembno povpraševanje ne ostane brez naslednjega koraka.',
+          desc: 'Če termina ni mogoče dogovoriti samodejno, se lahko povpraševanje označi za nadaljnjo obravnavo. Tako veste, katero stranko morate poklicati vi ali pa jo lahko po predhodnem dogovoru kontaktira naša agencija.',
+          benefit: 'Glavna korist: potencialna stranka ne ostane zgolj v zgodovini sporočil, kjer bi jo lahko spregledali.',
         },
       ],
       step1Chat: {
         customerLabel: 'Stranka',
         botLabel: 'Chatbot',
         messages: [
-          { sender: 'customer', text: '»Zanima me menjava ogrevalnega sistema.«' },
-          { sender: 'bot', text: '»Z veseljem vam pomagamo. Za kakšen objekt gre?«' },
-          { sender: 'customer', text: '»Za enodružinsko hišo.«' },
+          {
+            sender: 'customer',
+            text: '»Zanima me montaža toplotne črpalke za enodružinsko hišo. Kako poteka naslednji korak?«',
+          },
           {
             sender: 'bot',
-            text: '»Hvala! Lahko vam pomagamo tudi pri dogovoru za uvodni posvet.«',
+            text: '»Z veseljem pomagamo. Najprej zberemo nekaj osnovnih podatkov, nato se z izvajalcem dogovorite za ogled objekta.«',
+          },
+          {
+            sender: 'customer',
+            text: '»Odlično, imamo hišo z radiatorji in trenutno še oljno peč.«',
+          },
+          {
+            sender: 'bot',
+            text: '»Hvala, to zadošča za prvi pregled. Želite izbrati termin za uvodni posvet?«',
           },
         ],
       },
       step2Notification: {
         title: 'Novo povpraševanje',
-        name: 'Max M.',
+        name: 'Marko Novak',
         serviceLabel: 'Storitev:',
-        serviceValue: 'Menjava ogrevanja',
+        serviceValue: 'montaža toplotne črpalke',
         contactLabel: 'Kontakt:',
         contactValue: '031 XXX XXX',
         statusLabel: 'Status:',
-        statusValue: 'Čaka na obdelavo',
+        statusValue: 'čaka na dogovor za ogled',
       },
       step3List: {
         title: 'Evidenca povpraševanj',
         items: [
-          { name: 'Max M.', service: 'Menjava ogrevanja', status: 'Termin dogovorjen', tone: 'booked' },
-          { name: 'Anna K.', service: 'Toplotna črpalka', status: 'Čaka na odgovor', tone: 'waiting' },
-          { name: 'Peter S.', service: 'Servis ogrevanja', status: 'Potreben stik', tone: 'manual' },
+          { name: 'Marko Novak', service: 'Montaža toplotne črpalke', status: 'Novo povpraševanje', tone: 'waiting' },
+          { name: 'Maja Kovač', service: 'Menjava ogrevanja', status: 'Termin dogovorjen', tone: 'booked' },
+          { name: 'Peter Zupan', service: 'Toplotna črpalka', status: 'Potreben nadaljnji stik', tone: 'manual' },
         ],
       },
       step4Calendar: {
         headerTitle: 'Google Calendar',
         integrationTag: 'Možnost integracije',
-        badge: 'Dogovorjeni termin',
-        name: 'Max M.',
-        topic: 'Uvodni posvet – menjava ogrevanja',
+        badge: 'Potrjen termin za ogled',
+        name: 'Maja Kovač',
+        topic: 'Ogled objekta – montaža toplotne črpalke',
         time: 'Torek ob 10.00',
       },
       step5Followup: {
-        badge: 'Potrebno nadaljnje ukrepanje',
-        name: 'Anna K.',
+        badge: 'Potreben nadaljnji stik',
+        name: 'Peter Zupan',
         serviceLabel: 'Storitev:',
-        serviceValue: 'Toplotna črpalka',
+        serviceValue: 'Montaža toplotne črpalke',
         statusLabel: 'Status:',
-        statusValue: 'Čaka na osebni stik',
+        statusValue: 'Termin še ni dogovorjen',
         nextStepLabel: 'Naslednji korak:',
-        nextStepText: 'podjetnik ali po dogovoru naša agencija kontaktira potencialno stranko.',
+        nextStepText: 'osebni klic podjetnika ali stik agencije po predhodnem dogovoru.',
       },
       demoDisclaimer:
         'Demonstracijski primer: obvestila, evidenca povpraševanj, povezava z Google Calendar in nadaljnja obravnava se vzpostavijo glede na izbrani paket in dogovorjeno konfiguracijo.',
       prevStep: 'Nazaj',
       nextStep: 'Naprej',
-      footerLine: 'Urejena obravnava od prvega klika do dogovorjenega termina.',
+      footerLine: 'Vi se osredotočite na montaže. Za povpraševanja je bolje poskrbljeno.',
+      footerSubline:
+        'Manj ročnega odgovarjanja, boljši pregled nad kontakti in jasen naslednji korak za vsako povpraševanje – vi ohranite nadzor, sistem pa pomaga zmanjšati administracijo.',
     },
     s4: {
       bubble: '„Katera povpraševanja nastanejo iz tega?“',
@@ -2097,6 +2130,9 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
                       <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
                         {activeStep.desc}
                       </p>
+                      <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        {activeStep.benefit}
+                      </p>
                     </div>
 
                     <div className="flex items-center gap-2.5 pt-1">
@@ -2351,6 +2387,9 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
           <div className="pt-6 border-t border-slate-200/80">
             <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center">
               {t.s3.footerLine}
+            </p>
+            <p className="mt-2 text-xs sm:text-sm text-slate-600 font-['Montserrat'] text-center max-w-2xl mx-auto leading-relaxed">
+              {t.s3.footerSubline}
             </p>
           </div>
         </div>
