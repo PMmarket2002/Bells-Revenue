@@ -390,8 +390,8 @@ const COPY: Record<
         company: 'z.B. Meisterbetrieb Schmidt',
         service: 'z.B. Badsanierung & Sanitär',
         location: 'z.B. Wien & Umland',
-        benefit: 'z.B. Festpreisgarantie & 24h Vor-Ort',
-        cta: 'z.B. Kostenloses Angebot anfordern',
+        benefit: 'z.B. Transparente Planung & rasche Vor-Ort-Besichtigung',
+        cta: 'z.B. Unverbindlich anfragen',
       },
       previewHintTitle: 'Beispiel-Vorschau:',
       previewHintDesktop: 'rechts',
@@ -466,7 +466,7 @@ const COPY: Record<
           'Fachgerechte Planung & Montage Ihrer neuen Wärmepumpe. Persönliche Vor-Ort-Beratung und klares Angebot anfragen.',
         adDescMobile:
           'Planung & Montage Ihrer neuen Wärmepumpe. Persönliche Vor-Ort-Beratung und Angebot anfragen.',
-        sitelinksDesktop: ['✓ Kostenlose Vor-Ort-Beratung', '✓ Heizungstausch & Service'],
+        sitelinksDesktop: ['✓ Persönliche Vor-Ort-Beratung', '✓ Heizungstausch & Service'],
         sitelinksMobile: ['✓ Vor-Ort-Beratung', '✓ Heizungstausch'],
         callBadgeDesktop: '📞 Telefonische Beratung',
         callHintDesktop: 'Direkt anrufen oder online anfragen',
@@ -533,13 +533,13 @@ const COPY: Record<
       next: 'Weiter',
       stepCounterPrefix: 'Schritt ',
       stepCounterMid: ' von 4',
-      footerLine: 'Planbare Sichtbarkeit für genau die Leistungen, die Sie anbieten.',
+      footerLine: 'Gezielte Sichtbarkeit für genau die Leistungen, die Sie anbieten.',
     },
     s3: {
       bubble: 'Während Sie beim Kunden im Einsatz sind',
-      heading: 'Anfragen im Griff. Auch wenn Sie im Einsatz sind.',
+      heading: 'Anfragen unter Kontrolle. Auch wenn Sie auf der Baustelle sind.',
       subtitle:
-        'Wenn Sie auf Montage oder bei einer Besichtigung sind, können Sie nicht immer sofort auf neue Anfragen reagieren. Das System hilft bei der ersten Rückmeldung, sammelt Basisdaten und ordnet die nächsten Schritte – damit Sie weniger Büroaufwand haben und klar sehen, was erledigt ist und wo Ihr Einsatz gefragt bleibt.',
+        'Während Sie Wärmepumpen installieren oder Kunden vor Ort beraten, können neue Anfragen eingehen. Ein gut organisierter Ablauf hilft dabei, Kontaktdaten zu erfassen, den nächsten Schritt vorzubereiten und offene Anfragen im Blick zu behalten.',
       stepsLabel: '5 Schritte im Ablauf (Schritt auswählen)',
       demoTag: 'Demonstrationsbeispiel',
       flowNodes: [
@@ -643,15 +643,14 @@ const COPY: Record<
         'Demonstrationsbeispiel: Benachrichtigungen, Anfragen-Übersicht, Google-Calendar-Anbindung und weiterführende Abläufe werden je nach vereinbartem Paket eingerichtet.',
       prevStep: 'Zurück',
       nextStep: 'Weiter',
-      footerLine: 'Sie konzentrieren sich auf die Montage. Um Ihre Anfragen ist besser gesorgt.',
-      footerSubline:
-        'Weniger manuelles Antworten, besserer Überblick über Kontakte und ein klarer nächster Schritt je Anfrage – Sie behalten die Kontrolle, das System spart Büroaufwand.',
+      footerLine: 'So sehen Sie schneller, welche Anfragen bereits bearbeitet wurden und wo noch eine Rückmeldung nötig ist.',
+      footerSubline: '',
     },
     s4: {
       bubble: '„Welche Anfragen entstehen daraus?“',
-      heading: 'Messen, was wirklich zählt.',
+      heading: 'Messen Sie, was wirklich zählt.',
       subtitle:
-        'Reine Klickzahlen zeigen noch nicht, was Ihnen Ihre Werbung tatsächlich bringt. Sauberes Tracking macht eingegangene Anfragen, Conversions und die Kosten pro Anfrage sichtbar – und sobald entsprechende Daten oder Rückmeldungen verknüpft sind, auch die Anfragequalität sowie vereinbarte Termine oder gewonnene Kunden. So entscheiden Sie fundiert, welche Kampagnen und Landingpages gezielt weiter verbessert werden.',
+        'Klicks sind nur der Anfang. Entscheidend ist, welche Anfragen entstehen und welche davon zu konkreten Geschäftsmöglichkeiten führen.',
       eyebrow: 'SO WIRD CONVERSION-TRACKING AUSGEWERTET',
       cardTitle: 'Vier klare Kennzahlen statt allgemeiner Klickdaten',
       cardBadge: 'Beispielhafte Demonstrationsdaten',
@@ -702,7 +701,7 @@ const COPY: Record<
       footnote:
         '*Beispielhafte Demonstrationsdaten ohne reale Kundenergebnisse oder Umsatzversprechen. Formulare und Anrufklicks werden technisch über das Conversion-Tracking erfasst; Besichtigungen, Angebote, Aufträge und Qualitätsbewertungen stützen sich auf die Rückmeldungen Ihres Betriebs.',
       footerLine:
-        'Klare Sicht darauf, wohin Ihr Budget fließt und welche Ergebnisse entstehen.',
+        'Mit einer nachvollziehbaren Auswertung erkennen Sie besser, welche Kampagnen funktionieren und wo Anpassungen sinnvoll sein können.',
     },
     s5: {
       heading: 'Nicht nur starten. Kontinuierlich verbessern.',
@@ -919,13 +918,13 @@ const COPY: Record<
       next: 'Naprej',
       stepCounterPrefix: 'Korak ',
       stepCounterMid: ' od 4',
-      footerLine: 'Načrtna vidnost natančno za tiste storitve, ki jih ponujate.',
+      footerLine: 'Ciljna vidnost natančno za tiste storitve, ki jih ponujate.',
     },
     s3: {
       bubble: 'Ko ste vi na terenu in pri strankah',
       heading: 'Povpraševanja pod nadzorom. Tudi ko ste na terenu.',
       subtitle:
-        'Ko ste na montaži, ne morete vedno takoj odgovoriti na novo povpraševanje. Sistem pomaga poskrbeti za prvi odziv, zbiranje osnovnih informacij in organizacijo naslednjih korakov – da imate manj administracije in jasen pregled nad tem, kaj je že urejeno in kaj še potrebuje vašo pozornost.',
+        'Medtem ko montirate toplotne črpalke ali svetujete strankam na terenu, lahko prihajajo nova povpraševanja. Dobro urejen potek pomaga zajeti kontaktne podatke, pripraviti naslednji korak in ohraniti pregled nad odprtimi povpraševanji.',
       stepsLabel: '5 korakov procesa (izberite korak)',
       demoTag: 'Demonstracijski primer',
       flowNodes: [
@@ -1029,15 +1028,14 @@ const COPY: Record<
         'Demonstracijski primer: obvestila, evidenca povpraševanj, povezava z Google Calendar in nadaljnja obravnava se vzpostavijo glede na izbrani paket in dogovorjeno konfiguracijo.',
       prevStep: 'Nazaj',
       nextStep: 'Naprej',
-      footerLine: 'Vi se osredotočite na montaže. Za povpraševanja je bolje poskrbljeno.',
-      footerSubline:
-        'Manj ročnega odgovarjanja, boljši pregled nad kontakti in jasen naslednji korak za vsako povpraševanje – vi ohranite nadzor, sistem pa pomaga zmanjšati administracijo.',
+      footerLine: 'Tako hitreje vidite, katera povpraševanja so že obdelana in kje je še potreben odziv.',
+      footerSubline: '',
     },
     s4: {
       bubble: '„Katera povpraševanja nastanejo iz tega?“',
       heading: 'Merite tisto, kar zares šteje.',
       subtitle:
-        'Sami kliki še ne povedo, ali se oglaševanje izplača. S čistim sledenjem lahko spremljate več kot le klike: število prejetih povpraševanj, strošek na povpraševanje in konverzije – ter kadar so na voljo ustrezni podatki ali povezave, tudi kakovost povpraševanj, dogovorjene termine in dejansko pridobljene stranke. Tako lažje ocenite, katere kampanje in pristajalne strani je smiselno izboljševati.',
+        'Kliki so šele začetek. Odločilno je, katera povpraševanja nastanejo in katera vodijo do konkretnih poslovnih priložnosti.',
       eyebrow: 'KAKO SE OVREDNOTI SLEDENJE KONVERZIJAM',
       cardTitle: 'Štirje jasni kazalniki namesto splošnih klikov',
       cardBadge: 'Beispielhafte Demonstrationsdaten · Vzorec podatkov',
@@ -1087,7 +1085,7 @@ const COPY: Record<
       },
       footnote:
         '*Vzorec demonstracijskih podatkov brez resničnih poslovnih rezultatov ali zagotovljenega prihodka. Oddani obrazci in kliki za klic se beležijo tehnično, medtem ko podatki o ogledih, ponudbah, naročilih in kakovosti temeljijo na povratnih informacijah podjetja.',
-      footerLine: 'Jasen pregled nad tem, kam gre vaš proračun in kakšni rezultati nastajajo.',
+      footerLine: 'Z jasno in sledljivo analizo lažje prepoznate, katere kampanje delujejo in kje so smiselne prilagoditve.',
     },
     s5: {
       heading: 'Ne le zagon. Nenehno izboljševanje.',
@@ -2388,9 +2386,11 @@ export const DetailedServices: React.FC<DetailedServicesProps> = ({
             <p className="font-['Lilita_One'] text-lg sm:text-xl text-[#122526] text-center">
               {t.s3.footerLine}
             </p>
-            <p className="mt-2 text-xs sm:text-sm text-slate-600 font-['Montserrat'] text-center max-w-2xl mx-auto leading-relaxed">
-              {t.s3.footerSubline}
-            </p>
+            {t.s3.footerSubline && (
+              <p className="mt-2 text-xs sm:text-sm text-slate-600 font-['Montserrat'] text-center max-w-2xl mx-auto leading-relaxed">
+                {t.s3.footerSubline}
+              </p>
+            )}
           </div>
         </div>
       </section>

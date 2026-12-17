@@ -27,9 +27,9 @@ const COPY: Record<
   }
 > = {
   de: {
-    heading: 'Transparent. Messbar. Nachvollziehbar.',
+    heading: 'Klare Leistungen. Nachvollziehbare Ergebnisse.',
     subtitle:
-      'Statt großer Versprechen setzen wir auf saubere Umsetzung, nachvollziehbare Schritte und Einblick in unsere Arbeitsweise.',
+      'Sie wissen, welche Leistungen vereinbart sind, wie Ihr Werbebudget eingesetzt wird und welche Ergebnisse gemessen werden. Wir konzentrieren uns auf die Maßnahmen, die für Ihren Heizungsbetrieb relevant sind.',
     stepPrefix: 'Schritt ',
     stepMid: ' von 4',
     steps: [
@@ -70,9 +70,9 @@ const COPY: Record<
       'Nicht über leere Impressionen, sondern über echte Kontaktanfragen, Anrufklicks, Kosten pro Anfrage und Ihre Rückmeldung zur Qualität der Gespräche.',
   },
   si: {
-    heading: 'Transparentno. Merljivo. Sledljivo.',
+    heading: 'Jasne storitve. Sledljivi rezultati.',
     subtitle:
-      'Namesto velikih obljub stavimo na natančno izvedbo, jasne korake in vpogled v naš način dela.',
+      'Vedno veste, katere storitve so dogovorjene, kako se porablja vaš oglaševalski proračun in kateri rezultati se merijo. Osredotočamo se na ukrepe, ki so pomembni za vaše ogrevalno podjetje.',
     stepPrefix: 'Korak ',
     stepMid: ' od 4',
     steps: [

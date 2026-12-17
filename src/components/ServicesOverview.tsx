@@ -32,28 +32,28 @@ const COPY: Record<
   }
 > = {
   de: {
-    heading: 'Relevante Anfragen statt ungenutzter Klicks.',
+    heading: 'Mehr als nur Klicks: Anfragen, die zu Ihrem Betrieb passen.',
     subtitle:
-      'Kein Marketing-Fachjargon, sondern ein klarer Ablauf für Ihren Betrieb: passende Suchanfragen abholen, gezielt informieren und Ergebnisse messbar machen.',
+      'Viele Interessenten suchen online nach einer neuen Wärmepumpe oder einer Heizungsmodernisierung. Eine gute Website allein garantiert noch keine passenden Anfragen – und Klicks sagen wenig darüber aus, ob daraus echte Geschäftsmöglichkeiten entstehen.',
     pillars: [
       {
+        title: 'Sichtbarkeit',
+        desc: 'Erreichen Sie Menschen, die aktiv nach einer neuen Wärmepumpe oder einer neuen Heizlösung suchen.',
+      },
+      {
         title: 'Relevante Anfragen',
-        desc: 'Ihre Werbung richtet sich gezielt an Menschen in Ihrer Region, die aktiv nach Wärmepumpen, einem Heizungstausch oder einer Wartung suchen.',
+        desc: 'Eine passende Landingpage hilft Interessenten, den nächsten Schritt zu machen und eine konkrete Anfrage zu stellen.',
       },
       {
-        title: 'Eine Landingpage mit klarem Ziel',
-        desc: 'Statt Besucher auf eine unübersichtliche allgemeine Website zu schicken, führt eine eigene Seite klar durch Ihr Angebot direkt zur Anfrage.',
-      },
-      {
-        title: 'Messbare Ergebnisse',
-        desc: 'Wir verfolgen genau, welche Anzeigen echte Anfragen auslösen und wo es sinnvoll ist, Kampagnen oder Seite weiter zu verbessern.',
+        title: 'Überblick',
+        desc: 'Sehen Sie, welche Maßnahmen Anfragen bringen und wo Ihr Werbebudget sinnvoll eingesetzt wird.',
       },
     ],
     imageAlt: 'Heizungs- und Wärmepumpeninstallateur im Beratungsgespräch vor Ort',
     audienceHeading:
       'Ausgerichtet auf Heizungs-, Wärmepumpen- und Installationsbetriebe in Österreich',
     audienceDesc:
-      'Unser Schwerpunkt liegt auf regionalen Fachbetrieben, die planbar konkrete Projektanfragen aus ihrem Einzugsgebiet gewinnen möchten:',
+      'Unser Schwerpunkt liegt auf regionalen Fachbetrieben, die konkrete Projektanfragen aus ihrem Einzugsgebiet gewinnen und auch im Baustellenalltag zeitnah bearbeiten möchten:',
     audiences: [
       'Wärmepumpen & Neuinstallation',
       'Heizungstausch & Sanierung',
@@ -62,28 +62,28 @@ const COPY: Record<
     ],
   },
   si: {
-    heading: 'Ustrezna povpraševanja namesto neizkoriščenih klikov.',
+    heading: 'Več kot le kliki: povpraševanja, ki ustrezajo vašemu podjetju.',
     subtitle:
-      'Brez zapletenega žargona, z jasnim potekom za vaše podjetje: doseči prava iskanja, jasno predstaviti ponudbo in sproti meriti rezultate.',
+      'Veliko potencialnih strank na spletu išče novo toplotno črpalko ali prenovo ogrevanja. Dobra spletna stran sama po sebi še ne zagotavlja ustreznih povpraševanj – kliki pa malo povedo o tem, ali nastajajo prave poslovne priložnosti.',
     pillars: [
       {
+        title: 'Vidnost',
+        desc: 'Dosežite ljudi, ki aktivno iščejo novo toplotno črpalko ali novo ogrevalno rešitev.',
+      },
+      {
         title: 'Ustrezna povpraševanja',
-        desc: 'Oglaševanje je usmerjeno k ljudem v vaši regiji, ki aktivno iščejo toplotne črpalke, menjavo ogrevanja ali strokovne ogrevalne storitve.',
+        desc: 'Ustrezna pristajalna stran pomaga obiskovalcem narediti naslednji korak in oddati konkretno povpraševanje.',
       },
       {
-        title: 'Pristajalna stran z jasnim ciljem',
-        desc: 'Obiskovalca namesto na nepregledno splošno spletno stran usmerimo na namensko stran, ki ga jasno vodi do oddaje povpraševanja.',
-      },
-      {
-        title: 'Merljivi rezultati',
-        desc: 'Spremljamo, kateri oglasi dejansko prinašajo povpraševanja in kje je smiselno kampanje ali stran še izboljšati.',
+        title: 'Pregled',
+        desc: 'Vidite, kateri ukrepi prinašajo povpraševanja in kje je vaš oglaševalski proračun smiselno vložen.',
       },
     ],
     imageAlt: 'Monter ogrevanja in toplotnih črpalk na svetovanju pri stranki na lokaciji',
     audienceHeading:
-      'Usmerjeno na avstrijska podjetja za ogrevanje, toplotne črpalke in menjavo sistemov',
+      'Usmerjeno na podjetja za ogrevanje, toplotne črpalke in inštalacije',
     audienceDesc:
-      'Naš poudarek je na regionalnih strokovnih podjetjih, ki želijo na svojem območju pridobivati konkretna projektna povpraševanja:',
+      'Naš poudarek je na regionalnih strokovnih podjetjih, ki želijo na svojem območju pridobivati konkretna povpraševanja in jih pravočasno obdelati tudi med delom na terenu:',
     audiences: [
       'Toplotne črpalke in novogradnje',
       'Menjava ogrevanja in sanacije',

@@ -72,9 +72,9 @@ const COPY: Record<
   }
 > = {
   de: {
-    heading: 'Kostenloses Erstgespräch buchen.',
+    heading: 'Lassen Sie uns über Ihren Betrieb sprechen.',
     subtitle:
-      'Schildern Sie kurz Ihren Betrieb und Ihre Region – wir prüfen unverbindlich, wie eine sinnvolle Umsetzung aussehen kann.',
+      'Erzählen Sie uns kurz, was Sie installieren und in welcher Region Sie tätig sind. Gemeinsam können wir klären, ob Google Ads und eine passende Landingpage für Ihren Betrieb sinnvoll sind.',
     generalOptionLabel: 'Allgemeine Anfrage',
     errors: {
       name: 'Bitte Ihren Namen angeben.',
@@ -105,7 +105,7 @@ const COPY: Record<
       copyText: 'Text kopieren',
       callDirect: 'Direkt anrufen:',
       editDetails: 'Angaben bearbeiten',
-      subjectPrefix: 'Kostenloses Erstgespräch',
+      subjectPrefix: 'Anfrage Gespräch',
     },
     form: {
       directEmailLink: 'Direkt per E-Mail öffnen',
@@ -128,9 +128,9 @@ const COPY: Record<
     },
   },
   si: {
-    heading: 'Rezervirajte brezplačen uvodni posvet.',
+    heading: 'Pogovorimo se o vašem podjetju.',
     subtitle:
-      'Na kratko opišite svoje podjetje in regijo – neobvezujoče bomo preverili, kakšna rešitev bi bila za vas najbolj smiselna.',
+      'Na kratko nam opišite, kaj montirate in v kateri regiji delujete. Skupaj lahko preverimo, ali so Google Ads in ustrezna pristajalna stran smiselna rešitev za vaše podjetje.',
     generalOptionLabel: 'Splošno povpraševanje',
     errors: {
       name: 'Prosimo, vnesite svoje ime.',
@@ -161,7 +161,7 @@ const COPY: Record<
       copyText: 'Kopiraj besedilo',
       callDirect: 'Pokličite neposredno:',
       editDetails: 'Uredi podatke',
-      subjectPrefix: 'Brezplačni uvodni posvet',
+      subjectPrefix: 'Povpraševanje za pogovor',
     },
     form: {
       directEmailLink: 'Odprite neposredno v e-pošti',

@@ -47,7 +47,7 @@ const COPY: Record<
   de: {
     heading: 'Drei klare Pakete für Ihren Bedarf.',
     subtitle:
-      'Klare Trennung zwischen einmaliger Einrichtung und monatlicher Servicegebühr – ohne versteckte Kosten, ohne erfundene Laufzeiten und ohne unrealistische Versprechen.',
+      'Klare Trennung zwischen einmaliger Einrichtung und monatlicher Betreuungsgebühr – transparent und ohne versteckte Kosten.',
     cta: 'Kostenloses Erstgespräch anfragen',
     recommendedBadge: 'EMPFOHLEN',
     starter: {
@@ -59,7 +59,7 @@ const COPY: Record<
       bullets: [
         '1 individuelle Landingpage für eine Leistung oder Zielgruppe',
         '2 Google-Ads-Anzeigen (Einrichtung & Basisbetreuung)',
-        'Anfrage-Erfassung über das Formular & automatische Benachrichtigung an Ihren Betrieb bei jedem neuen Lead',
+        'Anfrage-Erfassung über das Formular & automatische Benachrichtigung an Ihren Betrieb bei jeder neuen Anfrage',
         'Technische Grundeinrichtung von Landingpage & Anfrageformular',
         'Optional: SMS-Benachrichtigung (sofern vereinbart & eingerichtet)',
       ],
@@ -68,23 +68,23 @@ const COPY: Record<
     },
     advanced: {
       eyebrow: 'Messbare Ergebnisse & Optimierung',
-      desc: 'Für Betriebe, die Anfragen messen, Kosten pro Anfrage steuern und Leads strukturiert verfolgen wollen.',
+      desc: 'Für Betriebe, die Anfragen messen, Kosten pro Anfrage im Blick behalten und Kontakte strukturiert verfolgen wollen.',
       setupPrice: '800 € einmalig',
       monthlyPrice: '500 € pro Monat',
       budgetNote: 'zzgl. Google-Ads-Werbebudget (separat direkt an Google)',
       bullets: [
         '1 individuelle Landingpage für Ihre zentrale Leistung oder Zielgruppe',
         '3 Google-Ads-Anzeigen inkl. laufender Optimierung',
-        'Alle Starter-Leistungen (Formular-Erfassung & automatische Lead-Benachrichtigung)',
-        'Organisierte Lead-Übersicht mit Status-Verfolgung & einfachen automatisierten Folgeschritten (einrichtbar nach Bedarf)',
+        'Alle Starter-Leistungen (Formular-Erfassung & automatische Benachrichtigung bei neuen Anfragen)',
+        'Übersichtliche Anfragenliste mit Status-Verfolgung & einfachen automatisierten Folgeschritten (einrichtbar nach Bedarf)',
         'Conversion-Tracking für Formularanfragen & Telefonklicks',
         'Auswertung von Klicks, Kosten, Conversion-Rate & Kosten pro Anfrage',
-        'Monatlicher Performance-Bericht mit laufender Seiten- & Anzeigenoptimierung',
+        'Monatlicher Ergebnisbericht mit laufender Seiten- & Anzeigenoptimierung',
       ],
     },
     premium: {
-      eyebrow: 'Mehrkanal-System & Workflow',
-      desc: 'Für Betriebe mit höherem Anfragevolumen, Google & Meta Ads sowie individuell eingerichtetem Automatisierungs-Workflow.',
+      eyebrow: 'Mehrkanal-System & Ablauf',
+      desc: 'Für Betriebe mit höherem Anfragevolumen, Google & Meta Ads sowie individuell eingerichtetem Automatisierungs-Ablauf.',
       setupPrice: '1.300 € einmalig',
       monthlyPrice: '900 € pro Monat',
       budgetNote: 'zzgl. Google- & Meta-Ads-Werbebudget (separat an Google bzw. Meta)',
@@ -92,13 +92,13 @@ const COPY: Record<
         '2 individuelle Landingpages für unterschiedliche Leistungen oder Zielgruppen',
         '6 Google-Ads-Anzeigen inkl. laufender Betreuung & Optimierung',
         'Einrichtung & Betreuung von Meta Ads (Facebook & Instagram)',
-        'Erweiterter Automatisierungs-Workflow: sofortige AI-Antworten, Lead-Qualifizierung & Hilfe bei der Terminvereinbarung (individuell einrichtbar)',
-        'Optionale Google-Calendar-Anbindung, automatische Erinnerungen & Übersicht der Leads, die persönlichen Kontakt erfordern',
-        'Erweiterte Analyse von CPL, Conversion-Rate, Kanälen & Anfragequalität (inkl. Betriebsrückmeldung)',
-        'Erweiterter Monatsbericht & Prioritäts-Support im vereinbarten Umfang',
+        'Erweiterter Automatisierungs-Ablauf: sofortige KI-Antworten, Vorqualifizierung von Anfragen & Hilfe bei der Terminvereinbarung (individuell einrichtbar)',
+        'Optionale Google-Calendar-Anbindung, automatische Erinnerungen & Übersicht der Anfragen, die persönlichen Kontakt erfordern',
+        'Erweiterte Auswertung von Kosten pro Anfrage, Conversion-Rate, Kanälen & Anfragequalität (inkl. Betriebsrückmeldung)',
+        'Erweiterter Monatsbericht & bevorzugte Betreuung im vereinbarten Umfang',
       ],
       scopeNote:
-        'Hinweis zur Umsetzung: Alle erweiterten Automationen und Integrationen (z. B. AI-Antworten, Kalender, Erinnerungen) werden je nach Betrieb eingerichtet; manuelle Kontaktaufnahme durch unsere Agentur ist nicht automatisch enthalten.',
+        'Hinweis zur Umsetzung: Alle erweiterten Automatisierungen und Integrationen (z. B. KI-Antworten, Kalender, Erinnerungen) werden je nach Betrieb eingerichtet; manuelle Kontaktaufnahme durch unsere Agentur ist nicht automatisch enthalten.',
     },
     transparency: {
       leftTitle: 'Werbebudget nicht in den Paketpreisen enthalten:',
@@ -125,7 +125,7 @@ const COPY: Record<
         {
           question: 'Wer betreut und optimiert die Kampagnen?',
           answer:
-            'Bell´s Revenue übernimmt die vereinbarte Betreuung und Optimierung entsprechend dem gewählten Tarif: eine grundlegende laufende Betreuung bei Starter, eine datenbasierte Optimierung von Kampagnen und Landingpages bei Advanced und eine kanalübergreifende Betreuung über Google Ads und Meta Ads bei Premium.',
+            'Bell´s Revenue übernimmt die vereinbarte Betreuung und Optimierung entsprechend dem gewählten Paket: eine grundlegende laufende Betreuung bei Starter, eine datenbasierte Optimierung von Kampagnen und Landingpages bei Advanced und eine kanalübergreifende Betreuung über Google Ads und Meta Ads bei Premium.',
         },
         {
           question: 'Sind SMS, Chatbot und externe Tools enthalten?',
@@ -140,7 +140,7 @@ const COPY: Record<
         {
           question: 'Wie wird die Qualität der Anfragen beurteilt?',
           answer:
-            'Formularübermittlungen und weitere vereinbarte Conversions können über das Tracking gemessen werden. Die tatsächliche Qualität der Anfragen wird anhand verfügbarer Informationen und Rückmeldungen des Betriebs beurteilt. Die Verfolgung von Besichtigungen, Angeboten und gewonnenen Aufträgen setzt eine entsprechende Datenerfassung und Integration voraus.',
+            'Abgesendete Formulare und weitere vereinbarte Aktionen können über das Tracking gemessen werden. Die tatsächliche Qualität der Anfragen wird anhand verfügbarer Informationen und Rückmeldungen des Betriebs beurteilt. Die Verfolgung von Besichtigungen, Angeboten und gewonnenen Aufträgen setzt eine entsprechende Datenerfassung und Integration voraus.',
         },
       ],
     },

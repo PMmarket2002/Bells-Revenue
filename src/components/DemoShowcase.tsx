@@ -26,13 +26,13 @@ const COPY: Record<
 > = {
   de: {
     badge: 'Arbeitsprobe · Demo-Landingpage',
-    heading: 'So könnte Ihre neue Landingpage aussehen.',
+    heading: 'Damit aus Online-Suchen echte Anfragen werden.',
     description:
-      'Eine spezialisierte Landingpage steht nicht isoliert für sich, sondern schließt direkt an Ihre Google-Anzeige an: Sie stellt eine konkrete Leistung klar vor und führt den Interessenten ohne Umwege zum Anfrageformular.',
+      'Von der Google-Suche bis zur Anfrage: Wir stimmen Ihre Anzeigen und Landingpage aufeinander ab. So finden Interessenten schneller die passenden Informationen und können einfacher Kontakt aufnehmen.',
     bullets: [
-      'Auf eine konkrete Leistung zugeschnitten – etwa Wärmepumpen oder Heizungstausch',
-      'Klare Darstellung Ihres Angebots, optimiert für Smartphone und Desktop',
-      'Gezielte Führung zur Anfrage als fester Bestandteil des Werbeprozesses (eigene Arbeitsprobe)',
+      'Gezielte Landingpage für eine konkrete Leistung – etwa Wärmepumpe oder Heizungstausch',
+      'Übersichtlicher Aufbau Ihres Angebots für Smartphone und Desktop',
+      'Klarer Weg zum Anfrageformular als Teil eines abgestimmten Ablaufs (eigene Arbeitsprobe)',
     ],
     cta: 'Demo für Heizungsbetriebe ansehen',
     imageAlt: 'Arbeitsprobe einer Landingpage für Heizungs- und Wärmepumpeninstallateure',
@@ -42,13 +42,13 @@ const COPY: Record<
   },
   si: {
     badge: 'Delovni vzorec · Demo pristajalna stran',
-    heading: 'Tako bi lahko izgledala vaša nova pristajalna stran.',
+    heading: 'Da iz spletnih iskanj nastanejo prava povpraševanja.',
     description:
-      'Namenska pristajalna stran ni osamljena spletna stran, temveč neposredno nadaljevanje vašega oglasa: obiskovalcu jasno predstavi konkretno storitev in ga brez ovinkov usmeri k oddaji povpraševanja.',
+      'Od iskanja na Googlu do povpraševanja: vaše oglase in pristajalno stran uskladimo med seboj. Tako potencialne stranke hitreje najdejo prave informacije in lažje stopijo v stik z vami.',
     bullets: [
-      'Prilagojena konkretni storitvi – na primer toplotnim črpalkam ali menjavi ogrevanja',
-      'Jasna predstavitev ponudbe, prilagojena za telefon in računalnik',
-      'Ciljno usmerjena v povpraševanje kot del oglaševalskega procesa (lasten delovni vzorec)',
+      'Ciljana pristajalna stran za konkretno storitev – na primer toplotne črpalke ali menjavo ogrevanja',
+      'Pregledna predstavitev vaše ponudbe za telefon in računalnik',
+      'Jasna pot do kontaktnega obrazca kot del usklajenega poteka (lasten delovni vzorec)',
     ],
     cta: 'Oglejte si demo za ogrevalna podjetja',
     imageAlt: 'Delovni vzorec pristajalne strani za monterje ogrevanja in toplotnih črpalk',

@@ -32,7 +32,7 @@ const COPY: Record<
   de: {
     headline: 'Mehr passende Anfragen für Ihren Heizungs- und Wärmepumpenbetrieb.',
     subheadline:
-      'Bell’s Revenue verbindet gezielte Google Ads, eine eigene Landingpage und klares Tracking – damit aus Anzeigen keine bloßen Klicks, sondern nachvollziehbare Kundenanfragen entstehen.',
+      'Wir verbinden Google Ads, überzeugende Landingpages und nachvollziehbare Erfolgsmessung – damit mehr aus Ihrem Werbebudget wird und Sie den Überblick über Ihre Anfragen behalten.',
     secondaryCta: 'Demo ansehen',
     bullets: [
       'Spezialisiert auf Heizung, Wärmepumpe & Sanierung',
@@ -55,7 +55,7 @@ const COPY: Record<
   si: {
     headline: 'Več ustreznih povpraševanj za vaše ogrevalno podjetje.',
     subheadline:
-      'Bell’s Revenue povezuje ciljane Google Ads oglase, namensko pristajalno stran in jasno merjenje rezultatov – da iz oglasov ne nastanejo le kliki, temveč konkretna povpraševanja.',
+      'Povezujemo Google Ads, prepričljive pristajalne strani in sledljivo merjenje rezultatov – da iz vašega oglaševalskega proračuna dobite več in ohranite pregled nad povpraševanji.',
     secondaryCta: 'Oglejte si demo',
     bullets: [
       'Fokus: ogrevanje, toplotne črpalke in menjava sistemov',
